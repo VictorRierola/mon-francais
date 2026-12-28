@@ -62,8 +62,8 @@ export const wordItem = {
     return { ...wordBase(v), kind: "type", prompt: "Completa con la palabra que falta", q: b.text, qLang: "fr", hint: v.exEs, answer: b.found, accept: [b.found], say: v.ex, full: { fr: v.ex, es: v.exEs }, example: null };
   },
 };
-/** "descansar" = "descansar": reconhecer não prueba nada; ouvir ou completar uma frase, sim. */
-const twin = (v) => { const bare = (s) => clean(stripAccents(s.toLowerCase())).replace(/^(el|la|los|las|o|a|os|as) /, ""); return bare(v.fr) === bare(v.es); };
+/** "animal" = "animal": reconocerla no demuestra nada; oírla o completar una frase, sí. */
+const twin = (v) => { const bare = (s) => clean(stripAccents(s.toLowerCase())).replace(/^(el |la |los |las |le |les |l'|un |une )/, ""); return bare(v.fr) === bare(v.es); };
 /** Cuanto más firme está la palabra, más se produce en lugar de reconocer. */
 function wordFor(v, reps, audio = true) {
   const kinds = reps <= 0 ? ["fr2es", "fr2es", audio ? "listen" : "es2fr"] : reps === 1 ? ["es2fr", audio ? "listen" : "es2fr", "gap"] : ["type", "gap", audio ? "dictation" : "type", "es2fr"];

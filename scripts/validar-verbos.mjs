@@ -6,7 +6,7 @@ const { VERBS, FORMS, bare, participePresent, imperatif, isPron, spellings } = a
 const require = createRequire(import.meta.url), L = require("french-verbs-lefff/dist/conjugations.json");
 const T = { P: "present", I: "imparfait", F: "futur", C: "conditionnel", S: "subjonctif", J: "passesimple", T: "subjimparfait" };
 /** Dobles formas admitidas: elegimos je paie (no paye), je m'assieds (no assois), je peux (no puis), il se tait, résolu. */
-const DOBLE = /^(payer|essayer|s'asseoir|pouvoir present 1|se taire present 3|résoudre participio)/;
+const DOBLE = /^(payer|essayer|étayer|s'asseoir|pouvoir present 1|se taire present 3|résoudre participio)/;
 let n = 0, missing = [], bad = [];
 for (const v of VERBS) {
   const [b, ...rest] = bare(v.inf).split(" "), tail = rest.length ? " " + rest.join(" ") : "", x = L[b];

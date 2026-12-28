@@ -8,7 +8,7 @@ v se passer; arriver; dormir
 # El decorado y la acción
 Imagina una película. El imparfait es el decorado: cómo era todo, qué estaba pasando. El passé composé hace avanzar la historia: qué ocurrió después.
 > Il pleuvait et je lisais. Soudain, quelqu'un a frappé à la porte. = Llovía y yo leía. De pronto, alguien llamó a la puerta.
-| Imparfait | Passé composé
+|= Imparfait | Passé composé
 | descripción, estado | hecho puntual
 | costumbre | una vez, o un número de veces
 | acción en curso | acción que la interrumpe
@@ -18,7 +18,7 @@ La pareja se parece mucho a «leía» y «leí». El problema es «he leído»: 
 Hay una diferencia: con duración cerrada, passé composé, aunque dure cien años.
 > Il a vécu à Rome pendant dix ans. = Vivió en Roma diez años.
 # Verbos que cambian de sentido
-| Imparfait | Passé composé
+|= Imparfait | Passé composé
 | je savais, sabía | j'ai su, me enteré
 | je connaissais, conocía | j'ai connu, conocí
 | je voulais, quería | j'ai voulu, intenté, quise
@@ -88,7 +88,7 @@ s condicional
 c Medio ambiente; Clima
 v pouvoir; réussir; pleuvoir
 # La condición real
-| Si + presente | presente, futuro o imperativo
+|= Si + presente | presente, futuro o imperativo
 | S'il pleut, | on reste à la maison.
 | S'il pleut demain, | on restera à la maison.
 | Si tu as froid, | ferme la fenêtre.
@@ -130,7 +130,7 @@ s condicional
 c Restaurante; Relaciones y sentimientos
 v vouloir; pouvoir; devoir; aimer
 # Forma: raíz de futuro + terminación de imparfait
-| futur | conditionnel
+|= futur | conditionnel
 | je serai | je serais
 | tu auras | tu aurais
 | il pourra | il pourrait
@@ -173,7 +173,7 @@ s condicional
 c Viajes; Banca y finanzas
 v gagner; avoir; être
 # Lo imaginario
-| Si + imparfait | conditionnel
+|= Si + imparfait | conditionnel
 | Si j'avais de l'argent, | je voyagerais.
 | Si tu étais moi, | qu'est-ce que tu ferais ?
 > Si je gagnais au loto, j'achèterais une île. = Si ganara la lotería, compraría una isla.
@@ -343,14 +343,14 @@ s pronombres-objeto
 c Relaciones y sentimientos; Medios y comunicación
 v se souvenir; s'habituer; prêter
 # El orden
-| 1 | 2 | 3 | 4 | 5
+|= 1 | 2 | 3 | 4 | 5
 | me, te, se, nous, vous | le, la, les | lui, leur | y | en
 > Je te le prête. = Te lo presto.
 > Il le lui a dit. = Se lo ha dicho.
 > Je leur en ai parlé. = Les he hablado de ello.
 Fíjate en los dos primeros grupos: me le, te la, pero le lui, la leur. El español «se lo» esconde ese le lui.
 # Verbos con à y con de
-| Con y (à + cosa) | Con en (de + cosa)
+|= Con y (à + cosa) | Con en (de + cosa)
 | penser à, réfléchir à | parler de, avoir besoin de
 | s'habituer à, tenir à | se souvenir de, s'occuper de
 | s'intéresser à, participer à | se servir de, rêver de
@@ -729,7 +729,7 @@ v annoncer; informer; diffuser
 p l'actualité = la actualidad; les informations, les infos = las noticias; la une = la portada; le titre = el titular; le journal = el periódico, el telediario; un article = un artículo; une enquête = una investigación, una encuesta; le réseau social = la red social; la source = la fuente; une rumeur = un rumor
 # Leer un titular
 Los titulares quitan el verbo o usan nombres.
-| Titular | Quiere decir
+|= Titular | Quiere decir
 | Hausse des prix de l'énergie | Los precios de la energía suben
 | Incendie dans le Var : trois blessés | Un incendio ha herido a tres personas
 | Vers une réforme de l'école ? | Quizá se reforme la escuela
@@ -773,7 +773,7 @@ s escritura
 c Adverbios y conectores; Opinión y argumentación
 v présenter; expliquer; conclure
 # El plan
-| Parte | Qué lleva | Fórmulas
+|= Parte | Qué lleva | Fórmulas
 | Introducción | El tema y tu pregunta | De nos jours… On parle beaucoup de…
 | Párrafo 1 | Primera idea + ejemplo | Tout d'abord… Par exemple…
 | Párrafo 2 | Segunda idea o la contraria | De plus… Cependant…
@@ -784,7 +784,7 @@ v présenter; expliquer; conclure
 Cada párrafo: la idea, por qué, un ejemplo. Dos o tres frases bastan.
 # Cela en vez de ça
 Al escribir se dice cela, nous en lugar de on, y ne… pas completo.
-| Hablado | Escrito
+|= Hablado | Escrito
 | Ça marche pas. | Cela ne fonctionne pas.
 | On a vu plein de gens. | Nous avons vu beaucoup de monde.
 | En plus, c'est cher. | De plus, le prix est élevé.
@@ -916,7 +916,7 @@ Las demás sílabas son iguales, como golpes de tambor. Para sonar francés, no 
 | Enumerar | sube en cada parte y baja en la última | du pain, du lait et du beurre
 # La e que desaparece
 La e sin acento suele caer si se puede pronunciar sin ella.
-| Escrito | Se oye
+|= Escrito | Se oye
 | samedi | sam'di
 | je ne sais pas | j'sais pas, chais pas
 | tout de suite | toutd'suite

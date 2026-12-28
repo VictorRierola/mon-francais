@@ -14,7 +14,7 @@ Avoir en presente + participio. Equivale a dos tiempos españoles: j'ai mangé e
 > Tu as vu mon message ? = ¿Has visto mi mensaje?
 # El participio
 Verbos en -er: -é. Verbos en -ir regulares: -i. Muchos en -re: -u. Los más usados son irregulares.
-| Infinitivo | Participio
+|= Infinitivo | Participio
 | avoir, être | eu, été
 | faire, dire, écrire | fait, dit, écrit
 | prendre, mettre | pris, mis
@@ -142,7 +142,7 @@ s futuro
 c Viajes; Fiestas y celebraciones
 v aller; venir
 # Tres perífrasis
-| Francés | Español
+|= Francés | Español
 | je vais partir | voy a salir
 | je viens de partir | acabo de salir
 | je suis en train de partir | estoy saliendo
@@ -280,7 +280,7 @@ v téléphoner; répondre; demander; donner; écrire
 Lui vale para él y para ella.
 # El español no ayuda a elegir
 En español casi todo con persona lleva «a». En francés depende del verbo: apréndelos en dos grupos.
-| Directos (le, la, les) | Con à (lui, leur)
+|= Directos (le, la, les) | Con à (lui, leur)
 | voir, aider, appeler, attendre | parler à, téléphoner à, répondre à
 | écouter, regarder, remercier | demander à, écrire à, plaire à
 | inviter, connaître, aimer | donner à, dire à, ressembler à
@@ -318,7 +318,7 @@ s comparativos
 c Geografía; Adjetivos
 v préférer; valoir
 # Más, menos, tan
-| Con | Más | Menos | Igual
+|= Con | Más | Menos | Igual
 | adjetivo o adverbio | plus grand que | moins grand que | aussi grand que
 | nombre | plus de temps que | moins de temps que | autant de temps que
 | verbo | il mange plus que | il mange moins que | il mange autant que
@@ -367,7 +367,7 @@ c Cocina; Restaurante
 v mettre; ajouter; attendre; être
 # Tres formas, sin sujeto
 Se toma el presente y se quita el pronombre. Los verbos en -er, y aller, pierden la s de tu.
-| | parler | finir | prendre
+|= | parler | finir | prendre
 | tu | parle | finis | prends
 | nous | parlons | finissons | prenons
 | vous | parlez | finissez | prenez
@@ -423,7 +423,7 @@ La preposición va delante, como en español.
 > À qui est-ce que tu parles ? = ¿Con quién hablas?
 > Tu as besoin de quoi ? = ¿Qué necesitas?
 # Qui est-ce qui, qu'est-ce qui
-| Se pregunta por | Sujeto | Objeto
+|= Se pregunta por | Sujeto | Objeto
 | una persona | Qui (est-ce qui) vient ? | Qui est-ce que tu vois ?
 | una cosa | Qu'est-ce qui se passe ? | Qu'est-ce que tu vois ?
 > Qu'est-ce qui t'intéresse ? = ¿Qué te interesa?
@@ -518,7 +518,7 @@ Se añade -ment al femenino del adjetivo, como «-mente» en español.
 Los adjetivos en -ent y -ant hacen -emment y -amment, y ambos suenan [amán].
 > Il conduit prudemment. = Conduce con prudencia.
 # Bon, bien, mauvais, mal, rapide, vite
-| Con nombre o être | Con verbo
+|= Con nombre o être | Con verbo
 | un bon gâteau | elle cuisine bien
 | un mauvais film | il chante mal
 | un train rapide | il court vite
@@ -692,7 +692,7 @@ c Casa; Muebles; Ciudad
 v louer; déménager; visiter
 p le loyer = el alquiler; louer = alquilar; le locataire = el inquilino; le propriétaire = el dueño; les charges = los gastos; la caution = la fianza; meublé = amueblado; le rez-de-chaussée = la planta baja; l'ascenseur = el ascensor; le bail = el contrato de alquiler
 # Leer un anuncio
-| Anuncio | Significa
+|= Anuncio | Significa
 | T2, F2 | dos habitaciones más cocina y baño: salón y un dormitorio
 | 35 m² | mètres carrés
 | 3e étage sans asc. | tercer piso sin ascensor
@@ -749,7 +749,7 @@ p le bureau = la oficina, el escritorio; le collègue = el compañero; le poste 
 | Je rappellerai plus tard. | Volveré a llamar.
 > Bonjour, je voudrais parler à madame Leroy, s'il vous plaît. = Buenos días, quería hablar con la señora Leroy, por favor.
 # Falsos amigos de la oficina y de la calle
-| Francés | Parece | Significa
+|= Francés | Parece | Significa
 | le stage | estage | las prácticas
 | la carte | carta | tarjeta, mapa, menú
 | la lettre | letra | carta, letra
@@ -794,7 +794,7 @@ v pleuvoir; neiger; faire
 | Il y a des nuages | hay nubes
 > Il a plu toute la nuit. = Ha llovido toda la noche.
 # La estructura de un correo a un amigo
-| Parte | Fórmulas
+|= Parte | Fórmulas
 | Saludo | Salut Marc, Coucou Léa, Cher Paul, Chère Anne,
 | Empezar | Comment vas-tu ? J'espère que tu vas bien.
 | Motivo | Je t'écris pour… Je voulais te dire que…
@@ -885,7 +885,7 @@ Una consonante muda se despierta delante de vocal o h muda. La s y la x suenan z
 | c'est ici | [setisí]
 | un grand homme | [ün grantóm]
 # Obligatoria, prohibida
-| Siempre | Nunca
+|= Siempre | Nunca
 | artículo + nombre: les enfants | después de et: un homme et / une femme
 | pronombre + verbo: ils ont | ante h aspirada: les / héros
 | adjetivo + nombre: petit ami | nombre singular + adjetivo: un étudiant / anglais

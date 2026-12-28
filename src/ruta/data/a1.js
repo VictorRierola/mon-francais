@@ -7,7 +7,7 @@ c Saludos y expresiones
 p le nom = el apellido; le prénom = el nombre; épeler = deletrear; la lettre = la letra; l'accent = el acento; majuscule = mayúscula; minuscule = minúscula; le mot = la palabra
 # Las letras
 El francés usa las mismas 26 letras que el español, sin la ñ. Cambian los nombres de algunas, y justo esas son las que dan problemas al deletrear.
-| Letra | Se dice | Cuidado
+|= Letra | Se dice | Cuidado
 | E | [eu] | Con los labios redondos, no como la e española
 | G | [yé] | La J se dice [yi]: al revés de lo que esperas
 | H | [ash] | Nunca suena dentro de una palabra
@@ -19,7 +19,7 @@ El francés usa las mismas 26 letras que el español, sin la ñ. Cambian los nom
 > Mon nom, c'est Garcia : G, A, R, C, I, A. = Mi apellido es García: G, A, R, C, I, A.
 # Los acentos cambian el sonido, no la fuerza
 En español la tilde marca la sílaba fuerte. En francés no: indica cómo suena la vocal o distingue dos palabras. La sílaba fuerte es siempre la última que se pronuncia.
-| Signo | Nombre | Ejemplo | Qué hace
+|= Signo | Nombre | Ejemplo | Qué hace
 | é | accent aigu | café | e cerrada, con la boca casi cerrada
 | è, ê | grave, circonflexe | mère, fête | e abierta
 | à, ù | accent grave | à, où | Distingue palabras: a (tiene) y à (a, en)
@@ -55,7 +55,7 @@ c Colores; Animales
 p silencieux = silencioso, mudo; la voyelle = la vocal; la consonne = la consonante; le son = el sonido; prononcer = pronunciar; répéter = repetir
 # Lo que se escribe y no se oye
 La regla que más ayuda: la consonante final casi nunca suena, y la e final tampoco. Pero la e final hace sonar la consonante que tiene delante.
-| Escrito | Suena | Significa
+|= Escrito | Suena | Significa
 | petit | [peti] | pequeño
 | petite | [petit] | pequeña
 | grand | [gran] | grande (él)
@@ -65,7 +65,7 @@ Suelen sonar al final las consonantes de la palabra inglesa CaReFuL: c, r, f, l.
 > Paris est petit. = París es pequeño.
 > Elle est petite. = Ella es pequeña.
 # Grupos de letras que valen un sonido
-| Letras | Sonido | Ejemplo
+|= Letras | Sonido | Ejemplo
 | ou | u española | vous, rouge
 | u | [ü], entre i y u | tu, lune
 | oi | [ua] | moi, trois
@@ -106,7 +106,7 @@ c Saludos y expresiones; Conversación cotidiana
 v aller; s'appeler
 # Saludar
 Bonjour sirve todo el día, y hay que decirlo siempre: al entrar en una tienda, al subir al autobús, antes de preguntar algo. No saludar parece de mala educación.
-| Situación | Llegar | Irse
+|= Situación | Llegar | Irse
 | Formal o neutro | Bonjour ! Bonsoir ! | Au revoir ! Bonne journée !
 | Entre amigos | Salut ! Coucou ! | Salut ! À plus ! À demain !
 > Bonjour madame, comment allez-vous ? = Buenos días, señora, ¿cómo está usted?
@@ -118,7 +118,7 @@ Tu es para familia, amigos, niños y compañeros de tu edad. Vous es para una pe
 > Comment vous appelez-vous ? = ¿Cómo se llama usted?
 > Je m'appelle Clara. Enchantée ! = Me llamo Clara. ¡Encantada!
 # Cortesía básica
-| Francés | Español
+|= Francés | Español
 | s'il vous plaît, s'il te plaît | por favor (vous, tu)
 | merci, merci beaucoup | gracias, muchas gracias
 | de rien, je vous en prie | de nada
@@ -151,7 +151,7 @@ c Personas
 v être
 # El pronombre es obligatorio
 En español decimos «soy Ana». En francés hay que decir siempre el sujeto, porque muchas formas del verbo suenan igual.
-| Pronombre | être | Español
+|= Pronombre | être | Español
 | je | suis | soy, estoy
 | tu | es | eres, estás
 | il, elle, on | est | es, está
@@ -198,7 +198,7 @@ v venir; parler
 p la France = Francia; l'Espagne = España; le Mexique = México; les États-Unis = Estados Unidos; français, française = francés, francesa; espagnol, espagnole = español, española; mexicain, mexicaine = mexicano, mexicana; colombien, colombienne = colombiano, colombiana; argentin, argentine = argentino, argentina; allemand, allemande = alemán, alemana
 # La nacionalidad en femenino
 La regla general es añadir una e. Esa e hace sonar la consonante final, así que casi siempre se oye la diferencia.
-| Masculino | Femenino | Cambio
+|= Masculino | Femenino | Cambio
 | français | française | + e
 | espagnol | espagnole | + e, suena igual
 | colombien | colombienne | -ien, -ienne
@@ -208,7 +208,7 @@ La regla general es añadir una e. Esa e hace sonar la consonante final, así qu
 El idioma y el adjetivo van en minúscula; la persona, en mayúscula: un Français, le français, un film français.
 > Je parle espagnol et un peu français. = Hablo español y un poco de francés.
 # De dónde vienes, dónde vives
-| País | Vivir en | Venir de
+|= País | Vivir en | Venir de
 | Femenino (la France, l'Espagne) | en France | de France, d'Espagne
 | Masculino (le Mexique, le Canada) | au Mexique | du Mexique
 | Plural (les États-Unis) | aux États-Unis | des États-Unis
@@ -243,7 +243,7 @@ g Usar el artículo correcto y aprender cada palabra con él
 s articulos
 c Casa; Muebles
 # Indefinidos y definidos
-| | Masculino | Femenino | Plural
+|= | Masculino | Femenino | Plural
 | Uno cualquiera | un livre | une table | des livres
 | Uno concreto | le livre | la table | les livres
 | Ante vocal o h muda | l'ami | l'école | les amis
@@ -252,7 +252,7 @@ c Casa; Muebles
 En plural el español suele decir «hay sillas», sin nada. En francés el nombre casi nunca va solo: hace falta des.
 # El género no siempre coincide con el español
 Aprende cada palabra con su artículo. Muchos géneros coinciden, pero hay parejas que engañan.
-| Francés | Español
+|= Francés | Español
 | la voiture | el coche
 | le lait | la leche
 | la fleur | la flor
@@ -290,7 +290,7 @@ c Cuerpo; Emociones
 v avoir
 p avoir faim = tener hambre; avoir soif = tener sed; avoir froid = tener frío; avoir chaud = tener calor; avoir sommeil = tener sueño; avoir peur = tener miedo; avoir mal = doler; avoir besoin de = necesitar; avoir envie de = tener ganas de
 # Las formas
-| Pronombre | avoir | Se oye
+|= Pronombre | avoir | Se oye
 | j' | ai | [yé]
 | tu | as | [tü a]
 | il, elle, on | a | [il a]
@@ -337,7 +337,7 @@ c Familia
 v avoir; être
 # Mon, ma, mes
 El posesivo concuerda con lo que se posee, no con quien lo posee. Son père puede ser «su padre» de él o de ella.
-| | Masculino | Femenino | Plural
+|= | Masculino | Femenino | Plural
 | mi | mon père | ma mère | mes parents
 | tu | ton père | ta mère | tes parents
 | su (de él, de ella) | son père | sa mère | ses parents
@@ -388,7 +388,7 @@ De 17 a 19 se suma: dix-sept, dix-huit, dix-neuf. Las decenas llevan et solo con
 | 50 | cinquante
 | 60 | soixante
 # De 70 a 99: hay que sumar y multiplicar
-| Número | Francés | Se piensa
+|= Número | Francés | Se piensa
 | 70 | soixante-dix | 60 + 10
 | 71 | soixante et onze | 60 + 11
 | 75 | soixante-quinze | 60 + 15
@@ -430,7 +430,7 @@ c La hora; Días y meses; Tiempo y calendario
 v commencer; finir
 # Qué hora es
 Siempre en singular, il est, y con la palabra heures.
-| Hora | Francés
+|= Hora | Francés
 | 3:00 | Il est trois heures.
 | 3:15 | Il est trois heures et quart.
 | 3:30 | Il est trois heures et demie.
@@ -446,7 +446,7 @@ Los días y los meses van en minúscula. El día de la semana sin artículo es u
 > Nous sommes le 14 juillet. = Estamos a 14 de julio.
 Solo el día 1 es ordinal: le premier mai. Después, le deux, le trois.
 # De, à, entre
-| Francés | Español
+|= Francés | Español
 | à huit heures | a las ocho
 | de neuf heures à midi | de nueve a doce
 | vers dix heures | hacia las diez
@@ -479,7 +479,7 @@ c Conversación cotidiana; Deportes y ocio
 v parler; habiter; aimer; travailler; manger; acheter
 # Un solo modelo
 Se quita -er y se añaden las terminaciones. Cuatro de las seis suenan igual: no se oye diferencia entre parle, parles y parlent.
-| Pronombre | parler | Se oye
+|= Pronombre | parler | Se oye
 | je | parle | [parl]
 | tu | parles | [parl]
 | il, elle, on | parle | [parl]
@@ -493,7 +493,7 @@ Ante vocal o h muda, je se reduce: j'aime, j'habite.
 Je mange significa «como» y «estoy comiendo».
 > Qu'est-ce que tu regardes ? Je regarde un film. = ¿Qué estás viendo? Estoy viendo una película.
 # Pequeños cambios de escritura
-| Verbo | Cambio | Motivo
+|= Verbo | Cambio | Motivo
 | manger | nous mangeons | La g conserva su sonido suave
 | commencer | nous commençons | La c conserva el sonido s
 | acheter | j'achète, nous achetons | La e se abre si la terminación es muda
@@ -535,13 +535,13 @@ Ne va delante del verbo y pas detrás. Ante vocal, n'.
 Hablando se cae muchas veces el ne: J'sais pas. Entiéndelo, pero al escribir ponlo siempre.
 # Un, une, des pasan a de
 Después de una negación, un, une, des, du y de la se convierten en de. Ante vocal, d'.
-| Afirmativa | Negativa
+|= Afirmativa | Negativa
 | J'ai un chien. | Je n'ai pas de chien.
 | Il y a des œufs. | Il n'y a pas d'œufs.
 | Je bois du café. | Je ne bois pas de café.
 Dos excepciones. Con être no cambia: Ce n'est pas un problème. Y le, la, les no cambian nunca: Je n'aime pas le café.
 # Otras negaciones
-| Francés | Español
+|= Francés | Español
 | ne… jamais | nunca
 | ne… rien | nada
 | ne… plus | ya no
@@ -578,14 +578,14 @@ s preguntas
 c Conversación cotidiana
 v faire; savoir
 # Tres maneras de preguntar lo mismo
-| Manera | Ejemplo | Cuándo
+|= Manera | Ejemplo | Cuándo
 | Entonación | Tu parles français ? | Hablando, la más usada
 | Est-ce que | Est-ce que tu parles français ? | Neutra, vale siempre
 | Inversión | Parlez-vous français ? | Formal o escrita
 Si hay dos vocales seguidas en la inversión, se mete una t: Parle-t-il français ?
 > Est-ce que vous avez une table ? = ¿Tienen una mesa?
 # Las palabras para preguntar
-| Francés | Español
+|= Francés | Español
 | qui | quién
 | que, qu'est-ce que, quoi | qué
 | où | dónde
@@ -632,7 +632,7 @@ c Adjetivos; Personalidad; Colores
 v être
 # Femenino y plural
 Se añade e en femenino y s en plural. Muchos cambian un poco más.
-| Masculino | Femenino | Modelo
+|= Masculino | Femenino | Modelo
 | petit | petite | + e
 | jeune | jeune | ya acaba en e: igual
 | heureux | heureuse | -eux, -euse
@@ -680,7 +680,7 @@ Es nuestro «hay», y tampoco cambia: il y a un lit, il y a deux lits. Negativo:
 > Il y a un canapé dans le salon. = Hay un sofá en el salón.
 > Dans ma rue, il n'y a pas de magasins. = En mi calle no hay tiendas.
 # Situar
-| Francés | Español
+|= Francés | Español
 | sur, sous | sobre, debajo de
 | dans | dentro de, en
 | devant, derrière | delante de, detrás de
@@ -774,7 +774,7 @@ c Comida; Restaurante; Cantidades
 v manger; boire; vouloir
 # El partitivo, el artículo que el español no tiene
 En español decimos «como pan». En francés no puede faltar algo delante: du pain, «una cantidad de pan».
-| Con | Artículo | Ejemplo
+|= Con | Artículo | Ejemplo
 | masculino | du | du pain, du fromage
 | femenino | de la | de la viande, de la salade
 | vocal o h muda | de l' | de l'eau, de l'huile
@@ -816,7 +816,7 @@ s presente
 c Conversación cotidiana
 v faire; prendre; vouloir; pouvoir; devoir; venir
 # Las formas
-| | faire | prendre | venir
+|= | faire | prendre | venir
 | je | fais | prends | viens
 | tu | fais | prends | viens
 | il | fait | prend | vient
@@ -868,14 +868,14 @@ c Ropa; Compras
 v essayer; payer; porter
 p la taille = la talla; la pointure = el número de zapato; la cabine d'essayage = el probador; en solde = rebajado; cher, chère = caro, cara; bon marché = barato; la caisse = la caja; le ticket = el tique
 # Elegir: quel, ce, celui
-| | Masculino | Femenino | Plural
+|= | Masculino | Femenino | Plural
 | cuál | quel pull ? | quelle robe ? | quels, quelles
 | este | ce pull, cet anorak | cette robe | ces chaussures
 | este de aquí, ese de ahí | celui-ci, celui-là | celle-ci, celle-là | ceux-ci, celles-là
 > Vous préférez quelle robe ? Celle-ci ou celle-là ? = ¿Qué vestido prefiere? ¿Este o ese?
 Robe es femenino en francés: la robe, «el vestido».
 # En la tienda
-| Dependiente | Cliente
+|= Dependiente | Cliente
 | Je peux vous aider ? | Je regarde, merci.
 | Quelle taille faites-vous ? | Je fais du 40.
 | Quelle est votre pointure ? | Je fais du 38.
@@ -913,7 +913,7 @@ c Tiempo y calendario; Casa
 v se lever; se coucher; s'habiller; se laver
 # Me, te, se
 Funcionan casi como en español, con el pronombre siempre delante del verbo.
-| Pronombre | se lever
+|= Pronombre | se lever
 | je | me lève
 | tu | te lèves
 | il, elle, on | se lève
@@ -962,7 +962,7 @@ s interaccion
 c Deportes y ocio; Arte y cultura
 v aimer; préférer; faire; jouer
 # De menos a más
-| Francés | Español
+|= Francés | Español
 | je déteste | odio
 | je n'aime pas (du tout) | no me gusta (nada)
 | j'aime bien | me gusta

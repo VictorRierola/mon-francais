@@ -18,16 +18,16 @@ export const LearnTabs = ({ at }) => (
   </Sub>
 );
 /** La explicación de un módulo: texto, tablas y ejemplos con audio. */
-export const Parts = ({ parts }) => parts.map((x) => (
-  <section key={x.h} className="mb-7"><h3 className="text-xl font-bold mb-2">{x.h}</h3>
+export const Parts = ({ parts }) => parts.map((x, i) => (
+  <section key={i} className={parts[i + 1] && !parts[i + 1].h ? "mb-3" : "mb-7"}>{x.h && <h3 className="text-xl font-bold mb-2">{x.h}</h3>}
     {x.p?.map((t) => <p key={t} className="max-w-[65ch] mb-3"><Rich>{t}</Rich></p>)}
-    {x.table && <Table label={x.h} head={x.table[0]} rows={x.table.slice(1)} />}
+    {x.table && <Table label={x.h || parts[i - 1].h} head={x.head} rows={x.table} />}
     {x.ex && <ul className="grid gap-2 mt-3">{x.ex.map(([a, b]) => <li key={a} className="flex items-center gap-2"><SpeakButton text={a} /><span><span lang="fr" className="font-semibold">{a}</span><br /><span className="soft">{b}</span></span></li>)}</ul>}
   </section>));
 
 const STATE = { flojo: ["Reforzar", "sun"], curso: ["En curso", ""], firme: ["Firme", "ok"] };
 const norm = (s) => stripAccents(clean(s));
-const TEXT = new Map(TOPICS.map((t) => [t.id, norm([t.title, t.hint, ...t.m.parts.flatMap((x) => [x.h, ...(x.p || []), ...(x.table || []).flat(), ...(x.ex || []).flat()])].join(" ").replace(/\*\*/g, ""))]));
+const TEXT = new Map(TOPICS.map((t) => [t.id, norm([t.title, t.hint, ...t.m.parts.flatMap((x) => [x.h || "", ...(x.p || []), ...(x.head || []), ...(x.table || []).flat(), ...(x.ex || []).flat()])].join(" ").replace(/\*\*/g, ""))]));
 export function TheoryPage() {
   const { progress } = useApp();
   const [q, setQ] = useState("");

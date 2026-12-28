@@ -13,7 +13,7 @@ Avoir o être en condicional + participio.
 | on aurait pu | podríamos haber
 > J'aurais aimé te voir. = Me habría gustado verte.
 # La condición irreal del pasado
-| Si + plus-que-parfait | conditionnel passé
+|= Si + plus-que-parfait | conditionnel passé
 | Si tu m'avais appelé, | je serais venu.
 > Si j'avais su, je n'aurais rien dit. = Si lo hubiera sabido, no habría dicho nada.
 El español repite «hubiera» en las dos partes. El francés, nunca: avais con si, aurais en la otra.
@@ -99,7 +99,7 @@ Avoir o être en subjuntivo + participio.
 | Antes | Je doute qu'il soit venu.
 Eso basta también con un verbo principal en pasado: J'étais content qu'il vienne. El español cambiaría a «viniera».
 # Elegir el modo
-| Certeza: indicativo | Duda, juicio: subjuntivo
+|= Certeza: indicativo | Duda, juicio: subjuntivo
 | je suis sûr que | je ne suis pas sûr que
 | il est évident que | il est douteux que
 | il paraît que (dicen que) | il semble que
@@ -226,7 +226,7 @@ c Medios y comunicación; Justicia y crimen
 v déclarer; affirmer; avouer; promettre
 # El salto de tiempos
 Si el verbo principal está en pasado, el resto da un paso atrás.
-| Directo | Il a dit que…
+|= Directo | Il a dit que…
 | présent: je suis | imparfait: il était
 | passé composé: j'ai vu | plus-que-parfait: il avait vu
 | futur: je viendrai | conditionnel: il viendrait
@@ -235,7 +235,7 @@ El imparfait, el plus-que-parfait y el condicional no cambian. Es la misma lógi
 > Il m'a dit qu'il viendrait. = Me dijo que vendría.
 > Elle a avoué qu'elle avait menti. = Confesó que había mentido.
 # Las palabras de tiempo
-| Directo | Indirecto
+|= Directo | Indirecto
 | aujourd'hui | ce jour-là
 | hier | la veille
 | demain | le lendemain
@@ -275,7 +275,7 @@ s relativos
 c Tecnología; Ciencia y universo
 v s'intéresser; participer; dépendre
 # Preposición + lequel, para cosas
-| | Masculino | Femenino | Plurales
+|= | Masculino | Femenino | Plurales
 | con avec, pour, sur | lequel | laquelle | lesquels, lesquelles
 | con à | auquel | à laquelle | auxquels, auxquelles
 | con de | duquel | de laquelle | desquels, desquelles
@@ -370,7 +370,7 @@ v suivre; provoquer; convaincre
 Ayant o étant + participio: algo anterior.
 > Ayant raté le train, elle a pris un taxi. = Como perdió el tren, tomó un taxi.
 # Escritura distinta
-| Participio | Adjetivo
+|= Participio | Adjetivo
 | provoquant | provocant
 | fatiguant | fatigant
 | convainquant | convaincant
@@ -537,7 +537,7 @@ s escritura
 c Oficina y trabajo; Registro culto
 v solliciter; joindre; remercier
 # El esquema
-| Parte | Fórmula
+|= Parte | Fórmula
 | Objeto | Objet : candidature au poste de…
 | Saludo | Madame, Monsieur,
 | Motivo | Suite à votre annonce… Je me permets de vous écrire au sujet de…
@@ -582,7 +582,7 @@ c Opinión y argumentación; Medio ambiente; Tecnología
 v défendre; proposer; convaincre
 # Antes de escribir
 Pregúntate: ¿quién soy, a quién escribo y para qué? El DELF B2 suele pedir una carta, un artículo o una contribución a un foro con una postura clara.
-| Paso | Tiempo aproximado
+|= Paso | Tiempo aproximado
 | Leer la consigna y elegir postura | 5 min
 | Dos o tres argumentos con un ejemplo cada uno | 10 min
 | Escribir | 35 min
@@ -637,7 +637,7 @@ v augmenter; réduire; développer; créer
 > Le musée ferme : la fermeture du musée. = El museo cierra: el cierre del museo.
 # Para qué sirve
 Une dos frases en una, y da títulos.
-| Dos frases | Una frase
+|= Dos frases | Una frase
 | Les prix augmentent. Les clients sont inquiets. | L'augmentation des prix inquiète les clients.
 > L'arrivée du train est prévue à midi. = La llegada del tren está prevista a mediodía.
 # Verbos de apoyo
@@ -774,7 +774,7 @@ v réussir; essayer; refuser; manquer; tenir
 > Il a essayé de me joindre. = Ha intentado localizarme.
 > Elle hésite à partir. = Duda si irse.
 # Delante de un nombre: donde el español engaña
-| Francés | Español
+|= Francés | Español
 | demander quelque chose à quelqu'un | pedir algo a alguien
 | jouer à, jouer de | jugar a, tocar
 | rêver de | soñar con
@@ -914,7 +914,7 @@ c Lenguaje coloquial; Conversación cotidiana
 v bosser; bouffer
 p le boulot = el curro; bosser = currar; bouffer = zampar, comer; la bagnole = el coche; le fric = la pasta; un mec = un tío; une nana, une meuf = una tía; un truc = una cosa; un gamin = un crío; sympa = majo; bof = ni fu ni fa; vachement = un montón
 # Lo que cambia al hablar
-| Estándar | Hablado
+|= Estándar | Hablado
 | Je ne sais pas. | J'sais pas. Chais pas.
 | Il n'y a pas de place. | Y a pas de place.
 | Nous allons partir. | On va partir.

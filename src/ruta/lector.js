@@ -1,7 +1,7 @@
 /** Lee los módulos escritos en ./data/*.js. Una línea, un dato:
  *  @@ id              empieza un módulo          t título · g objetivo
  *  s habilidad        que recibe las respuestas  c categorías; de vocabulario   v verbos;   p palabra = traducción; …
- *  # subtítulo        después: texto, | tabla | (la primera línea es la cabecera), > francés = español
+ *  # subtítulo        después: texto, |= cabecera | de la tabla, | fila | de la tabla, > francés = español
  *  ! mal -> bien : por qué
  *  == practica, == prueba  (práctica y evaluación) y, dentro:
  *  ? pregunta :: correcta | falsa | falsa :: explicación
@@ -38,6 +38,7 @@ export function leer(text, level) {
       else bad("cabecera");
       return;
     }
+    if (line.startsWith("|=")) { if (part.table) part = m.parts[m.parts.push({}) - 1]; part.head = cut(line.slice(2), " | "); part.table = []; return; }
     if (line.startsWith("|")) { (part.table ??= []).push(cut(line.slice(1), " | ")); return; }
     if (line.startsWith("> ")) { const [a, b] = cut(line.slice(2), " = "); if (!b) bad("ejemplo sin traducción"); (part.ex ??= []).push([a, b]); return; }
     (part.p ??= []).push(line);
