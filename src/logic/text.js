@@ -20,7 +20,7 @@ export function variants(entry) {
 /** Formas aceptadas al escribir: todas las variantes, con o sin artículo. */
 export function vocabAnswers(entry) {
   const all = variants(entry);
-  return [...new Set(all.flatMap((a) => { const c = clean(a), b = c.replace(ARTICLE, ""); return b !== c && b.split(" ").length === 1 ? [c, b] : [c]; }))].filter(Boolean);
+  return [...new Set(all.flatMap((a) => { const c = clean(a), b = c.replace(ARTICLE, ""); return b !== c && b.split(" ").length === 1 ? [c, b] : [c]; }).concat(clean(entry)))].filter(Boolean); // la solución copiada tal cual también vale
 }
 /** Lo que lee la voz: sin marcas de gramática. " / " separa piezas que suenan una tras otra. */
 export const spoken = (text) => text;

@@ -205,7 +205,7 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
             <p className="text-xl font-bold" style={{ color: right ? "var(--ok)" : "var(--no)" }}>
               {state === "right" ? "Bien" : state === "accent" ? "Bien, solo faltó el acento" : state === "accent-no" ? "Casi: aquí el acento cambia la palabra" : "Todavía no"}
             </p>
-            {(!right || state === "accent" || item.kind === "order") && <p className="mt-0.5">Respuesta: <b lang="fr" className="text-lg">{item.optLang === "es" ? item.full.fr + ", " + item.answer : item.answer}</b></p>}
+            {(!right || state === "accent" || item.kind === "order") && <p className="mt-0.5">Respuesta: <b lang={item.optLang === "es" && !item.full ? undefined : "fr"} className="text-lg">{item.optLang === "es" && item.full ? item.full.fr + ", " + item.answer : item.answer}</b></p>}
             {right && item.kind !== "order" && item.full && !item.q?.includes("___") && <p className="mt-0.5"><b lang="fr">{item.full.fr}</b>{item.full.es && `, ${item.full.es}`}</p>}
             {item.full?.es && item.q?.includes("___") && !item.note && !item.hint && <p className="mt-0.5">{item.full.es}</p>}
             {item.x && <p className="mt-1 max-w-[60ch]">{item.x}</p>}

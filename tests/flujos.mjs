@@ -6,6 +6,8 @@ const b = await launch(); let bad = 0;
 const ok = (c, m) => { console.log((c ? "ok    " : "FALLO ") + m); if (!c) bad++; return c; };
 const saved = async (page) => { await page.waitForTimeout(600); return page.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY); };
 const now = Date.now(), DATA = { exercises: { correct: 70, total: 92 }, xp: 300, activity: { [day(0)]: 6, [day(1)]: 20 }, learnedVocab: ["le chat", "la maison"], learnedVerbs: ["être"], done: { "t:presentarse": 0.8 }, srs: Object.fromEntries(VOCAB.slice(0, 14).map((v) => ["v:" + v.fr, { ease: 2.5, interval: 3, reps: 2, due: now - 1000 }])), skillMastery: { articulos: { correct: 2, total: 9 }, negacion: { correct: 9, total: 10 } }, settings: { level: "B1", goal: 20, rate: 0.9, onboarded: true } };
+const bareWord = (x) => x.toLowerCase().replace(/[?!.,;:«»]/g, "").trim();
+async function tiles(page, a) { for (const w of a.split(/\s+/).map(bareWord).filter(Boolean)) { const t = page.locator(".tiles:not(.slot) .tile:not([disabled])"), all = await t.allTextContents(), i = all.findIndex((x) => bareWord(x) === w); if (i < 0) throw new Error(`sin ficha ${w} en ${all}`); await t.nth(i).click(); } await page.getByRole("button", { name: "Comprobar" }).click(); }
 /** Responde una sesión entera como una persona: falla lo que no sabe, aprende la respuesta y acierta a la vuelta. */
 async function play(page) {
   const learned = new Map(), kinds = {}; let n = 0;
@@ -17,7 +19,7 @@ async function play(page) {
     const id = await page.evaluate(() => (document.querySelector(".listen-big") ? "A" + window.__said.at(-1) : document.querySelector(".ask").textContent) + "|" + (document.querySelector(".stage-body p.mt-2")?.textContent || "") + [...document.querySelectorAll(".opt span")].map((x) => x.textContent).sort());
     const known = learned.get(id);
     if (k === "choice" || k === "listen") { if (known) await page.locator(".opt").filter({ has: page.getByText(known, { exact: true }) }).first().click(); else await page.keyboard.press("1"); }
-    else if (k === "order") { await page.getByRole("button", { name: "No lo sé" }).click(); }
+    else if (k === "order") { if (known) await tiles(page, known); else await page.getByRole("button", { name: "No lo sé" }).click(); }
     else if (known) { await page.locator("#resp").fill(known); await page.keyboard.press("Enter"); } else await page.getByRole("button", { name: "No lo sé" }).click();
     const v = page.locator(".verdict"), right = await v.evaluate((e) => e.classList.contains("right"));
     if (known && !right) throw new Error(`rechaza la respuesta correcta: ${id} => ${known} :: ${await v.innerText()}`);
@@ -47,7 +49,7 @@ const G = {
     ok(await page.getByText(/^Tu nivel: C2/).count() === 1, `con todo bien da C2 (${n} preguntas, ${unknown} a ciegas)`);
   },
   async sesiones() {
-    const list = ["daily", "review", "weak", "dictation", "order", "skill/articulos", "skill/subjuntivo", "tense/imperatif", "tense/compose/être", "tense/subjimparfait", "cat/Familia", "module/b2-pasiva", "module/c1-registro"];
+    const list = ["daily", "review", "weak", "dictation", "order", "skill/articulos", "skill/subjuntivo", "tense/imperatif", "tense/compose/être", "tense/subjimparfait", "cat/Familia", "module/b2-pasiva", "module/c1-registro"].filter((x) => !process.env.SOLO || process.env.SOLO.split(",").includes(x));
     await Promise.all([0, 1].map(async (w) => { for (const s of list.filter((_, i) => i % 2 === w)) { const { page, ctx, errors } = await open(b, { data: DATA }); try { await goTo(page, "practicar/sesion/" + s); const r = await play(page); ok(await page.getByText("al primer intento").count() === 1 && !errors.length, `${s} ${r.n} ${JSON.stringify(r.kinds)} ${errors[0] || ""}`); } catch (e) { ok(false, s + " " + e.message.slice(0, 300)); } await ctx.close(); } }));
   },
   async ordenar() { // la frase buena se acepta con fichas

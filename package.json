@@ -27,6 +27,8 @@
     "test:pantallas": "node tests/rastreo.mjs 1280 320",
     "test:flujos": "node scripts/correr.mjs tests/flujos.mjs",
     "test:examenes": "node scripts/correr.mjs tests/examenes.mjs",
+    "test:banco": "node tests/banco.mjs",
+    "test:sonido": "node scripts/correr.mjs tests/sonido.mjs",
     "test:unir": "node scripts/correr.mjs tests/unir.mjs"
   },
   "engines": {

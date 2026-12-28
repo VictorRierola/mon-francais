@@ -43,6 +43,8 @@ npm run test:flujos                # uso real: inicio, nivel, sesiones, copia de
 npm run test:examenes              # todos los ejercicios de examen y los seis simulacros
 npm run test:pantallas             # abre todos los enlaces a 1280 y 320 px
 node scripts/correr.mjs tests/solapamiento.mjs 320   # nada se tapa ni se corta (necesita RUTAS del rastreo)
+npm run test:banco                 # los 858 ejercicios de práctica, fallados y acertados
+npm run test:sonido                # las grabaciones suenan de verdad (necesita npm run build:pages)
 npm run test:unir                  # unión del progreso de dos aparatos
 ```
 
