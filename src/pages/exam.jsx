@@ -13,7 +13,7 @@ const TIME = 900;
 const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 function make(level, variant) {
   const r = pick(READINGS.filter((x) => x.level === level && READING_QUESTIONS[x.id]));
-  const reading = r ? READING_QUESTIONS[r.id].map((q, i) => ({ uid: `r${i}`, reading: r, skills: [q.skill || "informacion-especifica"], prompt: "Leia o texto e responda", q: q.q, qLang: "es", options: shuffle(q.o), answer: q.o[0], optLang: "es", x: q.x || (q.proof ? `No texto: “${q.proof}”.` : null) })) : [];
+  const reading = r ? READING_QUESTIONS[r.id].map((q, i) => ({ uid: `r${i}`, reading: r, skills: [q.skill || "informacion"], prompt: "Lee el texto y responde", q: q.q, qLang: "fr", options: shuffle(q.o), answer: q.o[0], optLang: "fr", x: q.x || (q.proof ? `En el texto: “${q.proof}”.` : null) })) : [];
   return [...buildExam(level, variant), ...reading];
 }
 export function ExamPage() {
@@ -50,15 +50,15 @@ export function ExamPage() {
   const begin = () => { endsAt.current = Date.now() + TIME * 1000; setLeft(TIME); setAns({}); setI(0); setOver(false); setExam(make(level, p.settings.variant)); };
 
   if (!exam) return (
-    <main className="main"><Page title="Prova simulada" back={to("praticar")} lead="Gramática, vocabulário e leitura, sem dicas nem correção até o fim. Serve para medir, não para aprender.">
-      <Choice label="Nível" value={level} onChange={setLevel} options={["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => [l, l])} />
-      <button type="button" className="btn mt-6" onClick={begin}>Começar a prova</button>
-      <Section title="Antes de uma prova oficial">
+    <main className="main"><Page title="Prueba rápida" back={to("practicar")} lead="Gramática, vocabulario y lectura, sin pistas ni corrección hasta el final. Sirve para medir, no para aprender.">
+      <Choice label="Nivel" value={level} onChange={setLevel} options={["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => [l, l])} />
+      <button type="button" className="btn mt-6" onClick={begin}>Empezar la prueba</button>
+      <Section title="Antes de un examen oficial">
         <ul className="grid gap-2 max-w-[65ch]">
-          <li className="li">O DELE e o SIELE avaliam leitura, escuta, escrita e fala. Alterne as quatro, não só a sua favorita.</li>
-          <li className="li">Nas leituras, responda antes de abrir a tradução. Na prova ela não existe.</li>
-          <li className="li">Leia a explicação também quando acertar: o que ajuda na prova é a regra, não a frase.</li>
-          <li className="li">Faça uma prova simulada por semana. Só suba de nível quando passar de 80%.</li>
+          <li className="li">El DELF, el DALF, el TCF y el TEF evalúan leer, escuchar, escribir y hablar. Alterna las cuatro, no solo tu favorita.</li>
+          <li className="li">En las lecturas, responde antes de abrir la traducción. En el examen no existe.</li>
+          <li className="li">Lee la explicación también cuando aciertes: lo que ayuda en el examen es la regla, no la frase.</li>
+          <li className="li">Haz una prueba por semana. Sube de nivel solo cuando pases del 80 %.</li>
         </ul>
       </Section>
     </Page></main>
@@ -67,26 +67,26 @@ export function ExamPage() {
     const ok = exam.filter((q) => ans[q.uid] === q.answer).length; const pct = Math.round((ok / exam.length) * 100);
     const weak = [...new Set(exam.filter((q) => ans[q.uid] !== q.answer).map((q) => q.skills[0]))];
     return (
-      <main className="main"><Page title={`${ok} de ${exam.length}, ${pct}%`} name="Resultado da prova" back={to("praticar")} lead={pct >= 80 ? `O nível ${level} está firme. Pode encarar o seguinte.` : pct >= 60 ? `Você passaria no ${level}, com folga pequena.` : `O ${level} ainda precisa de prática. Comece pelos temas abaixo.`}>
-        {weak.length > 0 && <p className="mb-4">Temas com erro: {weak.map((s) => SKILL_BY_ID[s]?.label.toLowerCase()).filter(Boolean).join(", ")}.</p>}
-        <div className="flex flex-wrap gap-3 mb-6"><a className="btn" href={to("praticar", "sessao", "weak")}>Treinar pontos fracos</a><button type="button" className="btn line" onClick={() => setExam(null)}>Fazer outra prova</button></div>
-        <Rows>{exam.map((q) => { const good = ans[q.uid] === q.answer; return <div key={q.uid} className="row" style={{ alignItems: "start" }}><Tag tone={good ? "ok" : "no"}>{good ? "Certa" : "Errada"}</Tag><div className="grow"><p lang={q.qLang === "es" ? "es" : undefined}>{q.q.includes("___") ? <GapText text={q.q} fill={q.answer} tone="right" /> : q.q}</p>{!q.q.includes("___") && <p><b lang={q.optLang === "es" ? "es" : undefined}>{q.answer}</b></p>}{!good && <p className="soft">{ans[q.uid] ? `Você marcou: ${ans[q.uid]}` : "Sem resposta"}</p>}{q.x && <p>{q.x}</p>}</div></div>; })}</Rows>
+      <main className="main"><Page title={`${ok} de ${exam.length}, ${pct}%`} name="Resultado da prova" back={to("practicar")} lead={pct >= 80 ? `El nivel ${level} está firme. Puedes ir a por el siguiente.` : pct >= 60 ? `Aprobarías el ${level}, por poco margen.` : `O ${level} todavía necesita práctica. Empieza por los temas de abajo.`}>
+        {weak.length > 0 && <p className="mb-4">Temas con fallos: {weak.map((s) => SKILL_BY_ID[s]?.label.toLowerCase()).filter(Boolean).join(", ")}.</p>}
+        <div className="flex flex-wrap gap-3 mb-6"><a className="btn" href={to("practicar", "sesion", "weak")}>Entrenar puntos débiles</a><button type="button" className="btn line" onClick={() => setExam(null)}>Hacer otra prueba</button></div>
+        <Rows>{exam.map((q) => { const good = ans[q.uid] === q.answer; return <div key={q.uid} className="row" style={{ alignItems: "start" }}><Tag tone={good ? "ok" : "no"}>{good ? "Bien" : "Mal"}</Tag><div className="grow"><p lang={q.qLang === "fr" ? "fr" : undefined}>{q.q.includes("___") ? <GapText text={q.q} fill={q.answer} tone="right" /> : q.q}</p>{!q.q.includes("___") && <p><b lang={q.optLang === "fr" ? "fr" : undefined}>{q.answer}</b></p>}{!good && <p className="soft">{ans[q.uid] ? `Has marcado: ${ans[q.uid]}` : "Sin respuesta"}</p>}{q.x && <p>{q.x}</p>}</div></div>; })}</Rows>
       </Page></main>
     );
   }
   const q = exam[i];
   return (
     <main className="stage">
-      <div className="stage-top"><b className={left < 60 ? "" : "soft"} style={left < 60 ? { color: "var(--no)" } : undefined}><span className="vh">Tempo restante </span><span className="tabular-nums">{clock(left)}</span></b><div className="flex-1"><Meter value={exam.length - missing} max={exam.length} label="Respondidas" /></div><button type="button" className="btn line" onClick={() => setAsk(true)}>Entregar</button></div>
+      <div className="stage-top"><b className={left < 60 ? "" : "soft"} style={left < 60 ? { color: "var(--no)" } : undefined}><span className="vh">Tiempo restante </span><span className="tabular-nums">{clock(left)}</span></b><div className="flex-1"><Meter value={exam.length - missing} max={exam.length} label="Respondidas" /></div><button type="button" className="btn line" onClick={() => setAsk(true)}>Entregar</button></div>
       <div className="stage-body">
         <div className="glyph" aria-hidden="true">¿</div>
-        <div><p className="soft">Questão {i + 1} de {exam.length}. {q.prompt}</p>
-          {q.reading && <div lang="es" className="reader panel my-4 max-h-[40vh] overflow-y-auto" tabIndex={0} aria-label="Texto" style={{ fontSize: "1.15rem" }}>{q.reading.paragraphs.map((x, k) => <p key={k}>{x.es}</p>)}</div>}
-          <h1 ref={head} tabIndex={-1} className="ask" lang={q.qLang === "es" ? "es" : "pt-BR"}>{q.q.includes("___") ? <GapText text={q.q} /> : q.q}</h1>{q.note && <p className="soft mt-1">{q.note}</p>}{q.hint && <p lang="es"><b>{q.hint}</b></p>}</div>
-        <div className="full"><div className="opts" role="group" aria-label="Alternativas">{q.options.map((o) => <button key={o} type="button" aria-pressed={ans[q.uid] === o} className={`opt ${ans[q.uid] === o ? "sel" : ""}`} onClick={() => setAns({ ...ans, [q.uid]: o })}><span lang={q.optLang === "es" ? "es" : undefined}>{o}</span></button>)}</div>
-          <div className="flex justify-between gap-3 mt-7"><button type="button" className="btn line" disabled={!i} onClick={() => setI(i - 1)}>Anterior</button>{i + 1 < exam.length ? <button type="button" className="btn" onClick={() => setI(i + 1)}>Próxima</button> : <button type="button" className="btn" onClick={() => setAsk(true)}>Entregar</button>}</div></div>
+        <div><p className="soft">Pregunta {i + 1} de {exam.length}. {q.prompt}</p>
+          {q.reading && <div lang="fr" className="reader panel my-4 max-h-[40vh] overflow-y-auto" tabIndex={0} aria-label="Texto" style={{ fontSize: "1.15rem" }}>{q.reading.paragraphs.map((x, k) => <p key={k}>{x.fr}</p>)}</div>}
+          <h1 ref={head} tabIndex={-1} className="ask" lang={q.qLang === "fr" ? "fr" : "es"}>{q.q.includes("___") ? <GapText text={q.q} /> : q.q}</h1>{q.note && <p className="soft mt-1">{q.note}</p>}{q.hint && <p lang="fr"><b>{q.hint}</b></p>}</div>
+        <div className="full"><div className="opts" role="group" aria-label="Opciones">{q.options.map((o) => <button key={o} type="button" aria-pressed={ans[q.uid] === o} className={`opt ${ans[q.uid] === o ? "sel" : ""}`} onClick={() => setAns({ ...ans, [q.uid]: o })}><span lang={q.optLang === "fr" ? "fr" : undefined}>{o}</span></button>)}</div>
+          <div className="flex justify-between gap-3 mt-7"><button type="button" className="btn line" disabled={!i} onClick={() => setI(i - 1)}>Anterior</button>{i + 1 < exam.length ? <button type="button" className="btn" onClick={() => setI(i + 1)}>Siguiente</button> : <button type="button" className="btn" onClick={() => setAsk(true)}>Entregar</button>}</div></div>
       </div>
-      <Modal open={ask} onClose={() => setAsk(false)} title="Entregar a prova?"><p>{missing ? `Faltam ${missing} ${missing === 1 ? "questão" : "questões"} sem resposta.` : "Todas as questões estão respondidas."}</p><div className="flex flex-wrap gap-3 mt-5"><button type="button" className="btn" onClick={finish}>Entregar</button><button type="button" className="btn line" onClick={() => setAsk(false)}>Voltar à prova</button></div></Modal>
+      <Modal open={ask} onClose={() => setAsk(false)} title="¿Entregar la prueba?"><p>{missing ? `Faltan ${missing} ${missing === 1 ? "pregunta" : "preguntas"} sin respuesta.` : "Todas las preguntas están respondidas."}</p><div className="flex flex-wrap gap-3 mt-5"><button type="button" className="btn" onClick={finish}>Entregar</button><button type="button" className="btn line" onClick={() => setAsk(false)}>Volver a la prueba</button></div></Modal>
     </main>
   );
 }

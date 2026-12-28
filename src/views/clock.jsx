@@ -98,7 +98,7 @@ export function InteractiveClock({ registerAnswer }) {
       <Choice label="Modo" value={mode} onChange={(m) => { setMode(m); if (m === "reto") newChallenge(); else setChecked(null); }} options={[["libre", "Explorar"], ["reto", "Desafio"]]} />
       {mode === "reto" && target && (
         <div className="note note-tip my-4 flex items-center justify-between flex-wrap gap-3">
-          <p className="text-xl">Ajuste o relógio: <b lang="es">{timePhrase(target.hour24, target.minute).fr}</b></p>
+          <p className="text-xl">Ajuste o relógio: <b lang="fr">{timePhrase(target.hour24, target.minute).fr}</b></p>
           <button type="button" className="link min-h-[2.75rem]" onClick={newChallenge}>Outra hora</button>
         </div>
       )}
@@ -134,7 +134,7 @@ export function InteractiveClock({ registerAnswer }) {
           </div>
           <Choice label="Período" value={period} onChange={(x) => { setPeriod(x); setChecked(null); }} options={[["AM", "Antes do meio-dia"], ["PM", "Depois do meio-dia"]]} />
           <div aria-live="polite" className="mt-4">
-            {(mode === "libre" || checked === true) && <div className="flex items-start gap-2"><div><p lang="es" className="text-2xl">{phrase.fr}</p><p className="soft">{phrase.es}</p></div><SpeakButton text={phrase.fr} /></div>}
+            {(mode === "libre" || checked === true) && <div className="flex items-start gap-2"><div><p lang="fr" className="text-2xl">{phrase.fr}</p><p className="soft">{phrase.fr}</p></div><SpeakButton text={phrase.fr} /></div>}
             {checked === false && <p style={{ color: RED }}><b>Ainda não.</b> {revealed ? <>Era {targetLabel}.</> : <button type="button" className="link" onClick={() => setRevealed(true)}>Ver a hora em números</button>}</p>}
             {checked === true && <p style={{ color: "var(--ok)" }}><b>Certo.</b></p>}
           </div>
@@ -142,7 +142,7 @@ export function InteractiveClock({ registerAnswer }) {
         </div>
       </div>
       <p className="soft mt-6 pt-4 border-t max-w-[65ch]" style={{ borderColor: "var(--line)" }}>
-        <span lang="es">Es la una</span>, mas <span lang="es">son las dos</span>. Até a meia hora se soma: <span lang="es">y cuarto, y media</span>. Depois se subtrai da hora seguinte: <span lang="es">menos cuarto</span>. Em boa parte da América Latina também se diz <span lang="es">un cuarto para las tres</span>.
+        <span lang="fr">Es la una</span>, mas <span lang="fr">son las dos</span>. Até a meia hora se soma: <span lang="fr">y cuarto, y media</span>. Depois se subtrai da hora seguinte: <span lang="fr">menos cuarto</span>. Em boa parte da América Latina também se diz <span lang="fr">un cuarto para las tres</span>.
       </p>
     </Card>
   );

@@ -1,5 +1,5 @@
 /** Rascunhos de escrita: cada conta tem os seus. Ao trocar de conta, os da anterior saem da vista. */
-const EXAMS = "meu-espanhol-exames-rascunhos", OLD = "meu-espanhol-rascunho-", STASH = "meu-espanhol-rascunhos:";
+const EXAMS = "mon-francais-examenes-borradores", OLD = "mon-francais-borrador-", STASH = "mon-francais-borradores:";
 const keys = () => Object.keys(localStorage).filter((k) => k === EXAMS || k.startsWith(OLD));
 const ours = (k) => k === EXAMS || k.startsWith(OLD);
 const parse = (s) => { try { const d = JSON.parse(s); return d && typeof d === "object" && !Array.isArray(d) ? d : {}; } catch { return {}; } };

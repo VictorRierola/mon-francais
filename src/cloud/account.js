@@ -5,24 +5,24 @@ import { draftsText, dropDrafts, mergeDrafts, parseDrafts, readDrafts, swapDraft
 import { countersOf, hasStudy, merge } from "./merge.js";
 
 export const CLOUD = !!__CLOUD__;
-const WHO = "meu-espanhol-conta", META = "meu-espanhol-nuvem:";
-const load = () => (__CLOUD__ ? import("./firebase.js") : Promise.reject(new Error("sem nuvem")));
+const WHO = "mon-francais-cuenta", META = "mon-francais-nube:";
+const load = () => (__CLOUD__ ? import("./firebase.js") : Promise.reject(new Error("sin nube")));
 const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* sem espaço */ } };
 /** Conta aberta neste navegador, conhecida antes de o Firebase carregar. */
 export const savedUid = () => (CLOUD ? get(WHO)?.uid || null : null);
 
 const TEXT = {
-  "auth/email-already-in-use": "Já existe uma conta com este e-mail. Entre com ela ou recupere a senha.",
-  "auth/invalid-credential": "E-mail ou senha incorretos.", "auth/wrong-password": "Senha incorreta.", "auth/user-not-found": "E-mail ou senha incorretos.",
-  "auth/invalid-login-credentials": "E-mail ou senha incorretos.",
-  "auth/invalid-email": "Este e-mail não parece válido. Confira se falta alguma letra.",
-  "auth/weak-password": "Senha fraca. Use pelo menos 8 caracteres.", "auth/password-does-not-meet-requirements": "Senha fraca. Use pelo menos 8 caracteres, com letras e números.",
-  "auth/too-many-requests": "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.", "auth/quota-exceeded": "O envio de e-mails chegou ao limite de hoje. Tente amanhã.",
-  "auth/network-request-failed": "Sem conexão com a internet. Verifique e tente de novo.", unavailable: "Sem conexão com a internet. Verifique e tente de novo.",
-  "auth/user-disabled": "Esta conta foi desativada.",
+  "auth/email-already-in-use": "Ya existe una cuenta con este correo. Entra con ella o recupera la contraseña.",
+  "auth/invalid-credential": "Correo o contraseña incorrectos.", "auth/wrong-password": "Contraseña incorrecta.", "auth/user-not-found": "Correo o contraseña incorrectos.",
+  "auth/invalid-login-credentials": "Correo o contraseña incorrectos.",
+  "auth/invalid-email": "Este correo no parece válido. Mira si falta alguna letra.",
+  "auth/weak-password": "Contraseña débil. Usa al menos 8 caracteres.", "auth/password-does-not-meet-requirements": "Contraseña débil. Usa al menos 8 caracteres, con letras y números.",
+  "auth/too-many-requests": "Demasiados intentos seguidos. Espera unos minutos y prueba otra vez.", "auth/quota-exceeded": "El envío de correos ha llegado al límite de hoy. Prueba mañana.",
+  "auth/network-request-failed": "Sin conexión a internet. Compruébala y prueba otra vez.", unavailable: "Sin conexión a internet. Compruébala y prueba otra vez.",
+  "auth/user-disabled": "Esta cuenta está desactivada.",
 };
-export const explain = (e) => TEXT[e?.code] || TEXT[String(e?.code || "").replace("firestore/", "")] || "Não deu certo agora. Tente de novo em alguns minutos.";
+export const explain = (e) => TEXT[e?.code] || TEXT[String(e?.code || "").replace("firestore/", "")] || "Ahora no ha funcionado. Prueba otra vez en unos minutos.";
 const within = (ms, p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error("tempo"), { code: "unavailable" })), ms))]);
 
 export const AccountContext = createContext({ enabled: false, user: null });

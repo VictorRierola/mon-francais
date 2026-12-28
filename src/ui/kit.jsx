@@ -13,9 +13,9 @@ export const Meter = ({ value, max = 1, label, tone = "" }) => (
 export const Dot = ({ on, half, children }) => <span className={`dot ${on ? "on" : half ? "half" : ""}`} aria-hidden="true">{on ? <Check size={15} strokeWidth={3} /> : children}</span>;
 
 /** Título da página. Recebe o foco ao navegar, para o leitor de tela anunciar a troca. */
-export function Page({ title, name, back, backLabel = "Voltar", lead, aside, children }) {
+export function Page({ title, name, back, backLabel = "Volver", lead, aside, children }) {
   const ref = useRef(null);
-  useEffect(() => { document.title = `${name || title} | Meu Espanhol`; ref.current?.focus({ preventScroll: true }); }, [name || title]);
+  useEffect(() => { document.title = `${name || title} | Mon Français`; ref.current?.focus({ preventScroll: true }); }, [name || title]);
   return (
     <>
       <header className="mb-6">
@@ -60,7 +60,7 @@ export function Modal({ open, onClose, title, children }) {
   useEffect(() => { const d = ref.current; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
   return (
     <dialog ref={ref} onClose={onClose} closedby="any" aria-labelledby="dlg" onClick={(e) => { if (e.target === ref.current) ref.current.close(); }}>
-      <div className="flex items-start justify-between gap-4 mb-3"><h2 id="dlg">{title}</h2><button type="button" className="say -mt-2 -mr-2" aria-label="Fechar" onClick={() => ref.current.close()}><X size={20} aria-hidden="true" /></button></div>
+      <div className="flex items-start justify-between gap-4 mb-3"><h2 id="dlg">{title}</h2><button type="button" className="say -mt-2 -mr-2" aria-label="Cerrar" onClick={() => ref.current.close()}><X size={20} aria-hidden="true" /></button></div>
       {children}
     </dialog>
   );

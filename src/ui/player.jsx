@@ -16,14 +16,14 @@ export function GapText({ text, fill, tone }) {
   const parts = text.split("___");
   const words = fill == null ? [] : parts.length > 2 ? (fill.includes(",") ? fill.split(/,\s*/) : fill.split(" ")) : [fill];
   return parts.map((p, i) => (
-    <React.Fragment key={i}>{p}{i < parts.length - 1 && <span className={`gap ${fill != null ? "filled " + tone : ""}`}>{fill != null ? words[i] : <span className="vh">lacuna</span>}</span>}</React.Fragment>
+    <React.Fragment key={i}>{p}{i < parts.length - 1 && <span className={`gap ${fill != null ? "filled " + tone : ""}`}>{fill != null ? words[i] : <span className="vh">hueco</span>}</span>}</React.Fragment>
   ));
 }
 
 export function AccentKeys({ onKey }) {
   return (
-    <div className="keys" role="group" aria-label="Letras com acento">
-      {["á", "é", "í", "ó", "ú", "ü", "ñ"].map((k) => <button key={k} type="button" lang="es" onMouseDown={(e) => e.preventDefault()} onClick={() => onKey(k)}>{k}</button>)}
+    <div className="keys" role="group" aria-label="Letras con acento">
+      {["á", "é", "í", "ó", "ú", "ü", "ñ"].map((k) => <button key={k} type="button" lang="fr" onMouseDown={(e) => e.preventDefault()} onClick={() => onKey(k)}>{k}</button>)}
     </div>
   );
 }
@@ -38,11 +38,11 @@ function makeTiles(item) {
 }
 function OrderInput({ tiles, picks, setPicks, locked }) {
   return (
-    <div lang="es">
-      <div className="tiles slot" role="group" aria-label="Sua frase">
-        {picks.map((t) => <button key={t} type="button" className="tile" disabled={locked} style={locked ? { visibility: "visible" } : undefined} aria-label={`Tirar ${tiles[t]}`} onClick={() => setPicks(picks.filter((p) => p !== t))}>{tiles[t]}</button>)}
+    <div lang="fr">
+      <div className="tiles slot" role="group" aria-label="Tu frase">
+        {picks.map((t) => <button key={t} type="button" className="tile" disabled={locked} style={locked ? { visibility: "visible" } : undefined} aria-label={`Quitar ${tiles[t]}`} onClick={() => setPicks(picks.filter((p) => p !== t))}>{tiles[t]}</button>)}
       </div>
-      {!locked && <div className="tiles" role="group" aria-label="Palavras disponíveis">
+      {!locked && <div className="tiles" role="group" aria-label="Palabras disponibles">
         {tiles.map((w, i) => <button key={i} type="button" className="tile" disabled={picks.includes(i)} onClick={() => setPicks([...picks, i])}>{w}</button>)}
       </div>}
     </div>
@@ -134,8 +134,8 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
   return (
     <main className="stage">
       <div className="stage-top">
-        <button type="button" className="say" aria-label="Sair da sessão" onClick={onExit}><X size={22} aria-hidden="true" /></button>
-        <div className="flex-1"><Meter value={i} max={queue.length} label={`Exercício ${i + 1} de ${queue.length}`} /></div>
+        <button type="button" className="say" aria-label="Salir de la sesión" onClick={onExit}><X size={22} aria-hidden="true" /></button>
+        <div className="flex-1"><Meter value={i} max={queue.length} label={`Ejercicio ${i + 1} de ${queue.length}`} /></div>
         <span className="soft tabular-nums" aria-hidden="true">{i + 1}/{queue.length}</span>
       </div>
 
@@ -144,9 +144,9 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
           <div className="glyph" aria-hidden="true">¡</div>
           <div>
             <p className="soft mb-1">{item.prompt}</p>
-            <div className="flex items-center gap-2"><h1 ref={askRef} tabIndex={-1} lang="es" className="ask" style={{ fontWeight: 700 }}>{item.full.es}</h1><SpeakButton text={item.say} size={24} /></div>
-            <p className="text-2xl mt-1">{item.full.pt}</p>
-            {item.example && <div className="mt-6 pt-4 border-t flex gap-3 justify-between" style={{ borderColor: "var(--line)" }}><div><p lang="es" className="es">{item.example.es}</p><p className="tr">{item.example.pt}</p></div><SpeakButton text={item.example.es} /></div>}
+            <div className="flex items-center gap-2"><h1 ref={askRef} tabIndex={-1} lang="fr" className="ask" style={{ fontWeight: 700 }}>{item.full.fr}</h1><SpeakButton text={item.say} size={24} /></div>
+            <p className="text-2xl mt-1">{item.full.es}</p>
+            {item.example && <div className="mt-6 pt-4 border-t flex gap-3 justify-between" style={{ borderColor: "var(--line)" }}><div><p lang="fr" className="fr">{item.example.fr}</p><p className="tr">{item.example.es}</p></div><SpeakButton text={item.example.fr} /></div>}
             <button type="button" className="btn mt-7" onClick={next}>Continuar</button>
           </div>
         </div>
@@ -154,19 +154,19 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
         <form className="stage-body" onSubmit={submit} key={i}>
           <div className={`glyph ${tone}`} aria-hidden="true">{right ? "¡" : "¿"}</div>
           <div className="min-w-0">
-            <p className="soft mb-1" id="prompt">{item.retry ? "De novo: " : ""}{item.retry ? item.prompt.toLowerCase() : item.prompt}</p>
+            <p className="soft mb-1" id="prompt">{item.retry ? "Otra vez: " : ""}{item.retry ? item.prompt.toLowerCase() : item.prompt}</p>
             {isAudio && !hideAudio ? (
               <div className="flex items-center gap-4 my-2">
                 <h1 className="vh">{item.prompt}</h1>
-                <button type="button" ref={askRef} className="listen-big" aria-label="Ouvir de novo" onClick={() => speak(spoken(item.say))}><Volume2 size={36} aria-hidden="true" /></button>
-                <button type="button" className="link min-h-[2.75rem]" onClick={() => speak(spoken(item.say), { slow: true })}>Mais devagar</button>
+                <button type="button" ref={askRef} className="listen-big" aria-label="Escuchar otra vez" onClick={() => speak(spoken(item.say))}><Volume2 size={36} aria-hidden="true" /></button>
+                <button type="button" className="link min-h-[2.75rem]" onClick={() => speak(spoken(item.say), { slow: true })}>Más despacio</button>
               </div>
             ) : (
-              <h1 ref={askRef} tabIndex={-1} className="ask" lang={hideAudio ? (item.kind === "listen" ? "es" : "pt-BR") : item.qLang === "es" ? "es" : "pt-BR"}>
-                {hideAudio ? (item.kind === "listen" ? item.full.es : item.full.pt) : item.q.includes("___") ? <GapText text={item.q} fill={state ? item.answer : null} tone="right" /> : item.q}
+              <h1 ref={askRef} tabIndex={-1} className="ask" lang={hideAudio ? (item.kind === "listen" ? "fr" : "es") : item.qLang === "fr" ? "fr" : "es"}>
+                {hideAudio ? (item.kind === "listen" ? item.full.fr : item.full.es) : item.q.includes("___") ? <GapText text={item.q} fill={state ? item.answer : null} tone="right" /> : item.q}
               </h1>
             )}
-            {(item.hint || item.note) && <p className="mt-2 text-lg">{item.hint && <b className="mr-2" lang={item.kind === "type" && item.strict ? "es" : undefined}>{item.hint}</b>}{item.note && <span className="soft">{item.note}</span>}</p>}
+            {(item.hint || item.note) && <p className="mt-2 text-lg">{item.hint && <b className="mr-2" lang={item.kind === "type" && item.strict ? "fr" : undefined}>{item.hint}</b>}{item.note && <span className="soft">{item.note}</span>}</p>}
           </div>
           <div className="full">
             {item.options && (
@@ -174,14 +174,14 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
                 {item.options.map((o, k) => {
                   const mine = state && given === o;
                   const cls = state ? (o === item.answer ? "right" : mine ? "wrong" : "") : "";
-                  return <button key={o} type="button" className={`opt ${cls}`} disabled={!!state} onClick={() => choose(o)}><kbd aria-hidden="true">{k + 1}</kbd><span lang={item.optLang === "es" ? "es" : undefined}>{o}</span></button>;
+                  return <button key={o} type="button" className={`opt ${cls}`} disabled={!!state} onClick={() => choose(o)}><kbd aria-hidden="true">{k + 1}</kbd><span lang={item.optLang === "fr" ? "fr" : undefined}>{o}</span></button>;
                 })}
               </div>
             )}
             {(item.kind === "type" || item.kind === "dictation") && (
               <div className="mt-6">
-                <label htmlFor="resp" className="vh">Sua resposta em espanhol</label>
-                <input id="resp" ref={inputRef} lang="es" className="field" style={{ fontSize: "1.45rem", minHeight: "3.5rem" }} value={value} readOnly={!!state} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="Escreva aqui" aria-describedby="prompt"
+                <label htmlFor="resp" className="vh">Tu respuesta en francés</label>
+                <input id="resp" ref={inputRef} lang="fr" className="field" style={{ fontSize: "1.45rem", minHeight: "3.5rem" }} value={value} readOnly={!!state} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="Escribe aquí" aria-describedby="prompt"
                   onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault(); }} />
                 {!state && <AccentKeys onKey={addKey} />}
               </div>
@@ -189,9 +189,9 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
             {item.kind === "order" && <OrderInput tiles={tiles} picks={picks} setPicks={setPicks} locked={!!state} />}
             {!state && (
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
-                {!item.options && <button type="submit" className="btn" disabled={item.kind === "order" ? !picks.length : !value.trim()}>Verificar</button>}
-                {!item.options && <button type="button" className="link min-h-[2.75rem]" onClick={() => settle("wrong", "")}>Não sei</button>}
-                {isAudio && !muted && <button type="button" className="link min-h-[2.75rem]" onClick={() => setMuted(true)}>Não posso ouvir agora</button>}
+                {!item.options && <button type="submit" className="btn" disabled={item.kind === "order" ? !picks.length : !value.trim()}>Comprobar</button>}
+                {!item.options && <button type="button" className="link min-h-[2.75rem]" onClick={() => settle("wrong", "")}>No lo sé</button>}
+                {isAudio && !muted && <button type="button" className="link min-h-[2.75rem]" onClick={() => setMuted(true)}>Ahora no puedo escuchar</button>}
               </div>
             )}
           </div>
@@ -202,14 +202,14 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
         {state && <div>
           <div>
             <p className="text-xl font-bold" style={{ color: right ? "var(--ok)" : "var(--no)" }}>
-              {state === "right" ? "Certo" : state === "accent" ? "Certo, só faltou o acento" : state === "accent-no" ? "Quase: aqui o acento muda a palavra" : "Ainda não"}
+              {state === "right" ? "Bien" : state === "accent" ? "Bien, solo faltó el acento" : state === "accent-no" ? "Casi: aquí el acento cambia la palabra" : "Todavía no"}
             </p>
-            {(!right || state === "accent" || item.kind === "order") && <p className="mt-0.5">Resposta: <b lang="es" className="text-lg">{item.optLang === "pt" ? item.full.es + ", " + item.answer : item.answer}</b></p>}
-            {right && item.kind !== "order" && item.full && !item.q?.includes("___") && <p className="mt-0.5"><b lang="es">{item.full.es}</b>{item.full.pt && `, ${item.full.pt}`}</p>}
-            {item.full?.pt && item.q?.includes("___") && !item.note && !item.hint && <p className="mt-0.5">{item.full.pt}</p>}
+            {(!right || state === "accent" || item.kind === "order") && <p className="mt-0.5">Respuesta: <b lang="fr" className="text-lg">{item.optLang === "es" ? item.full.fr + ", " + item.answer : item.answer}</b></p>}
+            {right && item.kind !== "order" && item.full && !item.q?.includes("___") && <p className="mt-0.5"><b lang="fr">{item.full.fr}</b>{item.full.es && `, ${item.full.es}`}</p>}
+            {item.full?.es && item.q?.includes("___") && !item.note && !item.hint && <p className="mt-0.5">{item.full.es}</p>}
             {item.x && <p className="mt-1 max-w-[60ch]">{item.x}</p>}
-            {!item.x && !right && item.example && <p className="mt-1" lang="es">{item.example.es}</p>}
-            {topic && <a className="link inline-block mt-1" href={to("aprender", "tema", topic.id)}>Rever a explicação</a>}
+            {!item.x && !right && item.example && <p className="mt-1" lang="fr">{item.example.fr}</p>}
+            {topic && <a className="link inline-block mt-1" href={to("aprender", "tema", topic.id)}>Repasar la explicación</a>}
           </div>
           <button ref={nextRef} type="button" className="btn" onClick={next}>Continuar</button>
         </div>}
@@ -235,34 +235,34 @@ function Summary({ log, title, start, onExit, extra }) {
         <div className="glyph right" aria-hidden="true">!</div>
         <div>
           <p className="soft">{title}</p>
-          <h1 ref={ref} tabIndex={-1}>{hit ? "Meta de hoje cumprida" : pct === 1 ? "Tudo certo na primeira" : pct >= 0.7 ? "Boa sessão" : "Difícil, e é assim que se aprende"}</h1>
-          <p className="text-lg mt-2">{ok} de {log.length} na primeira tentativa, {progress.xp - start.xp} pontos.</p>
+          <h1 ref={ref} tabIndex={-1}>{hit ? "Meta de hoy cumplida" : pct === 1 ? "Todo bien a la primera" : pct >= 0.7 ? "Buena sesión" : "Difícil, y así es como se aprende"}</h1>
+          <p className="text-lg mt-2">{ok} de {log.length} al primer intento, {progress.xp - start.xp} puntos.</p>
         </div>
         <div className="full mt-7 grid gap-6">
           <div>
-            <p className="mb-2">{today >= goal ? `Hoje: ${today} respostas. ` : `Hoje: ${today} de ${goal} respostas. `}{streak > 1 ? `${streak} dias seguidos.` : "Volte amanhã para começar uma sequência."}</p>
-            <Meter value={today} max={goal} label="Meta de hoje" tone={today >= goal ? "ok" : ""} />
+            <p className="mb-2">{today >= goal ? `Hoy: ${today} respuestas. ` : `Hoy: ${today} de ${goal} respuestas. `}{streak > 1 ? `${streak} días seguidos.` : "Vuelve mañana para empezar una racha."}</p>
+            <Meter value={today} max={goal} label="Meta de hoy" tone={today >= goal ? "ok" : ""} />
           </div>
           {wrong.length > 0 && (
             <div>
-              <h2 className="mb-2">Para olhar de novo</h2>
+              <h2 className="mb-2">Para mirar otra vez</h2>
               <ul className="rows" role="list">
                 {wrong.map(({ item, given }, i) => (
                   <li key={i} className="row" style={{ alignItems: "start" }}>
                     <div className="grow">
-                      <p lang="es" className="es font-semibold">{item.full?.es || item.answer}</p>
-                      {(item.full?.pt || (item.qLang === "pt" && item.q)) && <p className="tr">{item.full?.pt || item.q}</p>}
-                      {given && <p className="soft">Você respondeu: {given}</p>}
+                      <p lang="fr" className="fr font-semibold">{item.full?.fr || item.answer}</p>
+                      {(item.full?.es || (item.qLang === "es" && item.q)) && <p className="tr">{item.full?.es || item.q}</p>}
+                      {given && <p className="soft">Has respondido: {given}</p>}
                       {item.x && <p>{item.x}</p>}
                     </div>
-                    <SpeakButton text={item.full?.es || item.answer} />
+                    <SpeakButton text={item.full?.fr || item.answer} />
                   </li>
                 ))}
               </ul>
-              <p className="soft mt-2">Tudo isso já está na sua revisão de amanhã.</p>
+              <p className="soft mt-2">Todo esto ya está en tu repaso de mañana.</p>
             </div>
           )}
-          <div className="flex flex-wrap gap-3">{extra}<button type="button" className={`btn ${extra ? "line" : ""}`} onClick={onExit}>{extra ? "Sair" : "Continuar"}</button></div>
+          <div className="flex flex-wrap gap-3">{extra}<button type="button" className={`btn ${extra ? "line" : ""}`} onClick={onExit}>{extra ? "Salir" : "Continuar"}</button></div>
         </div>
       </div>
     </main>

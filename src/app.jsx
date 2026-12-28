@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ProgressContext, computeStreak, useProgressStore } from "./logic/progress.js";
 import { AccountContext, savedUid, useAccountStore } from "./cloud/account.js";
 import { ExamsArea, ExamsDoor } from "./exames/index.jsx";
-import { hasSpanishVoice, setSpeechPrefs } from "./logic/speech.js";
+import { hasFrenchVoice, setSpeechPrefs } from "./logic/speech.js";
 import { AccountPage, AccountStage, PrivacyPage } from "./pages/account.jsx";
 import { ExamPage } from "./pages/exam.jsx";
 import { PathPage, TheoryPage, TopicPage } from "./pages/learn.jsx";
@@ -20,33 +20,33 @@ import { STUDENT } from "./ui/kit.jsx";
 import { to, useRoute } from "./ui/route.js";
 import { VoiceContext } from "./ui/speak.jsx";
 
-const NAV = [["hoje", "Hoje", CalendarDays], ["aprender", "Aprender", BookOpen], ["praticar", "Praticar", Dumbbell], ["exames", "Exames", Award], ["biblioteca", "Biblioteca", Library], ["progresso", "Progresso", Target]];
+const NAV = [["hoy", "Hoy", CalendarDays], ["aprender", "Aprender", BookOpen], ["practicar", "Practicar", Dumbbell], ["examenes", "Exámenes", Award], ["biblioteca", "Biblioteca", Library], ["progreso", "Progreso", Target]];
 
 function screen([a, b, c, d, e]) {
-  if (a === "aprender" && b === "rota") return <RouteArea parts={[c, d, e]} />;
-  if (a === "hoje") return <TodayPage />;
-  if (a === "aprender") return !b ? <PathPage /> : b === "teoria" ? <TheoryPage /> : b === "unidade" ? <UnitPage id={c} /> : b === "tema" ? <TopicPage id={c} unitId={d} /> : <NotFound />;
-  if (a === "praticar") {
+  if (a === "aprender" && b === "ruta") return <RouteArea parts={[c, d, e]} />;
+  if (a === "hoy") return <TodayPage />;
+  if (a === "aprender") return !b ? <PathPage /> : b === "teoria" ? <TheoryPage /> : b === "unidad" ? <UnitPage id={c} /> : b === "tema" ? <TopicPage id={c} unitId={d} /> : <NotFound />;
+  if (a === "practicar") {
     if (!b) return <PracticePage />;
-    if (b === "conjugacao") return <ConjugationPage tense={c} />;
-    if (b === "lacunas") return c ? <ClozePage id={c} /> : <ClozeList />;
-    if (b === "escuta") return c ? <ListenPage id={c} /> : <ListenList />;
-    if (b === "conversas") return c ? <TalkPage id={c} /> : <TalkList />;
-    if (b === "escrita" || b === "fala") return c ? <ProducePage kind={b} id={c} /> : <ProduceList kind={b} />;
-    if (b === "relogio") return <ClockPage />;
+    if (b === "conjugacion") return <ConjugationPage tense={c} />;
+    if (b === "huecos") return c ? <ClozePage id={c} /> : <ClozeList />;
+    if (b === "escucha") return c ? <ListenPage id={c} /> : <ListenList />;
+    if (b === "conversaciones") return c ? <TalkPage id={c} /> : <TalkList />;
+    if (b === "escritura" || b === "habla") return c ? <ProducePage kind={b} id={c} /> : <ProduceList kind={b} />;
+    if (b === "reloj") return <ClockPage />;
   }
   if (a === "biblioteca") {
     if (!b) return <LibraryPage />;
     if (b === "vocabulario") return <VocabPage cat={c} />;
     if (b === "verbos") return c ? <VerbPage inf={c} /> : <VerbsPage />;
-    if (b === "leituras") return c ? <ReadingPage id={c} /> : <ReadingList />;
+    if (b === "lecturas") return c ? <ReadingPage id={c} /> : <ReadingList />;
     if (b === "videos") return <VideosPage />;
   }
-  if (a === "progresso") return <ProgressPage />;
+  if (a === "progreso") return <ProgressPage />;
   if (a === "ajustes") return <SettingsPage />;
-  if (a === "conta") return <AccountPage view={b} />;
-  if (a === "privacidade") return <PrivacyPage />;
-  if (a === "exames") return <ExamsArea parts={[b, c, d]} />;
+  if (a === "cuenta") return <AccountPage view={b} />;
+  if (a === "privacidad") return <PrivacyPage />;
+  if (a === "examenes") return <ExamsArea parts={[b, c, d]} />;
   return <NotFound />;
 }
 
@@ -56,7 +56,7 @@ class Guard extends React.Component {
   static getDerivedStateFromError(error) { return { error }; }
   render() {
     if (!this.state.error) return this.props.children;
-    return <main className="main"><h1>Esta tela travou</h1><p className="my-4 max-w-[55ch]">O seu progresso está salvo. Volte para Hoje ou recarregue a página. Se acontecer de novo, salve uma cópia em Ajustes.</p><a className="btn" href={to("hoje")}>Ir para Hoje</a></main>;
+    return <main className="main"><h1>Esta pantalla ha fallado</h1><p className="my-4 max-w-[55ch]">Tu progreso está guardado. Vuelve a Hoy o recarga la página. Si pasa otra vez, guarda una copia en Ajustes.</p><a className="btn" href={to("hoy")}>Ir a Hoy</a></main>;
   }
 }
 
@@ -67,25 +67,25 @@ export function App() {
   const [voice, setVoice] = useState(true);
   const p = store.progress;
   const path = parts.join("/");
-  useEffect(() => { hasSpanishVoice().then(setVoice); }, []);
+  useEffect(() => { hasFrenchVoice().then(setVoice); }, []);
   useEffect(() => { if (p) setSpeechPrefs({ variant: p.settings.variant, rate: p.settings.rate }); }, [p?.settings]);
   useEffect(() => { window.scrollTo(0, 0); }, [path]);
   if (!p) return null;
-  const focus = !p.settings.onboarded ? (account.enabled && (parts[0] === "conta" || parts[0] === "privacidade") ? <AccountStage parts={parts} /> : <Onboarding />) : parts[0] === "nivelamento" ? <PlacementPage /> : parts[0] === "praticar" && parts[1] === "sessao" ? <SessionPage parts={parts.slice(2)} /> : null;
-  const exam = parts[0] === "praticar" && parts[1] === "prova";
-  const at = ["ajustes", "conta", "privacidade"].includes(parts[0]) ? "progresso" : parts[0];
+  const focus = !p.settings.onboarded ? (account.enabled && (parts[0] === "cuenta" || parts[0] === "privacidad") ? <AccountStage parts={parts} /> : <Onboarding />) : parts[0] === "nivel" ? <PlacementPage /> : parts[0] === "practicar" && parts[1] === "sesion" ? <SessionPage parts={parts.slice(2)} /> : null;
+  const exam = parts[0] === "practicar" && parts[1] === "examen";
+  const at = ["ajustes", "cuenta", "privacidad"].includes(parts[0]) ? "progreso" : parts[0];
   const streak = computeStreak(p.activity, p.streakBonus);
   return (
     <AccountContext.Provider value={account}><ProgressContext.Provider value={store}><VoiceContext.Provider value={voice}>
       {focus ? <Guard key={path}>{focus}</Guard> : (
         <div className="app">
-          <a href="#conteudo" className="skip" onClick={(e) => { e.preventDefault(); document.querySelector("h1")?.focus(); }}>Ir para o conteúdo</a>
+          <a href="#conteudo" className="skip" onClick={(e) => { e.preventDefault(); document.querySelector("h1")?.focus(); }}>Ir al contenido</a>
           <nav className="nav" aria-label="Principal">
-            <a href={to("hoje")} className="brand">Meu Espanhol <small>para {STUDENT}</small></a>
+            <a href={to("hoy")} className="brand">Mon Français <small>para {STUDENT}</small></a>
             <ul role="list">{NAV.map(([id, label, Ico]) => <li key={id}><a href={to(id)} aria-current={at === id ? "page" : undefined}><Ico size={22} aria-hidden="true" />{label}</a></li>)}</ul>
-            <div className="nav-foot">{streak > 0 && <p>{streak} {streak === 1 ? "dia seguido" : "dias seguidos"}</p>}<p>Nível {p.settings.level}</p>{account.enabled && <a className="link inline-block py-1" style={{ display: "inline-block", padding: ".35rem 0", margin: 0, background: "none", color: "var(--cobalt)", fontSize: "1rem" }} href={to("conta")}>{account.user ? account.user.name || "Minha conta" : "Entrar ou criar conta"}</a>}</div>
+            <div className="nav-foot">{streak > 0 && <p>{streak} {streak === 1 ? "día seguido" : "días seguidos"}</p>}<p>Nivel {p.settings.level}</p>{account.enabled && <a className="link inline-block py-1" style={{ display: "inline-block", padding: ".35rem 0", margin: 0, background: "none", color: "var(--cobalt)", fontSize: "1rem" }} href={to("cuenta")}>{account.user ? account.user.name || "Mi cuenta" : "Entrar o crear cuenta"}</a>}</div>
           </nav>
-          <div className={exam ? "" : "main"}><Guard key={path}>{store.saveFailed && <p role="alert" className="note note-warn mb-4">O navegador não está deixando salvar. Salve uma cópia em Ajustes antes de fechar.</p>}{exam ? <ExamPage /> : <main>{screen(parts)}<ExamsDoor at={path} /></main>}</Guard></div>
+          <div className={exam ? "" : "main"}><Guard key={path}>{store.saveFailed && <p role="alert" className="note note-warn mb-4">El navegador no deja guardar. Guarda una copia en Ajustes antes de cerrar.</p>}{exam ? <ExamPage /> : <main>{screen(parts)}<ExamsDoor at={path} /></main>}</Guard></div>
         </div>
       )}
     </VoiceContext.Provider></ProgressContext.Provider></AccountContext.Provider>

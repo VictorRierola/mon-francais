@@ -16,7 +16,7 @@ import { NotFound } from "./misc.jsx";
 
 export const LearnTabs = ({ at }) => (
   <Sub label="Aprender">
-    {[["caminho", "Caminho", to("aprender")], ["rota", "Mi ruta", to("aprender", "rota")], ["teoria", "Toda a teoria", to("aprender", "teoria")], ["videos", "Vídeos", to("biblioteca", "videos")]].map(([id, label, href]) => <a key={id} href={href} aria-current={at === id ? "page" : undefined}>{label}</a>)}
+    {[["caminho", "Caminho", to("aprender")], ["ruta", "Mi ruta", to("aprender", "ruta")], ["teoria", "Toda la teoría", to("aprender", "teoria")], ["videos", "Vídeos", to("biblioteca", "videos")]].map(([id, label, href]) => <a key={id} href={href} aria-current={at === id ? "page" : undefined}>{label}</a>)}
   </Sub>
 );
 
@@ -37,11 +37,11 @@ export function PathPage() {
             <h2><button type="button" className="row !px-0" aria-expanded={isOpen} onClick={() => flip(l)}>
               <span className="text-3xl font-extrabold w-14 shrink-0" style={{ color: "var(--cobalt)" }}>{l}</span>
               <span className="grow">{LEVEL_NAME[l]}<span className="soft block text-base font-normal">{n} de {us.length} unidades</span></span>
-              <span className="link text-base">{isOpen ? "Fechar" : "Abrir"}</span>
+              <span className="link text-base">{isOpen ? "Cerrar" : "Abrir"}</span>
             </button></h2>
             {isOpen && <Rows>{us.map((u) => {
               const p = unitProgress(progress, u);
-              return <LinkRow key={u.id} href={to("aprender", "unidade", u.id)} title={u.title} sub={u.goal} left={<Dot on={p.complete} half={p.n > 0} />} right={u.id === cur.id ? <Tag tone="sun">Você está aqui</Tag> : p.n > 0 && !p.complete ? <Tag>{p.n}/{p.total}</Tag> : p.complete ? <span className="vh">concluída</span> : null} />;
+              return <LinkRow key={u.id} href={to("aprender", "unidad", u.id)} title={u.title} sub={u.goal} left={<Dot on={p.complete} half={p.n > 0} />} right={u.id === cur.id ? <Tag tone="sun">Estás aquí</Tag> : p.n > 0 && !p.complete ? <Tag>{p.n}/{p.total}</Tag> : p.complete ? <span className="vh">completada</span> : null} />;
             })}</Rows>}
           </section>
         );
@@ -50,11 +50,11 @@ export function PathPage() {
   );
 }
 
-const STATE = { novo: null, fraco: ["Reforçar", "sun"], andamento: ["Em andamento", ""], firme: ["Firme", "ok"] };
+const STATE = { novo: null, fraco: ["Reforzar", "sun"], andamento: ["En curso", ""], firme: ["Firme", "ok"] };
 export function TheoryPage() {
   const { progress } = useApp();
   return (
-    <Page title="Toda a teoria" lead="Explicações pensadas para quem fala português, com o que muda e o que engana.">
+    <Page title="Toda la teoría" lead="Explicaciones pensadas para quien habla español, con lo que cambia y lo que engaña.">
       <LearnTabs at="teoria" />
       {TOPIC_GROUPS.map((g) => (
         <Section key={g.id} title={g.title} className="mb-8">
@@ -83,13 +83,13 @@ export function TopicPage({ id, unitId }) {
   const after = group[group.indexOf(t) + 1];
   const drills = t.skill && DRILLS.some((d) => d.skill === t.skill);
   return (
-    <Page title={t.title} back={u ? to("aprender", "unidade", u.id) : to("aprender", "teoria")} backLabel={u ? u.title : "Toda a teoria"} aside={<Tag>{t.level}</Tag>}>
+    <Page title={t.title} back={u ? to("aprender", "unidad", u.id) : to("aprender", "teoria")} backLabel={u ? u.title : "Toda la teoría"} aside={<Tag>{t.level}</Tag>}>
       <article className="theory"><TopicContext.Provider value={id}><View /></TopicContext.Provider></article>
       <div className="mt-8 flex flex-wrap gap-3 items-center">
         {u && nextTopic && <a className="btn" href={to("aprender", "tema", nextTopic, u.id)}>Seguir para {TOPIC_BY_ID[nextTopic].title.toLowerCase()}</a>}
-        {u && !nextTopic && <button type="button" className="btn" onClick={() => { app.unitTheory(u.id); go("praticar", "sessao", "unit", u.id); }}>Entendi, quero praticar</button>}
-        {drills && <a className={`btn ${u ? "line" : ""}`} href={to("praticar", "sessao", "skill", t.skill)}>Praticar só este tema</a>}
-        {!u && after && <a className="link py-3" href={to("aprender", "tema", after.id)}>Próximo: {after.title}</a>}
+        {u && !nextTopic && <button type="button" className="btn" onClick={() => { app.unitTheory(u.id); go("practicar", "sesion", "unit", u.id); }}>Entendi, quero praticar</button>}
+        {drills && <a className={`btn ${u ? "line" : ""}`} href={to("practicar", "sesion", "skill", t.skill)}>Practicar solo este tema</a>}
+        {!u && after && <a className="link py-3" href={to("aprender", "tema", after.id)}>Siguiente: {after.title}</a>}
       </div>
       <LessonVideos topic={id} />
     </Page>

@@ -1,0 +1,21 @@
+[
+{"id":"tr-avoir-01","level":"A2","type":"presente_a_pc_avoir","base":"Je mange une pomme.","es":"Como una manzana.","ins":"Transforma esta frase al passé composé.","a":["J'ai mangé une pomme."]},
+{"id":"tr-avoir-02","level":"A2","type":"presente_a_pc_avoir","base":"Tu fais tes devoirs.","es":"Haces tus deberes.","ins":"Transforma esta frase al passé composé.","a":["Tu as fait tes devoirs."]},
+{"id":"tr-avoir-03","level":"A2","type":"presente_a_pc_avoir","base":"Elle prend le bus.","es":"Ella coge el autobús.","ins":"Transforma esta frase al passé composé.","a":["Elle a pris le bus."]},
+{"id":"tr-avoir-04","level":"A2","type":"presente_a_pc_avoir","base":"Nous voyons un film.","es":"Vemos una película.","ins":"Transforma esta frase al passé composé.","a":["Nous avons vu un film."]},
+{"id":"tr-avoir-05","level":"B1","type":"presente_a_pc_avoir","base":"Vous buvez du café le matin.","es":"Bebéis café por la mañana.","ins":"Transforma esta frase al passé composé.","a":["Vous avez bu du café le matin.","Le matin, vous avez bu du café."]},
+{"id":"tr-avoir-06","level":"B1","type":"presente_a_pc_avoir","base":"Ils écrivent une lettre.","es":"Escriben una carta.","ins":"Transforma esta frase al passé composé.","a":["Ils ont écrit une lettre."]},
+{"id":"tr-avoir-07","level":"B1","type":"presente_a_pc_avoir","base":"Tu dis la vérité.","es":"Dices la verdad.","ins":"Transforma esta frase al passé composé.","a":["Tu as dit la vérité."]},
+{"id":"tr-avoir-08","level":"B1","type":"presente_a_pc_avoir","base":"Je peux finir ce soir.","es":"Puedo terminar esta noche.","ins":"Transforma esta frase al passé composé.","a":["J'ai pu finir ce soir."]},
+{"id":"tr-etre-01","level":"A2","type":"presente_a_pc_etre","base":"Il vient chez moi.","es":"Él viene a mi casa.","ins":"Transforma esta frase al passé composé.","a":["Il est venu chez moi."]},
+{"id":"tr-etre-02","level":"A2","type":"presente_a_pc_etre","base":"Marie sort avec ses amies.","es":"Marie sale con sus amigas.","ins":"Transforma esta frase al passé composé.","a":["Marie est sortie avec ses amies."]},
+{"id":"tr-etre-03","level":"A2","type":"presente_a_pc_etre","base":"Les filles restent à la maison.","es":"Las chicas se quedan en casa.","ins":"Transforma esta frase al passé composé.","a":["Les filles sont restées à la maison."]},
+{"id":"tr-etre-04","level":"B1","type":"presente_a_pc_etre","base":"Paul monte dans le train.","es":"Paul sube al tren.","ins":"Transforma esta frase al passé composé.","a":["Paul est monté dans le train."]},
+{"id":"tr-etre-05","level":"B1","type":"presente_a_pc_etre","base":"Elle se lève tôt.","es":"Ella se levanta temprano.","ins":"Transforma esta frase al passé composé.","a":["Elle s'est levée tôt."]},
+{"id":"tr-etre-06","level":"B1","type":"presente_a_pc_etre","base":"Ils se réveillent à sept heures.","es":"Ellos se despiertan a las siete.","ins":"Transforma esta frase al passé composé.","a":["Ils se sont réveillés à sept heures."]},
+{"id":"tr-neg-01","level":"A2","type":"afirmativa_a_negativa","base":"Je parle anglais.","es":"Hablo inglés.","ins":"Transforma esta frase a la forma negativa.","a":["Je ne parle pas anglais."]},
+{"id":"tr-neg-02","level":"A2","type":"afirmativa_a_negativa","base":"Elle aime le café.","es":"A ella le gusta el café.","ins":"Transforma esta frase a la forma negativa.","a":["Elle n'aime pas le café."]},
+{"id":"tr-neg-03","level":"B1","type":"afirmativa_a_negativa","base":"J'ai mangé au restaurant.","es":"He comido en el restaurante.","ins":"Transforma esta frase a la forma negativa.","a":["Je n'ai pas mangé au restaurant."]},
+{"id":"tr-neg-04","level":"B1","type":"afirmativa_a_negativa","base":"Ils sont partis en vacances.","es":"Se fueron de vacaciones.","ins":"Transforma esta frase a la forma negativa.","a":["Ils ne sont pas partis en vacances."]},
+{"id":"tr-neg-05","level":"B1","type":"afirmativa_a_negativa","base":"Tu as fini ton travail.","es":"Has terminado tu trabajo.","ins":"Transforma esta frase a la forma negativa.","a":["Tu n'as pas fini ton travail."]}
+]

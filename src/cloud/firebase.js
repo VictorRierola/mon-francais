@@ -6,7 +6,7 @@ import { connectFirestoreEmulator, deleteDoc, doc, getFirestore, runTransaction,
 const { emulator, ...config } = __CLOUD__;
 const app = initializeApp(config);
 const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
-auth.languageCode = "pt-BR";
+auth.languageCode = "es";
 const db = getFirestore(app);
 if (emulator) { connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true }); connectFirestoreEmulator(db, "127.0.0.1", 8085); }
 

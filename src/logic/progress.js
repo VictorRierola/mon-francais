@@ -5,8 +5,8 @@ import { UNITS } from "../data/units.js";
 import { DAY, dayKey, daysAgo, startOfDay, todayKey } from "./dates.js";
 
 /** A chave e as formas antigas não mudam: quem já usava o app conserva tudo. */
-export const PROGRESS_KEY = "progreso-frances-v4";
-export const DEFAULT_SETTINGS = { level: null, goal: 20, variant: "es", rate: 0.9, onboarded: false };
+export const PROGRESS_KEY = "progreso-mon-francais-v1";
+export const DEFAULT_SETTINGS = { level: null, goal: 20, variant: "fr", rate: 0.9, onboarded: false };
 export const emptyProgress = () => ({
   learnedVocab: [], learnedVerbs: [], exercises: { correct: 0, total: 0 }, xp: 0,
   lastVisit: null, streak: 0, streakBonus: null, bestStreak: 0,
@@ -66,9 +66,9 @@ export function computeStreak(activity, bonus) {
 /* ---------- unidades ---------- */
 export function unitSteps(u) {
   return [
-    { id: "theory", label: "Entender" }, { id: "practice", label: "Praticar" },
-    u.cloze && { id: "cloze", label: "Texto com lacunas" },
-    u.reading && { id: "reading", label: "Ler" }, u.listen && { id: "listen", label: "Escutar" },
+    { id: "theory", label: "Entender" }, { id: "practice", label: "Practicar" },
+    u.cloze && { id: "cloze", label: "Texto con huecos" },
+    u.reading && { id: "reading", label: "Leer" }, u.listen && { id: "listen", label: "Escuchar" },
     u.talk && { id: "talk", label: "Conversar" },
   ].filter(Boolean);
 }
@@ -97,19 +97,19 @@ export function achievements(p, streak) {
   const firm = skillRows(p).filter((r) => r.state === "firme").length;
   const mk = (id, title, what, value, target) => ({ id, title, what, value: Math.min(value, target), target, got: value >= target });
   return [
-    mk("s1", "Primeiro passo", "Termine uma sessão", p.sessions, 1),
-    mk("d3", "Três dias seguidos", "Estude três dias seguidos", Math.max(streak, p.bestStreak), 3),
-    mk("d7", "Uma semana inteira", "Estude sete dias seguidos", Math.max(streak, p.bestStreak), 7),
-    mk("d30", "Um mês de espanhol", "Estude trinta dias seguidos", Math.max(streak, p.bestStreak), 30),
-    mk("w50", "50 palavras", "Aprenda 50 palavras", known, 50),
-    mk("w250", "250 palavras", "Aprenda 250 palavras", known, 250),
-    mk("w1000", "Mil palavras", "Aprenda 1.000 palavras", known, 1000),
-    mk("u1", "Unidade fechada", "Conclua uma unidade", units, 1),
-    mk("u6", "Seis unidades", "Conclua seis unidades", units, 6),
-    mk("p1", "Sem um erro", "Termine uma sessão sem errar", p.perfect, 1),
-    mk("t3", "Bom de papo", "Conclua três conversas", talks, 3),
-    mk("r10", "Leitor", "Leia dez textos e responda às perguntas", reads, 10),
-    mk("k5", "Terreno firme", "Deixe cinco temas firmes", firm, 5),
+    mk("s1", "Primer paso", "Termina una sesión", p.sessions, 1),
+    mk("d3", "Tres días seguidos", "Estudia tres días seguidos", Math.max(streak, p.bestStreak), 3),
+    mk("d7", "Una semana entera", "Estudia siete días seguidos", Math.max(streak, p.bestStreak), 7),
+    mk("d30", "Un mes de francés", "Estudia treinta días seguidos", Math.max(streak, p.bestStreak), 30),
+    mk("w50", "50 palabras", "Aprende 50 palabras", known, 50),
+    mk("w250", "250 palabras", "Aprende 250 palabras", known, 250),
+    mk("w1000", "Mil palabras", "Aprende 1.000 palabras", known, 1000),
+    mk("u1", "Módulo cerrado", "Completa un módulo", units, 1),
+    mk("u6", "Diez módulos", "Completa diez módulos", units, 6),
+    mk("p1", "Sin un fallo", "Termina una sesión sin fallar", p.perfect, 1),
+    mk("t3", "Buena conversación", "Completa tres conversaciones", talks, 3),
+    mk("r10", "A gusto leyendo", "Lee diez textos y responde a las preguntas", reads, 10),
+    mk("k5", "Terreno firme", "Deja cinco temas firmes", firm, 5),
   ];
 }
 /** Palavras conhecidas: marcadas à mão ou acertadas ao menos duas vezes seguidas. */

@@ -3,7 +3,7 @@ const read = () => location.hash.replace(/^#\/?/, "").split("/").filter(Boolean)
 export function useRoute() {
   const [parts, set] = useState(read);
   useEffect(() => { const on = () => set(read()); window.addEventListener("hashchange", on); return () => window.removeEventListener("hashchange", on); }, []);
-  return parts.length ? parts : ["hoje"];
+  return parts.length ? parts : ["hoy"];
 }
 export const to = (...parts) => "#/" + parts.map(encodeURIComponent).join("/");
 export const go = (...parts) => { location.hash = to(...parts); };

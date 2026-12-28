@@ -1,305 +1,152 @@
-/* --- VERBOS --- */
-// ===== Motor de conjugación española =====
-// Cubre: presente (ya existía en v.forms), pretérito indefinido, pretérito
-// imperfecto, pretérito perfecto compuesto, pluscuamperfecto, futuro,
-// condicional, subjuntivo presente e imperativo (tú, afirmativo/negativo).
+/** Conjugador del francés. Parte de lo que guarda cada verbo: presente (pr), participio (pp), auxiliar (aux)
+ *  y, si es irregular, raíz de futuro (fut). Todo lo demás se calcula. Lo verifica scripts/validar-verbos.mjs. */
+export const isPron = (v) => /^s(e |')/.test(v.inf);
+export const bare = (inf) => inf.replace(/^s(e |')/, "");
+const VOWEL = /^[aeiouhyéèêàâîïôûùœæ]/i;
+/** Verbos con h aspirada: no hay elisión ni enlace (je hais). */
+const H_ASPIRE = /^h(a[iïî]|âcher|arcel|asard|eurt|iss|ors|urle|âte)/i;
+const vowel = (s) => VOWEL.test(s) && !H_ASPIRE.test(s);
+const REFL = ["me", "te", "se", "nous", "vous", "se"];
+export const PRONOUNS = ["je", "tu", "il", "nous", "vous", "ils"];
+export const PERSONS = ["je", "tu", "il, elle, on", "nous", "vous", "ils, elles"];
+export const elide = (w, next) => (w.endsWith("e") && w.length <= 3 && vowel(next) ? w.slice(0, -1) + "'" + next : `${w} ${next}`);
+const refl = (v, i, form) => (form && isPron(v) ? elide(REFL[i], form) : form);
+/** "je" + forma, con elisión: j'aime. "que" para el subjuntivo: qu'il soit. */
+export const withSubject = (i, form, que = false) => { if (!form) return ""; const s = elide(PRONOUNS[i], form); return que ? (i === 2 || i === 5 ? "qu'" + s : "que " + s) : s; };
 
-export function baseInf(inf) {
-  // quita anotaciones tipo "salir de casa", "sentirse (emoción)", "perder (un partido)"
-  let s = inf.replace("·", "").replace(/ \(.*\)$/, "").replace(/^salir de casa$/, "salir")
-    .replace(/^trabajar en equipo$/, "trabajar").replace(/^reservar \(viaje\)$/, "reservar")
-    .replace(/^deber \(dinero\)$/, "deber").replace(/^perder \(un partido\)$/, "perder")
-    .replace(/^cumplir \(un plazo\)$/, "cumplir").replace(/^sentirse \(emoción\)$/, "sentirse");
-  // quita el "-se" reflexivo final para poder conjugar sobre la raíz real
-  // (casarse -> casar, despertarse -> despertar, sentirse -> sentir...)
-  if (s.endsWith("se") && /(ar|er|ir|ír)se$/.test(s)) s = s.slice(0, -2);
-  return s;
+const strip = (f, i) => f.replace(i === 3 ? /^nous / : i === 4 ? /^vous / : /^(me|te|se) |^[mts]'/, "");
+/** Presente sin pronombre reflexivo. */
+const pr = (v) => v.pr.map((f, i) => (isPron(v) ? strip(f, i) : f).replace(tail(v), ""));
+/** Solo el verbo: "se rendre compte" → rendre. Lo que le sigue es la cola, que se vuelve a poner al final. */
+const inf = (v) => bare(v.inf).split(" ")[0];
+const tail = (v) => bare(v.inf).slice(inf(v).length);
+const ppb = (v) => v.pp.replace(tail(v), "");
+
+const AVOIR = { pr: ["ai", "as", "a", "avons", "avez", "ont"], stem: "av", fut: "aur", subj: ["aie", "aies", "ait", "ayons", "ayez", "aient"] };
+const ETRE = { pr: ["suis", "es", "est", "sommes", "êtes", "sont"], stem: "ét", fut: "ser", subj: ["sois", "sois", "soit", "soyons", "soyez", "soient"] };
+const IMP = ["ais", "ais", "ait", "ions", "iez", "aient"], FUT = ["ai", "as", "a", "ons", "ez", "ont"];
+
+function impStem(v) {
+  if (v.inf === "être") return "ét";
+  if (v.imp) return v.imp;
+  return pr(v)[3].replace(/ons$/, "");
 }
-export function isReflexiveVerb(v) {
-  const raw = v.inf.replace(/ \(.*\)$/, "");
-  return /(ar|er|ir|ír)se$/.test(raw);
-}
+const soften = (stem, i) => (i === 3 || i === 4 ? stem.replace(/ç$/, "c").replace(/ge$/, "g") : stem);
+const imparfait = (v) => (v.only3 && !v.imp && !pr(v)[3] ? null : IMP.map((e, i) => soften(impStem(v), i) + e));
 
-export const IRREGULAR_INDEFINIDO = {
-  ser: ["fui","fuiste","fue","fuimos","fuisteis","fueron"],
-  ir: ["fui","fuiste","fue","fuimos","fuisteis","fueron"],
-  estar: ["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"],
-  tener: ["tuve","tuviste","tuvo","tuvimos","tuvisteis","tuvieron"],
-  poder: ["pude","pudiste","pudo","pudimos","pudisteis","pudieron"],
-  poner: ["puse","pusiste","puso","pusimos","pusisteis","pusieron"],
-  saber: ["supe","supiste","supo","supimos","supisteis","supieron"],
-  querer: ["quise","quisiste","quiso","quisimos","quisisteis","quisieron"],
-  hacer: ["hice","hiciste","hizo","hicimos","hicisteis","hicieron"],
-  venir: ["vine","viniste","vino","vinimos","vinisteis","vinieron"],
-  decir: ["dije","dijiste","dijo","dijimos","dijisteis","dijeron"],
-  dar: ["di","diste","dio","dimos","disteis","dieron"],
-  ver: ["vi","viste","vio","vimos","visteis","vieron"],
-  andar: ["anduve","anduviste","anduvo","anduvimos","anduvisteis","anduvieron"],
-  conducir: ["conduje","condujiste","condujo","condujimos","condujisteis","condujeron"],
-  oír: ["oí","oíste","oyó","oímos","oísteis","oyeron"],
-  leer: ["leí","leíste","leyó","leímos","leísteis","leyeron"],
-  creer: ["creí","creíste","creyó","creímos","creísteis","creyeron"],
-  construir: ["construí","construiste","construyó","construimos","construisteis","construyeron"],
-  dormir: ["dormí","dormiste","durmió","dormimos","dormisteis","durmieron"],
-  morir: ["morí","moriste","murió","morimos","moristeis","murieron"],
-  sentir: ["sentí","sentiste","sintió","sentimos","sentisteis","sintieron"],
-  sentirse: ["sentí","sentiste","sintió","sentimos","sentisteis","sintieron"],
-  seguir: ["seguí","seguiste","siguió","seguimos","seguisteis","siguieron"],
-  elegir: ["elegí","elegiste","eligió","elegimos","elegisteis","eligieron"],
-  competir: ["competí","competiste","compitió","competimos","competisteis","compitieron"],
-  vestirse: ["vestí","vestiste","vistió","vestimos","vestisteis","vistieron"],
-  vestir: ["vestí","vestiste","vistió","vestimos","vestisteis","vistieron"],
-  reírse: ["reí","reíste","rio","reímos","reísteis","rieron"],
-  reír: ["reí","reíste","rio","reímos","reísteis","rieron"],
-  jugar: ["jugué","jugaste","jugó","jugamos","jugasteis","jugaron"],
-  llegar: ["llegué","llegaste","llegó","llegamos","llegasteis","llegaron"],
-  pagar: ["pagué","pagaste","pagó","pagamos","pagasteis","pagaron"],
-  buscar: ["busqué","buscaste","buscó","buscamos","buscasteis","buscaron"],
-  aparcar: ["aparqué","aparcaste","aparcó","aparcamos","aparcasteis","aparcaron"],
-  explicar: ["expliqué","explicaste","explicó","explicamos","explicasteis","explicaron"],
-  cruzar: ["crucé","cruzaste","cruzó","cruzamos","cruzasteis","cruzaron"],
-  empezar: ["empecé","empezaste","empezó","empezamos","empezasteis","empezaron"],
-  abrazar: ["abracé","abrazaste","abrazó","abrazamos","abrazasteis","abrazaron"],
-  delegar: ["delegué","delegaste","delegó","delegamos","delegasteis","delegaron"],
-  destacar: ["destaqué","destacaste","destacó","destacamos","destacasteis","destacaron"],
-  garantizar: ["garanticé","garantizaste","garantizó","garantizamos","garantizasteis","garantizaron"],
-  matizar: ["maticé","matizaste","matizó","matizamos","matizasteis","matizaron"],
-  profundizar: ["profundicé","profundizaste","profundizó","profundizamos","profundizasteis","profundizaron"],
-  reivindicar: ["reivindiqué","reivindicaste","reivindicó","reivindicamos","reivindicasteis","reivindicaron"],
-};
-
-export const IRREGULAR_FUT_STEM = {
-  tener: "tendr", poder: "podr", poner: "pondr", saber: "sabr", querer: "querr",
-  hacer: "har", venir: "vendr", salir: "saldr", decir: "dir",
-  // oír/reír conservan la raíz regular en futuro/condicional, pero SIN la tilde
-  // del infinitivo (esa tilde solo existe para marcar el hiato en "oír"/"reír";
-  // al añadir la terminación, el acento tónico pasa a la terminación y la
-  // tilde de la raíz se pierde: "oiré", no "oíré"; "reiré", no "reíré").
-  oír: "oir", reír: "reir",
-};
-
-export const IRREGULAR_PARTICIPLE = {
-  hacer: "hecho", decir: "dicho", ver: "visto", poner: "puesto", escribir: "escrito",
-  abrir: "abierto", romper: "roto", romperse: "roto", volver: "vuelto", morir: "muerto", envolver: "envuelto",
-  oír: "oído", reír: "reído", leer: "leído", creer: "creído",
-};
-
-export const IRREGULAR_IMPERFECTO = {
-  ser: ["era","eras","era","éramos","erais","eran"],
-  ir: ["iba","ibas","iba","íbamos","ibais","iban"],
-  ver: ["veía","veías","veía","veíamos","veíais","veían"],
-};
-
-export const IRREGULAR_SUBJUNTIVO = {
-  criar: ["críe","críes","críe","criemos","criéis","críen"],
-  reunir: ["reúna","reúnas","reúna","reunamos","reunáis","reúnan"],
-  ser: ["sea","seas","sea","seamos","seáis","sean"],
-  estar: ["esté","estés","esté","estemos","estéis","estén"],
-  ir: ["vaya","vayas","vaya","vayamos","vayáis","vayan"],
-  dar: ["dé","des","dé","demos","deis","den"],
-  saber: ["sepa","sepas","sepa","sepamos","sepáis","sepan"],
-  reír: ["ría","rías","ría","riamos","riáis","rían"],
-  reírse: ["ría","rías","ría","riamos","riáis","rían"],
-  // verbos con cambio vocálico -ar/-er que en el subjuntivo NO mantienen el
-  // diptongo en nosotros/vosotros (vuelven a la raíz plana: pensemos, no "piensemos")
-  empezar: ["empiece","empieces","empiece","empecemos","empecéis","empiecen"],
-  pensar: ["piense","pienses","piense","pensemos","penséis","piensen"],
-  poder: ["pueda","puedas","pueda","podamos","podáis","puedan"],
-  querer: ["quiera","quieras","quiera","queramos","queráis","quieran"],
-  encontrar: ["encuentre","encuentres","encuentre","encontremos","encontréis","encuentren"],
-  volver: ["vuelva","vuelvas","vuelva","volvamos","volváis","vuelvan"],
-  cerrar: ["cierre","cierres","cierre","cerremos","cerréis","cierren"],
-  recordar: ["recuerde","recuerdes","recuerde","recordemos","recordéis","recuerden"],
-  entender: ["entienda","entiendas","entienda","entendamos","entendáis","entiendan"],
-  probar: ["pruebe","pruebes","pruebe","probemos","probéis","prueben"],
-  envolver: ["envuelva","envuelvas","envuelva","envolvamos","envolváis","envuelvan"],
-  atravesar: ["atraviese","atravieses","atraviese","atravesemos","atraveséis","atraviesen"],
-  aprobar: ["apruebe","apruebes","apruebe","aprobemos","aprobéis","aprueben"],
-  perder: ["pierda","pierdas","pierda","perdamos","perdáis","pierdan"],
-  volar: ["vuele","vueles","vuele","volemos","voléis","vuelen"],
-  despertar: ["despierte","despiertes","despierte","despertemos","despertéis","despierten"],
-  // verbos -ir con cambio e->ie / o->ue: en nosotros/vosotros usan la vocal
-  // reducida (sintamos, durmamos...), ni la raíz plana ni el diptongo completo
-  sentir: ["sienta","sientas","sienta","sintamos","sintáis","sientan"],
-  dormir: ["duerma","duermas","duerma","durmamos","durmáis","duerman"],
-  morir: ["muera","mueras","muera","muramos","muráis","mueran"],
-  sugerir: ["sugiera","sugieras","sugiera","sugiramos","sugiráis","sugieran"],
-  // verbos -car/-gar/-zar: cambio ortográfico c->qu, g->gu, z->c en todas
-  // las personas (para mantener el mismo sonido delante de "e")
-  llegar: ["llegue","llegues","llegue","lleguemos","lleguéis","lleguen"],
-  buscar: ["busque","busques","busque","busquemos","busquéis","busquen"],
-  jugar: ["juegue","juegues","juegue","juguemos","juguéis","jueguen"],
-  pagar: ["pague","pagues","pague","paguemos","paguéis","paguen"],
-  explicar: ["explique","expliques","explique","expliquemos","expliquéis","expliquen"],
-  abrazar: ["abrace","abraces","abrace","abracemos","abracéis","abracen"],
-  cruzar: ["cruce","cruces","cruce","crucemos","crucéis","crucen"],
-  aparcar: ["aparque","aparques","aparque","aparquemos","aparquéis","aparquen"],
-  delegar: ["delegue","delegues","delegue","deleguemos","deleguéis","deleguen"],
-  destacar: ["destaque","destaques","destaque","destaquemos","destaquéis","destaquen"],
-  garantizar: ["garantice","garantices","garantice","garanticemos","garanticéis","garanticen"],
-  matizar: ["matice","matices","matice","maticemos","maticéis","maticen"],
-  profundizar: ["profundice","profundices","profundice","profundicemos","profundicéis","profundicen"],
-  reivindicar: ["reivindique","reivindiques","reivindique","reivindiquemos","reivindiquéis","reivindiquen"],
-  // verbos impersonales / con clítico de objeto indirecto ya incluido en la
-  // forma "je": van completos, sin pasar por el prepend de pronombre reflexivo
-  gustar: ["me guste","te guste","le guste","nos guste","os guste","les guste"],
-  doler: ["me duela","te duela","le duela","nos duela","os duela","les duela"],
-};
-
-export const IRREGULAR_IMPERATIVO_TU = {
-  ser: "sé", ir: "ve", tener: "ten", venir: "ven", poner: "pon",
-  salir: "sal", hacer: "haz", decir: "di",
-};
-
-// tú imperativo afirmativo de los verbos reflexivos: no basta con quitar "se "
-// de v.forms.il y pegar "te" a ciegas (el acento escrito cambia de sitio al
-// añadir la sílaba "-te", porque la palabra pasa a ser esdrújula/sobresdrújula).
-// Las 17 formas están verificadas una a una. (llamar/levantar se añadieron
-// después: sin esta entrada, el fallback automático generaba "llamate" y
-// "levantate" sin tilde, una forma incorrecta.)
-export const IRREGULAR_IMPERATIVO_TU_REFLEXIVO = {
-  casar: "cásate", parecer: "parécete", sentir: "siéntete", reír: "ríete",
-  matricular: "matricúlate", hospedar: "hospédate", reunir: "reúnete",
-  despertar: "despiértate", vestir: "vístete", duchar: "dúchate",
-  lavar: "lávate", peinar: "péinate", afeitar: "aféitate", romper: "rómpete",
-  comprometer: "comprométete", llamar: "llámate", levantar: "levántate",
-};
-
-// Verbos como gustar: a pessoa que sente vai no pronome (me, te, le…) e o verbo
-// concorda com a coisa: me gustó la película, me gustaron las películas.
-export const GUSTAR_LIKE = ["gustar", "doler"];
-export const isGustarLike = (v) => GUSTAR_LIKE.includes(v.inf);
-const DATIVE = ["me ", "te ", "le ", "nos ", "os ", "les "];
-const withDative = (forms) => DATIVE.map((p) => p + forms[2].replace(/^le /, ""));
-
-export function verbClass(base) {
-  if (base.endsWith("ar")) return "ar";
-  if (base.endsWith("ir") || base.endsWith("ír")) return "ir";
-  return "er";
-}
-
-export function indefinido(v) {
-  if (isGustarLike(v)) return withDative(indefinido({ ...v, inf: v.inf + "·" }));
-  const base = baseInf(v.inf);
-  const reflexivo = isReflexiveVerb(v);
-  const pron = ["me ", "te ", "se ", "nos ", "os ", "se "];
-  if (IRREGULAR_INDEFINIDO[base]) {
-    const forms = IRREGULAR_INDEFINIDO[base];
-    return reflexivo ? forms.map((f, i) => pron[i] + f) : forms;
+/** Raíces de futuro irregulares; se aplican también a los derivados (devenir, obtenir…). */
+const FUT_END = [[/^être$/, "ser"], [/^avoir$/, "aur"], [/^aller$/, "ir"], [/^faire$/, "fer"], [/(re|sur)faire$/, (s) => s.replace(/faire$/, "fer")], [/^savoir$/, "saur"], [/^falloir$/, "faudr"], [/^valoir$/, "vaudr"], [/^vouloir$/, "voudr"], [/^pouvoir$/, "pourr"], [/^pleuvoir$/, "pleuvr"], [/^prévoir$/, "prévoir"], [/voir$/, "·"], [/tenir$/, "tiendr"], [/venir$/, "viendr"], [/courir$/, "courr"], [/mourir$/, "mourr"], [/quérir$/, "querr"], [/cueillir$/, "cueiller"], [/envoyer$/, "enverr"]];
+export function futurStem(v) {
+  const n = inf(v);
+  if (v.fut) return v.fut;
+  for (const [re, to] of FUT_END) if (re.test(n)) {
+    if (typeof to === "function") return to(n);
+    if (to === "·") return /^(re|entre)?voir$/.test(n) ? n.replace(/voir$/, "verr") : /cevoir$|devoir$|mouvoir$/.test(n) ? n.replace(/voir$/, "vr") : n;
+    return n.replace(re, to);
   }
-  const root = base.slice(0, -2);
-  const cls = verbClass(base);
-  const forms = cls === "ar"
-    ? [root+"é", root+"aste", root+"ó", root+"amos", root+"asteis", root+"aron"]
-    : [root+"í", root+"iste", root+"ió", root+"imos", root+"isteis", root+"ieron"];
-  return reflexivo ? forms.map((f, i) => pron[i] + f) : forms;
-}
-
-export function imperfecto(v) {
-  if (isGustarLike(v)) return withDative(imperfecto({ ...v, inf: v.inf + "·" }));
-  const base = baseInf(v.inf);
-  const reflexivo = isReflexiveVerb(v);
-  const pron = ["me ", "te ", "se ", "nos ", "os ", "se "];
-  if (IRREGULAR_IMPERFECTO[base]) {
-    const forms = IRREGULAR_IMPERFECTO[base];
-    return reflexivo ? forms.map((f, i) => pron[i] + f) : forms;
+  if (/asseoir$/.test(n)) return "assiér";
+  if (/er$/.test(n)) {
+    const je = pr(v)[2]; // achète → achèter-, appelle → appeller-, nettoie → nettoier-; espère → espérer-
+    if (/(oyer|uyer)$/.test(n) || /ayer$/.test(n)) return n.replace(/yer$/, "ier");
+    if (/é[^aeiou]+er$/.test(n)) return n;
+    return je.replace(/e$/, "er");
   }
-  const root = base.slice(0, -2);
-  const cls = verbClass(base);
-  const forms = cls === "ar"
-    ? [root+"aba", root+"abas", root+"aba", root+"ábamos", root+"abais", root+"aban"]
-    : [root+"ía", root+"ías", root+"ía", root+"íamos", root+"íais", root+"ían"];
-  return reflexivo ? forms.map((f, i) => pron[i] + f) : forms;
+  return n.replace(/e$/, "");
+}
+const futur = (v) => FUT.map((e) => futurStem(v) + e);
+const conditionnel = (v) => IMP.map((e) => futurStem(v) + e);
+
+const SUBJ = {
+  "être": ETRE.subj, avoir: AVOIR.subj, aller: ["aille", "ailles", "aille", "allions", "alliez", "aillent"], faire: ["fasse", "fasses", "fasse", "fassions", "fassiez", "fassent"],
+  pouvoir: ["puisse", "puisses", "puisse", "puissions", "puissiez", "puissent"], savoir: ["sache", "saches", "sache", "sachions", "sachiez", "sachent"], vouloir: ["veuille", "veuilles", "veuille", "voulions", "vouliez", "veuillent"],
+  valoir: ["vaille", "vailles", "vaille", "valions", "valiez", "vaillent"], falloir: [null, null, "faille", null, null, null], pleuvoir: [null, null, "pleuve", null, null, null],
+};
+function subjonctif(v) {
+  const n = inf(v);
+  if (SUBJ[n]) return SUBJ[n];
+  if (/^(re|satis)?faire$/.test(n)) return SUBJ.faire.map((f) => n.replace(/faire$/, "") + f);
+  const p = pr(v), stem = v.only3 ? p[2].replace(/e$/, "") : p[5].replace(/ent$/, ""), im = imparfait(v);
+  return [stem + "e", stem + "es", stem + "e", im[3], im[4], p[5]];
 }
 
-export function futuro(v) {
-  if (isGustarLike(v)) return withDative(futuro({ ...v, inf: v.inf + "·" }));
-  const base = baseInf(v.inf);
-  const stem = IRREGULAR_FUT_STEM[base] || base;
-  const forms = [stem+"é", stem+"ás", stem+"á", stem+"emos", stem+"éis", stem+"án"];
-  if (!isReflexiveVerb(v)) return forms;
-  const pron = ["me ", "te ", "se ", "nos ", "os ", "se "];
-  return forms.map((f, i) => pron[i] + f);
+/* Passé simple: tres familias. Las raíces en -i y -u salen del participio salvo las de la tabla. */
+const PS = {
+  "être": "fu", avoir: "eu", faire: "fi", voir: "vi", prévoir: "prévi", naître: "naqui", mourir: "mouru", vivre: "vécu", courir: "couru", écrire: "écrivi", décrire: "décrivi", ouvrir: "ouvri", couvrir: "couvri", découvrir: "découvri", offrir: "offri", souffrir: "souffri", vaincre: "vainqui", convaincre: "convainqui", battre: "batti", rompre: "rompi", interrompre: "interrompi", résoudre: "résolu", coudre: "cousi", tenir: "·tin", venir: "·vin", falloir: "fallu", pleuvoir: "plu", valoir: "valu", asseoir: "assi", vêtir: "vêti", dire: "di", rire: "ri", sourire: "souri", suffire: "suffi", acquérir: "acqui", conquérir: "conqui", mettre: "mi",
+};
+function psStem(v) {
+  const n = inf(v);
+  if (/er$/.test(n)) return null;
+  if (PS[n]) return PS[n];
+  if (/uire$/.test(n)) return n.replace(/re$/, "si"); // conduire → conduisi-
+  if (/indre$/.test(n)) return n.replace(/ndre$/, "gni"); // peindre → peigni-
+  if (/prendre$/.test(n)) return n.replace(/endre$/, "i");
+  if (/(tenir|venir)$/.test(n)) return "·" + n.replace(/enir$/, "in");
+  if (/(vêtir)$/.test(n)) return n.replace(/r$/, "");
+  if (/(a|e|o)ndre$|rdre$|rompre$|battre$/.test(n)) return n.replace(/re$/, "i"); // vendre → vendi-
+  return ppb(v).replace(/s$|t$/, "").replace(/û$/, "u");
+}
+export function passeSimple(v) {
+  if (inf(v) === "absoudre") return Array(6).fill(null); // no existe
+  const n = inf(v), s = psStem(v);
+  if (s === null) { const st = impStem(v), b = st.replace(/ç$/, "c").replace(/ge$/, "g"); return [st + "ai", st + "as", st + "a", st + "âmes", st + "âtes", b + "èrent"]; }
+  if (s[0] === "·") { const b = s.slice(1); return [b + "s", b + "s", b + "t", b.replace(/in$/, "în") + "mes", b.replace(/in$/, "în") + "tes", b + "rent"]; }
+  const last = { i: "î", u: "û", "ï": "ï" }[s.at(-1)];
+  return [s + "s", s + "s", s + "t", s.slice(0, -1) + last + "mes", s.slice(0, -1) + last + "tes", s + "rent"];
+}
+/** Subjonctif imparfait: solo para reconocerlo en textos literarios. */
+export function subjImparfait(v) {
+  if (inf(v) === "absoudre") return Array(6).fill(null);
+  const s = passeSimple(v)[1].replace(/s$/, ""), third = { a: "â", i: "î", u: "û", "ï": "ï", n: "în" }[s.at(-1)];
+  return [s + "sse", s + "sses", (s.endsWith("n") ? s.slice(0, -2) : s.slice(0, -1)) + third + "t", s + "ssions", s + "ssiez", s + "ssent"];
 }
 
-export function condicional(v) {
-  if (isGustarLike(v)) return withDative(condicional({ ...v, inf: v.inf + "·" }));
-  const base = baseInf(v.inf);
-  const stem = IRREGULAR_FUT_STEM[base] || base;
-  const forms = [stem+"ía", stem+"ías", stem+"ía", stem+"íamos", stem+"íais", stem+"ían"];
-  if (!isReflexiveVerb(v)) return forms;
-  const pron = ["me ", "te ", "se ", "nos ", "os ", "se "];
-  return forms.map((f, i) => pron[i] + f);
+const IMPV = { "être": ["sois", "soyons", "soyez"], avoir: ["aie", "ayons", "ayez"], savoir: ["sache", "sachons", "sachez"], vouloir: ["veuille", "veuillons", "veuillez"], aller: ["va", "allons", "allez"] };
+/** Verbos que no se usan para dar órdenes. */
+export const NO_IMPERATIVE = new Set(["pouvoir", "devoir", "falloir", "pleuvoir", "valoir", "plaire", "naître", "sembler", "manquer", "suffire", "concerner", "appartenir", "disparaître", "mourir", "susciter", "tenter de", "neiger"]);
+/** tu, nous, vous. Con pronombre: lève-toi, levons-nous, levez-vous. */
+export function imperatif(v) {
+  if (NO_IMPERATIVE.has(v.inf) || v.only3) return null;
+  const p = pr(v), f = IMPV[inf(v)] || [p[1].replace(/([ea])s$/, (m, x) => (x === "e" ? "e" : m)), p[3], p[4]];
+  return (isPron(v) ? [f[0] + "-toi", f[1] + "-nous", f[2] + "-vous"] : f).map((x) => x + tail(v));
 }
-
-export function participio(v) {
-  const base = baseInf(v.inf);
-  if (IRREGULAR_PARTICIPLE[base]) return IRREGULAR_PARTICIPLE[base];
-  const root = base.slice(0, -2);
-  const cls = verbClass(base);
-  return cls === "ar" ? root+"ado" : root+"ido";
+export function imperatifNegatif(v) {
+  if (NO_IMPERATIVE.has(v.inf) || v.only3) return null;
+  const f = isPron(v) ? imperatif(v).map((x, i) => elide(["te", "nous", "vous"][i], x.replace(/-(toi|nous|vous)(?= |$)/, ""))) : imperatif(v);
+  return f.map((x) => `${elide("ne", x.replace(tail(v), ""))} pas${tail(v)}`);
 }
+export const participePresent = (v) => { const n = inf(v), s = n === "être" ? "étant" : n === "avoir" ? "ayant" : n === "savoir" ? "sachant" : v.only3 ? "" : pr(v)[3].replace(/ons$/, "ant"); return s ? (isPron(v) ? elide("se", s) : s) + tail(v) : ""; };
 
-export function perfectoCompuesto(v) {
-  if (isGustarLike(v)) return withDative(perfectoCompuesto({ ...v, inf: v.inf + "·" }));
-  const p = participio(v);
-  const haber = ["he","has","ha","hemos","habéis","han"];
-  if (!isReflexiveVerb(v)) return haber.map((h) => `${h} ${p}`);
-  const pron = ["me ", "te ", "se ", "nos ", "os ", "se "];
-  return haber.map((h, i) => `${pron[i]}${h} ${p}`);
+/* ---------- compuestos ---------- */
+const auxOf = (v) => (v.aux === "être" ? ETRE : AVOIR);
+/** Con être el participio concuerda: allé(e), allé(e)s. En los pronominales de complemento indirecto, no. */
+const NO_AGREE = new Set(["se rappeler", "se plaire", "se parler", "se succéder", "s'imaginer"]);
+const pp = (v, i) => (v.aux !== "être" || NO_AGREE.has(v.inf) || tail(v) ? v.pp : v.pp + (i < 3 ? "(e)" : /s$/.test(v.pp) ? "(es)" : i === 4 ? "(e)(s)" : "(e)s"));
+const compound = (v, forms) => forms.map((a, i) => (v.only3 && i !== 2 ? null : `${refl(v, i, a)} ${pp(v, i)}`));
+const auxImp = (v) => IMP.map((e) => auxOf(v).stem + e), auxFut = (v) => FUT.map((e) => auxOf(v).fut + e), auxCond = (v) => IMP.map((e) => auxOf(v).fut + e);
+
+const simple = (fn) => (v) => { const f = fn(v); return f ? f.map((x, i) => (v.only3 && i !== 2 ? null : x && refl(v, i, x + tail(v)))) : [null, null, null, null, null, null]; };
+/** Todos los tiempos: id → seis formas (null si no existe). */
+export const FORMS = {
+  present: (v) => v.pr.map((f) => f || null),
+  compose: (v) => compound(v, auxOf(v).pr),
+  imparfait: simple(imparfait),
+  plusqueparfait: (v) => compound(v, auxImp(v)),
+  futur: simple(futur),
+  futuranterieur: (v) => compound(v, auxFut(v)),
+  conditionnel: simple(conditionnel),
+  condpasse: (v) => compound(v, auxCond(v)),
+  subjonctif: simple(subjonctif),
+  subjpasse: (v) => compound(v, auxOf(v).subj),
+  passesimple: simple(passeSimple),
+  subjimparfait: simple(subjImparfait),
+};
+/** Formas que pueden aparecer escritas en una frase: "est allé(e)" → allé, allée, allés, allées. */
+export function spellings(form) {
+  if (!form) return [];
+  const base = form.replace(/\(e\)|\(s\)/g, "").replace(/(\(e\))s$/, "$1");
+  if (!form.includes("(e)")) return [form];
+  const root = form.slice(0, form.indexOf("(e)"));
+  return [...new Set([base, root, root + "e", root + "s", root + "es"])];
 }
-
-export function pluscuamperfecto(v) {
-  if (isGustarLike(v)) return withDative(pluscuamperfecto({ ...v, inf: v.inf + "·" }));
-  const p = participio(v);
-  const haber = ["había","habías","había","habíamos","habíais","habían"];
-  if (!isReflexiveVerb(v)) return haber.map((h) => `${h} ${p}`);
-  const pron = ["me ", "te ", "se ", "nos ", "os ", "se "];
-  return haber.map((h, i) => `${pron[i]}${h} ${p}`);
-}
-
-export function subjuntivo(v) {
-  if (isGustarLike(v)) return withDative(subjuntivo({ ...v, inf: v.inf + "·" }));
-  const base = baseInf(v.inf);
-  const reflexivo = isReflexiveVerb(v);
-  const pron = ["me ", "te ", "se ", "nos ", "os ", "se "];
-  if (IRREGULAR_SUBJUNTIVO[base]) {
-    const forms = IRREGULAR_SUBJUNTIVO[base];
-    return reflexivo ? forms.map((f, i) => pron[i] + f) : forms;
-  }
-  // se deriva de la 1ª persona del presente (v.forms.je), que ya recoge
-  // todas las irregularidades del presente (tengo->tenga, hago->haga...).
-  // Para reflexivos, ese valor ya viene con el pronombre incluido ("me
-  // caso"): lo quitamos antes de calcular la raíz y lo volvemos a añadir
-  // correctamente para cada persona más abajo (si no, salía "me me case"
-  // en vez de "me case / te cases / se case...").
-  let yo = v.forms.je;
-  if (reflexivo) yo = yo.replace(/^(me|te|se|nos|os)\s+/, "");
-  const stem = yo.endsWith("o") ? yo.slice(0, -1) : yo.replace(/s$/, "");
-  const cls = verbClass(base);
-  const forms = cls === "ar"
-    ? [stem+"e", stem+"es", stem+"e", stem+"emos", stem+"éis", stem+"en"]
-    : [stem+"a", stem+"as", stem+"a", stem+"amos", stem+"áis", stem+"an"];
-  return reflexivo ? forms.map((f, i) => pron[i] + f) : forms;
-}
-
-export function imperativoAfirmativo(v) {
-  const base = baseInf(v.inf);
-  if (isReflexiveVerb(v)) {
-    return IRREGULAR_IMPERATIVO_TU_REFLEXIVO[base] || (v.forms.il.replace(/^se\s+/, "") + "te");
-  }
-  const tu = IRREGULAR_IMPERATIVO_TU[base] || v.forms.il; // regular = 3ª persona del presente
-  return tu;
-}
-
-export function imperativoNegativo(v) {
-  return subjuntivo(v)[1]; // "no " + tú del subjuntivo
-}
-
-export const SUBJECT_PRONOUN = { je: "yo", tu: "tú", il: "él / ella / usted", nous: "nosotros", vous: "vosotros", ils: "ellos / ellas" };
-export const PRONOUN_KEYS = ["je", "tu", "il", "nous", "vous", "ils"];
-
-export const KEY_TO_IDX = { je: 0, tu: 1, il: 2, nous: 3, vous: 4, ils: 5 };
-
-/** Sem imperativo usual: gustar, doler, costar, poder… */
-export const NO_IMPERATIVE = ["gustar", "doler", "costar", "poder", "querer", "necesitar", "deber (dinero)", "carecer", "nacer", "parecerse", "discrepar", "constatar"];
+/** Lo que se lee o se muestra en limpio: masculino. */
+export const plain = (form) => (form || "").replace(/\(e\)\(s\)|\(e\)/g, "");

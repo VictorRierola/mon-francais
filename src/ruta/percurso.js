@@ -35,8 +35,8 @@ const REVIEW = 30 * DAY;
 export const UNLOCK = 0.8;
 
 export const STATE = {
-  novo: ["Não iniciado", ""], andamento: ["Em andamento", ""], completo: ["Concluído", "ok"],
-  revisar: ["Para rever", "sun"], bloqueado: ["Bloqueado", ""],
+  novo: ["Sin empezar", ""], andamento: ["En curso", ""], completo: ["Completado", "ok"],
+  revisar: ["Para repasar", "sun"], bloqueado: ["Bloqueado", ""],
 };
 /* Chaves em progress.done: mt: explicação, m: prática, me: avaliação (melhor nota), mf: data da última aprovação, nv: avaliação do nível. */
 export function moduleState(p, m) {
@@ -76,14 +76,14 @@ export function weakModules(p) {
 }
 
 /* ---------- o que cada módulo usa do resto do app ---------- */
-const pool = (level, ...lists) => lists.flatMap(([items, href, key]) => items.filter((x) => x.level === level).map((x) => ({ id: x.id, title: x.title || x.task, pt: key === "t", href: [...href, x.id], key: `${key}:${x.id}` })));
+const pool = (level, ...lists) => lists.flatMap(([items, href, key]) => items.filter((x) => x.level === level).map((x) => ({ id: x.id, title: x.title || x.task, es: key === "t", href: [...href, x.id], key: `${key}:${x.id}` })));
 const POOLS = Object.fromEntries(LEVELS.map((l) => [l, {
-  ler: pool(l, [READINGS, ["biblioteca", "leituras"], "rd"], [LEITURA, ["exames", "leitura"], "ex"]),
-  ouvir: pool(l, [LISTENING_BANK, ["praticar", "escuta"], "li"], [ESCUTA, ["exames", "escuta"], "ex"]),
-  escrever: pool(l, [WRITING_BANK, ["praticar", "escrita"], "wr"], [ESCRITA, ["exames", "escrita"], "ex"]),
-  falar: pool(l, [SCENARIOS, ["praticar", "conversas"], "t"], [SPEAKING_BANK, ["praticar", "fala"], "sp"], [ORAL, ["exames", "fala"], "ex"]),
+  ler: pool(l, [READINGS, ["biblioteca", "lecturas"], "rd"], [LEITURA, ["examenes", "lectura"], "ex"]),
+  ouvir: pool(l, [LISTENING_BANK, ["practicar", "escucha"], "li"], [ESCUTA, ["examenes", "escucha"], "ex"]),
+  escrever: pool(l, [WRITING_BANK, ["practicar", "escritura"], "wr"], [ESCRITA, ["examenes", "escritura"], "ex"]),
+  falar: pool(l, [SCENARIOS, ["practicar", "conversaciones"], "t"], [SPEAKING_BANK, ["practicar", "habla"], "sp"], [ORAL, ["examenes", "habla"], "ex"]),
 }]));
-export const SKILLS4 = [["ler", "Ler"], ["ouvir", "Escutar"], ["escrever", "Escrever"], ["falar", "Falar"]];
+export const SKILLS4 = [["leer", "Leer"], ["escuchar", "Escuchar"], ["escribir", "Escribir"], ["hablar", "Hablar"]];
 /** Uma atividade de cada habilidade, distribuídas para que o nível inteiro passe por todas. */
 export function applyOf(m) {
   const i = modulesOf(m.level).indexOf(m);
@@ -95,19 +95,19 @@ const rank = (l) => LEVELS.indexOf(l);
 export function wordsOf(m) {
   const near = (l, lv) => l.filter((w) => rank(lv(w)) <= rank(m.level)).sort((a, b) => rank(lv(b)) - rank(lv(a)));
   const fromThemes = m.themes.flatMap((id) => near(THEMES.find((t) => t.id === id).words, (w) => w.level).slice(0, Math.ceil(10 / m.themes.length)))
-    .map((w) => ({ es: w.es, pt: w.pt, ex: w.ex, exPt: w.exPt }));
+    .map((w) => ({ fr: w.fr, es: w.es, ex: w.ex, exPt: w.exPt }));
   const each = Math.ceil((12 - Math.min(fromThemes.length, 8)) / Math.max(1, m.cats.length));
   // Módulos que dividem uma categoria começam em pontos diferentes dela.
   const fromCats = m.cats.flatMap((c) => {
     const l = near(VOCAB.filter((v) => v.cat === c), (v) => v.level), same = l.filter((v) => v.level === l[0].level);
     const users = MODULES.filter((x) => x.level === m.level && x.cats.includes(c)), at = (users.indexOf(m) * each) % same.length;
     return [...same.slice(at), ...same.slice(0, at), ...l.slice(same.length)].slice(0, each);
-  }).map((v) => ({ es: v.fr, pt: v.es, ex: v.ex, exPt: v.exEs }));
+  }).map((v) => ({ fr: v.fr, es: v.fr, ex: v.ex, exPt: v.exEs }));
   const seen = new Set();
-  return [...fromThemes, ...fromCats].filter((w) => !seen.has(w.es) && seen.add(w.es)).slice(0, 12);
+  return [...fromThemes, ...fromCats].filter((w) => !seen.has(w.fr) && seen.add(w.fr)).slice(0, 12);
 }
 const CORE = new Set(VERBS.map((v) => v.inf));
-export const verbHref = (inf) => (CORE.has(inf) ? ["biblioteca", "verbos", inf] : ["exames", "verbos", inf]);
+export const verbHref = (inf) => (CORE.has(inf) ? ["biblioteca", "verbos", inf] : ["examenes", "verbos", inf]);
 
 /** Avaliação do nível: perguntas de módulos diferentes, mais uma leitura e uma escuta. */
 export function levelExam(level, mix, pick) {
@@ -123,10 +123,10 @@ export function levelExam(level, mix, pick) {
 
 /** O que se espera em cada nível, resumido com palavras nossas a partir do Quadro Europeu (MCER). */
 export const AIMS = {
-  A1: ["Apresentar-se e falar da família, da casa e da rotina", "Entender frases curtas e fazer perguntas simples", "Escrever um bilhete ou um formulário"],
-  A2: ["Contar o que fez e fazer planos", "Resolver compras, viagens e saúde do dia a dia", "Escrever mensagens e relatos curtos"],
-  B1: ["Contar experiências e explicar opiniões", "Falar de desejos, dúvidas e condições", "Escrever e-mails e textos ligados sobre temas conhecidos"],
-  B2: ["Argumentar e defender um ponto de vista", "Entender notícias, relatórios e conversas entre nativos", "Escrever textos claros, com matizes"],
-  C1: ["Expressar-se com fluidez e no registro certo", "Entender textos longos e o que fica implícito", "Resumir, sintetizar e estruturar textos complexos"],
-  C2: ["Perceber matizes finos, ironia e alusões", "Reformular e mediar entre pessoas e textos", "Escrever ensaios e falar em público com precisão"],
+  A1: ["Presentarte y hablar de la familia, la casa y la rutina", "Entender frases cortas y hacer preguntas simples", "Escribir una nota o rellenar un formulario"],
+  A2: ["Contar lo que has hecho y hacer planes", "Resolver compras, viajes y salud del día a día", "Escribir mensajes y relatos cortos"],
+  B1: ["Contar experiencias y explicar opiniones", "Hablar de deseos, dudas y condiciones", "Escribir correos y textos enlazados sobre temas conocidos"],
+  B2: ["Argumentar y defender un punto de vista", "Entender noticias, informes y conversaciones entre nativos", "Escribir textos claros, con matices"],
+  C1: ["Expresarte con fluidez y en el registro adecuado", "Entender textos largos y lo que queda implícito", "Resumir, sintetizar y estructurar textos complejos"],
+  C2: ["Percibir matices finos, ironía y alusiones", "Reformular y mediar entre personas y textos", "Escribir ensayos y hablar en público con precisión"],
 };

@@ -39,31 +39,31 @@ function rivals(v, field) {
   }
   return out;
 }
-const wordBase = (v) => ({ uid: uid(), key: "v:" + v.fr, skills: ["lexico-tematico"], say: v.fr, full: { es: v.fr, pt: v.es }, example: v.ex ? { es: v.ex, pt: v.exEs } : null });
+const wordBase = (v) => ({ uid: uid(), key: "v:" + v.fr, skills: ["lexico-tematico"], say: v.fr, full: { fr: v.fr, es: v.es }, example: v.ex ? { fr: v.ex, es: v.exEs } : null });
 const typeable = (v) => { const a = vocabAnswers(v.fr); return a[0].split(" ").length <= 3 && a[0].length <= 24 && !/\d/.test(a[0]); };
 const wordGap = (v) => { for (const a of [v.fr, ...vocabAnswers(v.fr).filter((x) => x.length > 2)]) { const b = v.ex && blank(v.ex, a); if (b && b.text.replace(/[_\s.!?¿¡]/g, "").length > 4) return b; } return null; };
 
 export const wordItem = {
   intro: (v) => ({ ...wordBase(v), kind: "intro", prompt: "Palavra nova" }),
-  es2pt: (v) => ({ ...wordBase(v), kind: "choice", prompt: "O que quer dizer?", q: v.fr, qLang: "es", options: shuffle([v.es, ...rivals(v, "es")]), answer: v.es, optLang: "pt" }),
-  pt2es: (v) => ({ ...wordBase(v), kind: "choice", prompt: "Como se diz em espanhol?", q: v.es, qLang: "pt", options: shuffle([v.fr, ...rivals(v, "fr")]), answer: v.fr, optLang: "es" }),
-  listen: (v) => ({ ...wordBase(v), kind: "listen", skills: ["lexico-tematico"], prompt: "Escute e escolha o significado", options: shuffle([v.es, ...rivals(v, "es")]), answer: v.es, optLang: "pt" }),
-  type: (v) => ({ ...wordBase(v), kind: "type", prompt: "Escreva em espanhol", q: v.es, qLang: "pt", answer: v.fr, accept: vocabAnswers(v.fr) }),
+  fr2es: (v) => ({ ...wordBase(v), kind: "choice", prompt: "O que quer dizer?", q: v.fr, qLang: "fr", options: shuffle([v.es, ...rivals(v, "fr")]), answer: v.es, optLang: "es" }),
+  es2fr: (v) => ({ ...wordBase(v), kind: "choice", prompt: "Como se diz em espanhol?", q: v.es, qLang: "es", options: shuffle([v.fr, ...rivals(v, "fr")]), answer: v.fr, optLang: "fr" }),
+  listen: (v) => ({ ...wordBase(v), kind: "listen", skills: ["lexico-tematico"], prompt: "Escute e escolha o significado", options: shuffle([v.es, ...rivals(v, "fr")]), answer: v.es, optLang: "es" }),
+  type: (v) => ({ ...wordBase(v), kind: "type", prompt: "Escreva em espanhol", q: v.es, qLang: "es", answer: v.fr, accept: vocabAnswers(v.fr) }),
   dictation: (v) => ({ ...wordBase(v), kind: "dictation", skills: ["ortografia"], prompt: "Escreva o que você ouvir", answer: v.fr, accept: vocabAnswers(v.fr) }),
   gap: (v) => {
     const b = wordGap(v);
-    return { ...wordBase(v), kind: "type", prompt: "Complete com a palavra que falta", q: b.text, qLang: "es", hint: v.exEs, answer: b.found, accept: [b.found], say: v.ex, full: { es: v.ex, pt: v.exEs }, example: null };
+    return { ...wordBase(v), kind: "type", prompt: "Complete com a palavra que falta", q: b.text, qLang: "fr", hint: v.exEs, answer: b.found, accept: [b.found], say: v.ex, full: { fr: v.ex, es: v.exEs }, example: null };
   },
 };
 /** "descansar" = "descansar": reconhecer não prova nada; ouvir ou completar uma frase, sim. */
 const twin = (v) => { const bare = (s) => clean(stripAccents(s.toLowerCase())).replace(/^(el|la|los|las|o|a|os|as) /, ""); return bare(v.fr) === bare(v.es); };
 /** Quanto mais firme a palavra, mais a pessoa produz em vez de reconhecer. */
 function wordFor(v, reps, audio = true) {
-  const kinds = reps <= 0 ? ["es2pt", "es2pt", audio ? "listen" : "pt2es"] : reps === 1 ? ["pt2es", audio ? "listen" : "pt2es", "gap"] : ["type", "gap", audio ? "dictation" : "type", "pt2es"];
+  const kinds = reps <= 0 ? ["fr2es", "fr2es", audio ? "listen" : "es2fr"] : reps === 1 ? ["es2fr", audio ? "listen" : "es2fr", "gap"] : ["type", "gap", audio ? "dictation" : "type", "es2fr"];
   let k = pick(kinds);
-  if (twin(v) && (k === "es2pt" || k === "pt2es")) k = wordGap(v) ? "gap" : audio ? "listen" : k;
-  if (k === "gap" && !wordGap(v)) k = reps > 1 ? "type" : "pt2es";
-  if ((k === "type" || k === "dictation") && !typeable(v)) k = "pt2es";
+  if (twin(v) && (k === "fr2es" || k === "es2fr")) k = wordGap(v) ? "gap" : audio ? "listen" : k;
+  if (k === "gap" && !wordGap(v)) k = reps > 1 ? "type" : "es2fr";
+  if ((k === "type" || k === "dictation") && !typeable(v)) k = "es2fr";
   if (k === "dictation" && v.fr.includes("/")) k = "type"; // duas formas: ouve-se uma lista, não uma palavra
   return wordItem[k](v);
 }
@@ -76,7 +76,7 @@ export function newWords(progress, level, count, cats) {
 
 /* ---------- verbos ---------- */
 const persons = (variant) => [0, 1, 2, 3, 4, 5].filter((i) => variant !== "lat" || i !== VOSOTROS);
-export function verbItem(v, tenseId, { variant = "es", typed = Math.random() < 0.6 } = {}) {
+export function verbItem(v, tenseId, { variant = "fr", typed = Math.random() < 0.6 } = {}) {
   const t = TENSE_BY_ID[tenseId];
   const base = { uid: uid(), key: "b:" + v.inf, skills: [t.skill], strict: true, topic: t.topic };
   if (tenseId === "imperativo") {
@@ -85,7 +85,7 @@ export function verbItem(v, tenseId, { variant = "es", typed = Math.random() < 0
     const neg = Math.random() < 0.5;
     const form = neg ? imperativoNegativo(v) : imperativoAfirmativo(v);
     const pair = neg ? ex.neg : ex.aff;
-    const b = blank(pair.es, form);
+    const b = blank(pair.fr, form);
     if (!b) return null;
     const other = neg ? imperativoAfirmativo(v) : imperativoNegativo(v);
     return finish(base, v, t, "tú", b, pair, [other, v.forms.tu, v.forms.il, baseInf(v.inf)], typed,
@@ -104,20 +104,20 @@ export function verbItem(v, tenseId, { variant = "es", typed = Math.random() < 0
   return null;
 }
 function finish(base, v, t, person, b, pair, wrong, typed, x) {
-  const common = { ...base, q: b.text, qLang: "es", answer: b.found, say: pair.es, full: { es: pair.es, pt: pair.pt }, x };
+  const common = { ...base, q: b.text, qLang: "fr", answer: b.found, say: pair.fr, full: { fr: pair.fr, es: pair.es }, x };
   const hint = `${baseInf(v.inf)}, ${t.label.toLowerCase()}${person ? `, ${person}` : ""}`;
-  if (typed) return { ...common, kind: "type", prompt: "Conjugue o verbo", hint, note: pair.pt, accept: [b.found] };
+  if (typed) return { ...common, kind: "type", prompt: "Conjugue o verbo", hint, note: pair.es, accept: [b.found] };
   const opts = [...new Set(wrong.filter((w) => w && w.toLowerCase() !== b.found.toLowerCase()))].slice(0, 3);
   const cap = /^\p{Lu}/u.test(b.found);
   const fix = (s) => (cap ? s[0].toUpperCase() + s.slice(1) : s);
-  return { ...common, kind: "choice", prompt: "Escolha a forma certa", hint: `${baseInf(v.inf)}, ${t.label.toLowerCase()}`, note: pair.pt, options: shuffle([b.found, ...opts.map(fix)]), optLang: "es" };
+  return { ...common, kind: "choice", prompt: "Escolha a forma certa", hint: `${baseInf(v.inf)}, ${t.label.toLowerCase()}`, note: pair.es, options: shuffle([b.found, ...opts.map(fix)]), optLang: "fr" };
 }
 
 /* ---------- gramática ---------- */
 export function drillItem(d) {
   const base = { uid: uid(), key: `${d.id.startsWith("vd") ? "vd" : "gd"}:${d.id}`, skills: [d.skill], x: d.x };
   if (d.type === "order") {
-    return { ...base, kind: "order", prompt: "Monte a frase em espanhol", q: d.pt, qLang: "pt", answer: d.a, accept: [d.a, ...(d.alt || [])], say: d.a, full: { es: d.a, pt: d.pt } };
+    return { ...base, kind: "order", prompt: "Monte a frase em espanhol", q: d.es, qLang: "es", answer: d.a, accept: [d.a, ...(d.alt || [])], say: d.a, full: { fr: d.a, es: d.es } };
   }
   const gap = d.q.includes("___");
   const answer = d.type === "type" ? d.a[0] : d.o[0];
@@ -127,11 +127,11 @@ export function drillItem(d) {
     let i = 0;
     const blanks = (d.q.match(/___/g) || []).length;
     const fill = blanks > 1 ? (parts.length === blanks ? parts : answer.split(" ")) : [answer];
-    if (fill.length >= blanks) full = { es: d.q.replace(/___/g, () => fill[i++]).replace(/\s*\([^)]*\)/g, "").replace(" — ", " "), pt: d.pt };
+    if (fill.length >= blanks) full = { fr: d.q.replace(/___/g, () => fill[i++]).replace(/\s*\([^)]*\)/g, "").replace(" — ", " "), es: d.es };
     if (full && /—|:$/.test(answer)) full = null;
   }
-  if (d.type === "type") return { ...base, kind: "type", strict: true, prompt: d.i || "Complete a frase", q: d.q, qLang: "es", answer, accept: d.a, full, say: full?.es };
-  return { ...base, kind: "choice", prompt: d.i || (gap ? "Complete a frase" : "Escolha a melhor resposta"), q: d.q, qLang: gap || /^[¿¡]/.test(d.q) ? "es" : "pt", options: shuffle(d.o), answer, optLang: "es", full, say: full?.es };
+  if (d.type === "type") return { ...base, kind: "type", strict: true, prompt: d.i || "Complete a frase", q: d.q, qLang: "fr", answer, accept: d.a, full, say: full?.fr };
+  return { ...base, kind: "choice", prompt: d.i || (gap ? "Complete a frase" : "Escolha a melhor resposta"), q: d.q, qLang: gap || /^[¿¡]/.test(d.q) ? "fr" : "es", options: shuffle(d.o), answer, optLang: "fr", full, say: full?.fr };
 }
 /** Exercícios de uma habilidade: primeiro os vencidos, depois os inéditos, depois os mais antigos. */
 export function drillsFor(progress, skill, level, count) {
@@ -263,7 +263,7 @@ export function buildExam(level, variant) {
   const exact = shuffle(DRILLS.filter((d) => d.level === level && d.type === "choice"));
   const seen = {};
   const spread = exact.filter((d) => (seen[d.skill] = (seen[d.skill] || 0) + 1) <= 2).slice(0, 8).map(drillItem);
-  const words = sample(VOCAB.filter((v) => v.level === level && !twin(v)), 4).map((v) => wordItem.pt2es(v));
+  const words = sample(VOCAB.filter((v) => v.level === level && !twin(v)), 4).map((v) => wordItem.es2fr(v));
   const t = TENSES.filter((x) => rank(x.level) <= rank(level) && x.id !== "imperativo");
   const verbs = compact(sample(upTo(VERBS, level), 6).map((v) => verbItem(v, pick(t).id, { variant, typed: false }))).slice(0, 3);
   return shuffle([...spread, ...words, ...verbs]);
@@ -278,7 +278,7 @@ export function buildPlacement(audio = true) {
     const g = ds.filter((d) => !used.has(d.skill) && used.add(d.skill)).slice(0, 2).map(drillItem);
     const tenses = TENSES.filter((t) => t.level === (level > "B1" ? "B1" : level) && t.id !== "imperativo");
     const verb = compact(sample(upTo(VERBS, level), 8).map((v) => tenses.length && verbItem(v, pick(tenses).id, { variant: "lat", typed: false }))).slice(0, 1);
-    const more = NIVEL[level].filter((x) => audio || x.kind !== "ouvir").map((x) => ({ prompt: LABEL[x.kind], text: x.kind === "ler" ? x.text : null, heard: x.kind === "ouvir" ? x.text : null, q: x.q, qLang: "es", options: shuffle(x.o), answer: x.o[0] }));
-    return { level, items: [...g, { ...wordItem.pt2es(pick(VOCAB.filter((v) => v.level === level && typeable(v)))), skills }, ...verb, ...more] };
+    const more = NIVEL[level].filter((x) => audio || x.kind !== "ouvir").map((x) => ({ prompt: LABEL[x.kind], text: x.kind === "ler" ? x.text : null, heard: x.kind === "ouvir" ? x.text : null, q: x.q, qLang: "fr", options: shuffle(x.o), answer: x.o[0] }));
+    return { level, items: [...g, { ...wordItem.es2fr(pick(VOCAB.filter((v) => v.level === level && typeable(v)))), skills }, ...verb, ...more] };
   });
 }
