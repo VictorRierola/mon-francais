@@ -10,7 +10,7 @@ export async function open(browser, { width = 1280, height = 860, data = null, v
   const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", ...rest });
   await ctx.addInitScript(({ KEY, data, voice }) => {
     if (data && !localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(data));
-    if (voice) { speechSynthesis.getVoices = () => [{ name: "Google français", lang: "fr-FR" }]; window.SpeechSynthesisUtterance = function (t) { this.text = t; }; window.__said = []; speechSynthesis.speak = (u) => { window.__said.push(u.text); setTimeout(() => u.onend && u.onend(), 5); }; }
+    if (voice) { speechSynthesis.getVoices = () => [{ name: "Google français", lang: "fr-FR" }]; window.SpeechSynthesisUtterance = function (t) { this.text = t; }; window.__said = []; { const P = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__said.push("♪" + this.src); return P.call(this); }; } speechSynthesis.speak = (u) => { window.__said.push(u.text); setTimeout(() => u.onend && u.onend(), 5); }; }
   }, { KEY, data, voice });
   const page = await ctx.newPage(), errors = [];
   page.on("pageerror", (e) => errors.push("pageerror " + e.message));
