@@ -635,6 +635,7 @@ v augmenter; réduire; développer; créer
 | sin sufijo | partir, départ; arriver, arrivée; augmenter, augmentation, hausse; baisser, baisse
 | de adjetivo | pauvre, pauvreté; gentil, gentillesse; riche, richesse
 > Le musée ferme : la fermeture du musée. = El museo cierra: el cierre del museo.
+> La baisse des prix a surpris les experts. = La bajada de los precios sorprendió a los expertos.
 # Para qué sirve
 Une dos frases en una, y da títulos.
 |= Dos frases | Una frase
@@ -646,6 +647,7 @@ effectuer une réduction, procéder à un vote, prendre une décision, apporter 
 No abuses: tres nominalizaciones seguidas pesan. Una por frase es suficiente.
 # Género: atención
 Un changement, un voyage, un partage: masculinos. Une décision, une fermeture: femeninos.
+> Le vieillissement de la population inquiète les économistes. = El envejecimiento de la población preocupa a los economistas.
 ! la changement -> le changement : -ment es masculino.
 ! la développation -> le développement : Cada verbo tiene su sufijo.
 ! faire une décision -> prendre une décision : Colocación fija.
@@ -722,6 +724,7 @@ v tomber; poser; coûter
 | se mettre dans la peau de quelqu'un | ponerse en la piel de alguien
 | jeter de l'huile sur le feu | echar leña al fuego
 | tourner la page | pasar página
+> Il a la tête dans les nuages. = Tiene la cabeza en las nubes.
 # Con otra imagen
 | poser un lapin | dejar plantado
 | avoir le cafard | estar de bajón
@@ -741,6 +744,7 @@ v tomber; poser; coûter
 > Ne t'en fais pas, ça ira. = No te preocupes, irá bien.
 # Usarlas bien
 Encajan al hablar y en textos personales. En una carta formal o en un ensayo, mejor la expresión directa. Y no se tocan: los artículos y el orden son fijos.
+> J'en ai marre de ce bruit ! = ¡Estoy harto de este ruido!
 ! poser un chat -> poser un lapin : La imagen no se cambia.
 ! Il pleut à cruches. -> Il pleut des cordes. : No se traduce palabra por palabra.
 ! mettre la patte -> mettre les pieds dans le plat : Es la expresión equivalente a «meter la pata».
@@ -834,6 +838,7 @@ v mener; atteindre; relever; aborder
 | la moitié, un tiers, un quart | la mitad, un tercio, un cuarto
 | la plupart, la majorité | la mayoría
 > Le chiffre d'affaires s'élève à deux millions. = La facturación asciende a dos millones.
+> Près d'un tiers des étudiants travaillent pendant l'année. = Casi un tercio de los estudiantes trabaja durante el curso.
 # La universidad francesa
 | la licence | grado, tres años
 | le master | máster, dos años
@@ -842,6 +847,7 @@ v mener; atteindre; relever; aborder
 | un cours magistral, un TD | clase magistral, clase práctica
 | une grande école | centro con examen de ingreso
 Licence no es «licencia de conducir», que es permis de conduire.
+> Elle prépare un master à l'université de Lille. = Está haciendo un máster en la universidad de Lille.
 ! faire un rôle -> jouer un rôle : Colocación fija.
 ! augmenter 10 % -> augmenter de 10 % : Con de.
 ! faire une enquête, en un informe -> mener une enquête : Mener es más preciso que faire.
@@ -885,8 +891,10 @@ Neuf: recién fabricado. Nouveau: distinto del anterior.
 | ma propre chambre | mi propia habitación | ma chambre propre | mi habitación limpia
 | un pauvre homme | un desgraciado | un homme pauvre | un hombre sin dinero
 | la dernière semaine | la última | la semaine dernière | la semana pasada
+> C'est un ancien hôpital, pas un hôpital ancien. = Es un antiguo hospital, no un hospital viejo.
 # Más o menos fuerte
 De menos a más: content, heureux, ravi. Triste, malheureux, désespéré. Surpris, étonné, stupéfait.
+> Il fait frais ce matin ; hier, il faisait un froid glacial. = Esta mañana hace fresco; ayer hacía un frío helador.
 ! Je connais nager. -> Je sais nager. : Saber hacer: savoir.
 ! Apporte les enfants ! -> Amène les enfants ! : Personas: amener.
 ! J'ai passé une bonne jour. -> J'ai passé une bonne journée. : Duración: journée.
@@ -921,8 +929,10 @@ p le boulot = el curro; bosser = currar; bouffer = zampar, comer; la bagnole = e
 | Qu'est-ce que tu fais ? | Tu fais quoi ?
 | Cela me plaît. | Ça me plaît.
 > T'inquiète, on se débrouillera. = Tranquilo, ya nos apañaremos.
+> J'sais pas, y a personne. = No sé, no hay nadie.
 # Palabras cortadas
 la fac, le prof, le petit-déj, l'appart, le resto, l'ordi, la télé, cet aprèm, d'ac.
+> On se voit à la fac cet aprèm ? = ¿Nos vemos en la uni esta tarde?
 # Muletillas
 | bah, ben | pues
 | euh | eh…

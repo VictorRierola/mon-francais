@@ -1,6 +1,6 @@
 {
-  "name": "meu-espanhol",
-  "version": "2.0.0",
+  "name": "mon-francais",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "devDependencies": {
@@ -17,17 +17,17 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",
-    "validate": "node scripts/validate-content.mjs && node scripts/validate-exames.mjs && node scripts/validate-ruta.mjs",
-    "cobertura": "node scripts/validate-ruta.mjs --matriz",
-    "test:ruta": "node tests/ruta.mjs",
-    "test:nivel": "node tests/nivelamento.mjs",
-    "test:screens": "node tests/screens.mjs",
-    "test:flows": "node tests/flows.mjs",
+    "validate": "node scripts/correr.mjs scripts/validar.mjs && node scripts/correr.mjs scripts/validar-verbos.mjs",
+    "cobertura": "node scripts/correr.mjs scripts/validar.mjs --matriz",
+    "audio": "node scripts/correr.mjs scripts/audio/frases.mjs && node scripts/audio/empaquetar.mjs",
     "build:web": "node scripts/build-web.mjs",
-    "publicar": "node scripts/publicar.mjs",
     "build:pages": "node scripts/build-web.mjs --paginas",
-    "test:exames": "node tests/exames-fluxos.mjs resto",
-    "test:contas": "node tests/juntar.mjs"
+    "publicar": "node scripts/publicar.mjs",
+    "test:ruta": "node scripts/correr.mjs tests/ruta.mjs",
+    "test:pantallas": "node tests/rastreo.mjs 1280 320",
+    "test:flujos": "node scripts/correr.mjs tests/flujos.mjs",
+    "test:examenes": "node scripts/correr.mjs tests/examenes.mjs",
+    "test:unir": "node scripts/correr.mjs tests/unir.mjs"
   },
   "engines": {
     "node": ">=22"

@@ -260,9 +260,12 @@ Aprende cada palabra con su artículo. Muchos géneros coinciden, pero hay parej
 | une minute | un minuto
 | la couleur | el color
 Pistas útiles: suelen ser femeninas las palabras en -tion, -té, -ure, -ette, -eur (cosas); masculinas las que acaban en -age, -ment, -eau, -isme.
+> C'est la voiture de mon père. = Es el coche de mi padre.
+> Le lait est dans le frigo. = La leche está en la nevera.
 # Gustos y generalidades
 Con aimer, adorer, détester y préférer se usa le, la, les, igual que en «me gusta el café».
 > J'aime le café et les gâteaux. = Me gustan el café y los pasteles.
+> Elle déteste la pluie. = Odia la lluvia.
 ! Il y a chaises. -> Il y a des chaises. : El plural indefinido lleva des.
 ! le école -> l'école : Ante vocal, le y la se reducen a l'.
 ! la lait -> le lait : Leche es masculino en francés.
@@ -387,6 +390,7 @@ De 17 a 19 se suma: dix-sept, dix-huit, dix-neuf. Las decenas llevan et solo con
 | 40 | quarante
 | 50 | cinquante
 | 60 | soixante
+> J'ai vingt et un ans et ma sœur a trente-deux ans. = Tengo veintiún años y mi hermana, treinta y dos.
 # De 70 a 99: hay que sumar y multiplicar
 |= Número | Francés | Se piensa
 | 70 | soixante-dix | 60 + 10
@@ -397,6 +401,8 @@ De 17 a 19 se suma: dix-sept, dix-huit, dix-neuf. Las decenas llevan et solo con
 | 90 | quatre-vingt-dix | 4 × 20 + 10
 | 99 | quatre-vingt-dix-neuf | 4 × 20 + 19
 En Bélgica y Suiza se dice septante (70) y nonante (90). Allí te entenderán igual con las formas de Francia.
+> Mon grand-père a quatre-vingt-quatre ans. = Mi abuelo tiene ochenta y cuatro años.
+> Le bus soixante-quinze arrive. = Llega el autobús setenta y cinco.
 # Precios y años
 > Ça coûte combien ? = ¿Cuánto cuesta?
 > C'est douze euros cinquante. = Son doce euros con cincuenta.
@@ -477,6 +483,7 @@ g Contar lo que haces con nueve de cada diez verbos franceses
 s presente
 c Conversación cotidiana; Deportes y ocio
 v parler; habiter; aimer; travailler; manger; acheter
+p chercher = buscar; trouver = encontrar; écouter = escuchar; regarder = mirar; étudier = estudiar; commencer = empezar; ensemble = juntos; tous les jours = todos los días
 # Un solo modelo
 Se quita -er y se añaden las terminaciones. Cuatro de las seis suenan igual: no se oye diferencia entre parle, parles y parlent.
 |= Pronombre | parler | Se oye
@@ -577,6 +584,7 @@ g Preguntar de tres maneras y con qué, quién, dónde, cuándo
 s preguntas
 c Conversación cotidiana
 v faire; savoir
+p qui = quién; que, quoi = qué; où = dónde; quand = cuándo; comment = cómo; pourquoi = por qué; combien = cuánto; à quelle heure = a qué hora
 # Tres maneras de preguntar lo mismo
 |= Manera | Ejemplo | Cuándo
 | Entonación | Tu parles français ? | Hablando, la más usada
@@ -815,6 +823,7 @@ g Decir lo que quieres, puedes, debes, haces y tomas
 s presente
 c Conversación cotidiana
 v faire; prendre; vouloir; pouvoir; devoir; venir
+p faire les courses = hacer la compra; faire la cuisine = cocinar; prendre le bus = coger el autobús; prendre une douche = ducharse; venir de = venir de; je veux bien = con mucho gusto; je ne peux pas = no puedo; il faut = hay que
 # Las formas
 |= | faire | prendre | venir
 | je | fais | prends | viens

@@ -218,8 +218,10 @@ Basta con dominar il y ils: son nueve de cada diez.
 | il dut, il put, il sut | devoir, pouvoir, savoir |  debió, pudo, supo
 | il naquit, il mourut | naître, mourir | nació, murió
 > Il naquit pauvre et mourut célèbre. = Nació pobre y murió célebre.
+> Ils eurent peur et ne dirent rien. = Tuvieron miedo y no dijeron nada.
 # El reparto con el imparfait
 Es exactamente nuestro «cantó» frente a «cantaba»: aquí el español ayuda más que nunca.
+> La nuit tombait quand un cri retentit. = Caía la noche cuando resonó un grito.
 # Passé antérieur
 Eut o fut + participio, tras quand, dès que, lorsque, à peine: una acción justo anterior.
 > Dès qu'il eut fini, il se leva. = En cuanto hubo terminado, se levantó.
@@ -267,11 +269,13 @@ v adresser; entretenir
 | pronombre | ça | cela, ceci
 | conexión | du coup, et puis | de ce fait, en outre
 | orden | Ton livre, je l'ai lu. | J'ai lu votre livre.
+> Pourriez-vous me dire où se trouve la gare ? = ¿Podría decirme dónde está la estación?
 # Tu y vous
 El paso a tu se propone: On peut se tutoyer ? Suele proponerlo la persona mayor o de más rango. En Quebec se tutea antes; en Bélgica y Suiza, como en Francia.
 > Je vous en prie, tutoyez-moi. = Por favor, tutéeme.
 # Coherencia
 Un texto tiene un solo registro. Mezclarlos es un recurso de humor, o un fallo. En el C1, el jurado penaliza sobre todo la mezcla involuntaria.
+> Je vous prie de bien vouloir m'excuser pour ce retard. = Le ruego que me disculpe por este retraso.
 ! Veuillez trouver ci-joint le truc demandé. -> Veuillez trouver ci-joint le document demandé. : Truc es familiar.
 ! L'auteur est vachement critique. -> L'auteur se montre très critique. : En un comentario de texto.
 ! Cher ami, je vous saurais gré de me passer un coup de fil. -> …de m'appeler : Dos registros en una frase.
@@ -417,10 +421,13 @@ v convaincre; persuader; émouvoir
 > Ce silence éloquent en disait long. = Ese silencio elocuente decía mucho.
 # Litote o euphémisme
 Los dos dicen menos. La litote refuerza (ce n'est pas bête, «es muy inteligente»). El euphémisme protege (un demandeur d'emploi, «parado»).
+> Ce n'est pas mauvais du tout. = No está nada mal.
 # Convencer y persuadir
 Convaincre apela a la razón: datos, lógica. Persuader, a la emoción: imágenes, ritmo, nosotros.
+> Combien de temps encore allons-nous attendre ? = ¿Cuánto tiempo más vamos a esperar?
 # El ritmo
 Tres elementos suenan completos: liberté, égalité, fraternité. Una frase corta tras dos largas golpea.
+> Travailler plus, gagner moins, se taire toujours. = Trabajar más, ganar menos, callar siempre.
 # Comentar un procedimiento
 > L'auteur recourt à la métaphore du voyage pour évoquer la vieillesse. = El autor recurre a la metáfora del viaje para evocar la vejez.
 Nombrar la figura no basta: hay que decir qué efecto produce.
@@ -458,6 +465,7 @@ v commettre; prononcer; rédiger; exercer
 | faire une loi | voter, promulguer une loi
 | faire des progrès | accomplir des progrès
 | faire un sport | pratiquer un sport
+> Il a commis une erreur de calcul. = Cometió un error de cálculo.
 # En lugar de avoir
 |= Con avoir | Preciso
 | avoir un rôle | jouer un rôle
@@ -473,6 +481,7 @@ v commettre; prononcer; rédiger; exercer
 | dire son avis | exprimer, formuler un avis
 | mettre une condition | poser une condition
 | mettre fin | mettre un terme à
+> Elle a formulé une critique très juste. = Hizo una crítica muy acertada.
 # Adjetivos que intensifican
 une pluie battante, un silence de mort, une peur bleue, un bruit assourdissant, une foi inébranlable, grièvement blessé, gravement malade.
 > Il pleuvait à verse, une pluie battante. = Llovía a cántaros, una lluvia intensa.
@@ -524,8 +533,10 @@ v tirer; tenir; battre
 | à la bonne franquette | sin ceremonias
 | au pied de la lettre | al pie de la letra
 > Je ne suis pas dans mon assiette aujourd'hui. = Hoy no me encuentro muy bien.
+> Il a mis de l'eau dans son vin. = Ha rebajado sus exigencias.
 # De la historia y los clásicos
 une victoire à la Pyrrhus (victoria que cuesta demasiado), une épée de Damoclès, le talon d'Achille, un travail de Titan, franchir le Rubicon.
+> Il a franchi le Rubicon en démissionnant. = Cruzó el Rubicón al dimitir.
 # Falsos gemelos
 Avoir du pain sur la planche no es «tener de sobra»: es tener mucho que hacer. Faire long feu es fracasar; ne pas faire long feu, durar poco.
 ! J'ai du pain sur la planche, donc je me repose. -> …donc je ne sors pas ce soir. : Significa mucho trabajo.
@@ -606,6 +617,7 @@ La prueba escrita del DALF C1 tiene dos partes: una síntesis de varios document
 | varios textos | un texto | ningún texto
 | orden tuyo | orden del texto | orden tuyo
 | sin opinión | sin opinión | con opinión
+> Les deux documents abordent la question du logement étudiant. = Los dos documentos tratan la cuestión del alojamiento estudiantil.
 # El método
 |= Paso | Qué haces
 | 1 | Lees y anotas las ideas de cada texto en columnas.
@@ -622,6 +634,7 @@ La prueba escrita del DALF C1 tiene dos partes: una síntesis de varios document
 | rejoindre | contredire | préciser
 # Reformular
 Cambia la categoría (augmenter, l'augmentation), generaliza (Lyon, Lille y Nantes: les grandes villes) y no copies más de tres palabras seguidas, salvo términos técnicos.
+> La hausse des loyers contraint les jeunes à s'éloigner des centres. = La subida de los alquileres obliga a los jóvenes a alejarse de los centros.
 ! Le document 1 dit… Le document 2 dit… -> Les deux textes s'accordent… : Ideas, no documentos.
 ! À mon avis, cet article a raison. -> (nada) : La síntesis no opina.
 ! copiar una frase entera -> reformular : El jurado comprueba que son tus palabras.
@@ -667,8 +680,10 @@ El presupuesto está en las palabras. El sobreentendido depende de la situación
 | un changement | une avancée | une dérive
 | un responsable | un meneur | un chef de clan
 | dépenser | investir | gaspiller
+> Le maire a osé prendre la parole. = El alcalde se atrevió a tomar la palabra.
 # Las comillas
 Ce «grand spécialiste» a tout raté: las comillas quitan el valor a la palabra. Son ironía o distancia.
+> Cette « réforme » n'a rien changé. = Esta «reforma» no ha cambiado nada.
 ! El autor escribe «une dérive»: es neutro -> es una crítica : Dérive es una desviación peligrosa.
 ! «Certes, cette mesure est populaire» = su opinión -> una concesión : Lo suyo viene detrás de mais.
 ! tomar en serio «quel génie !» tras un fracaso -> ironía : El contexto lo contradice.

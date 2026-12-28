@@ -27,6 +27,7 @@ Dos sinónimos casi nunca lo son del todo. Pregúntate por la intensidad, el jui
 | marteler | con insistencia
 | rétorquer | contestar con viveza
 | insinuer | sin decirlo del todo
+> Il a chuchoté mon nom, puis il a crié. = Susurró mi nombre y luego gritó.
 > Elle le dévisagea sans répondre. = Lo miró fijamente a la cara sin responder.
 # Parónimos: suenan casi igual
 |= Palabra | Sentido | Palabra | Sentido
@@ -36,6 +37,7 @@ Dos sinónimos casi nunca lo son del todo. Pregúntate por la intensidad, el jui
 | infraction | falta | effraction | robo forzando la entrada
 | évoquer | mencionar | invoquer | alegar
 | conjecture | suposición | conjoncture | situación económica
+> Cette éruption a coïncidé avec une irruption de journalistes. = Aquella erupción coincidió con una irrupción de periodistas.
 ! un danger éminent -> un danger imminent : Va a ocurrir ya.
 ! faire éruption dans la salle -> faire irruption dans la salle : Entrar de golpe.
 ! Il invoque son enfance avec tendresse. -> Il évoque son enfance avec tendresse. : Recordar es évoquer.
@@ -125,6 +127,7 @@ A menudo se dice solo el principio: el resto se da por sabido.
 | Il ne faut pas vendre la peau de l'ours… avant de l'avoir tué. | No vendas la piel del oso…
 | Les chiens aboient… la caravane passe. | Ladran, luego cabalgamos.
 > Méfie-toi : qui sème le vent récolte la tempête. = Ten cuidado: quien siembra vientos recoge tempestades.
+> Il ne faut pas vendre la peau de l'ours avant de l'avoir tué. = No hay que vender la piel del oso antes de cazarlo.
 # Expresiones que matizan
 |= Expresión | Sentido
 | ménager la chèvre et le chou | quedar bien con todos
@@ -134,6 +137,7 @@ A menudo se dice solo el principio: el resto se da por sabido.
 | tomber de Charybde en Scylla | salir de Málaga y entrar en Malagón
 | se faire l'avocat du diable | hacer de abogado del diablo
 > Le ministre a noyé le poisson. = El ministro ha mareado la perdiz.
+> Il a retourné sa veste au dernier moment. = Cambió de chaqueta en el último momento.
 # El titular que juega
 La prensa deforma lo conocido: «Qui sème le vert récolte le vote» sobre los ecologistas. Hay que reconocer el original para entender el chiste.
 |= Recurso | Cómo funciona
@@ -170,6 +174,7 @@ v songer; dépeindre; surgir
 | omniscient | todo | conoce pensamientos y futuro
 | interne | lo que un personaje | sentía, le parecía
 | externe | solo lo que se ve | gestos, sin explicación
+> Je ne savais pas encore que cette visite changerait ma vie. = Aún no sabía que aquella visita cambiaría mi vida.
 # El estilo indirecto libre
 La voz del personaje entra en la del narrador sin «dijo que». El tiempo cambia, pero quedan sus exclamaciones y preguntas.
 |= Estilo | Ejemplo
@@ -226,6 +231,7 @@ v ciseler; alléger; nuancer
 > Son absence a surpris tout le monde. = Su ausencia sorprendió a todos.
 # Pleonasmos que delatan
 monter en haut, prévoir à l'avance, au jour d'aujourd'hui, s'entraider mutuellement, voire même. Se corrigen quitando una parte.
+> Il suffit de prévoir. = Basta con prever.
 # Variar el comienzo
 |= Empieza por | Ejemplo
 | un complemento | Dans ce silence, tout prenait du relief.
@@ -236,6 +242,7 @@ monter en haut, prévoir à l'avance, au jour d'aujourd'hui, s'entraider mutuell
 # El ritmo
 Una frase larga, que avanza, se detiene en una coma, retoma su impulso y se despliega, pide después otra breve. Muy breve.
 La cadencia mayor, con el grupo más largo al final, suena acabada: Il aimait la mer, le vent, les longues soirées d'hiver.
+> Il attendit. Longtemps. Personne ne vint. = Esperó. Mucho tiempo. No vino nadie.
 # La repetición querida
 Repetir por descuido cansa. Repetir a propósito construye: On nous parle d'efforts. On nous parle de patience. On ne nous parle jamais de justice.
 > On ne nous parle jamais de justice. = Nunca nos hablan de justicia.
@@ -291,6 +298,7 @@ exageración (quel génie !), cortesía excesiva (Monsieur est trop bon), bien y
 > C'est pas mal du tout ! = ¡Está muy bien!
 # Responder
 A la ironía se responde siguiendo el juego o pidiendo aclaración con una sonrisa: Tu te moques de moi ?
+> Je vous remercie de votre franchise. = Le agradezco su franqueza.
 ! creer que «pas mal» es tibio -> suele ser un elogio : Litote.
 ! ironía en un correo a un cliente -> evítala : Por escrito se pierde el tono.
 ! Tu blagues de moi ? -> Tu te moques de moi ? : Se moquer de quelqu'un.
@@ -321,6 +329,7 @@ v exhorter; rallier; ébranler
 | ethos | ¿Por qué creerte? | experiencia, tono, honestidad
 | logos | ¿Es cierto? | hechos, causas, comparaciones
 | pathos | ¿Me importa? | una imagen, una persona concreta
+> Je parle ici en tant que médecin, mais aussi en tant que mère. = Hablo aquí como médica, pero también como madre.
 # Tipos de argumento
 |= Argumento | Ejemplo
 | autoridad | Comme le rappelle l'OMS…
@@ -341,6 +350,7 @@ Nous incluyente, futuro (nous bâtirons), imperativo de nous (osons, refusons), 
 > Osons regarder la réalité en face. = Atrevámonos a mirar la realidad de frente.
 # La frase final
 Vuelve a la imagen del principio y deja una sola idea. Nunca termines con «voilà, c'est tout».
+> Demain se décide aujourd'hui. = El mañana se decide hoy.
 ! Voilà, c'est tout, merci. -> Une ville qui lit est une ville qui respire. : Acaba en una idea.
 ! Vous avez tort parce que vous êtes jeune. -> Votre argument néglige un fait : … : El ataque personal debilita.
 ! convaincre à agir -> convaincre d'agir, exhorter à agir : Cada verbo, su preposición.
@@ -385,8 +395,10 @@ La langue de bois llena el tiempo sin decir nada.
 > On parle de «restructuration» pour ne pas dire «licenciements». = Se habla de «reestructuración» para no decir «despidos».
 # Marcos
 La palabra elegida ya propone una solución: vague migratoire pide un dique; charges sociales es un peso, cotisations sociales, una contribución.
+> Parler de « charges » plutôt que de « cotisations » oriente déjà le débat. = Decir «cargas» en vez de «cotizaciones» ya orienta el debate.
 # Leer cifras
 ¿Porcentaje de qué? ¿Desde cuándo? ¿Media o mediana? «Una subida del 100 %» puede ser pasar de uno a dos.
+> Une hausse de 100 % peut signifier que l'on passe de un à deux cas. = Una subida del 100 % puede significar que se pasa de un caso a dos.
 # Redactar el análisis
 > Ce choix lexical n'est pas anodin : il présente la mesure comme inévitable. = Esta elección léxica no es inocente: presenta la medida como inevitable.
 Verbos útiles: laisser entendre, véhiculer une image, passer sous silence, mettre l'accent sur, se vouloir rassurant.
@@ -496,6 +508,7 @@ Preguntar sin bonjour se siente como una falta de educación, aunque el resto se
 > Vous reprendrez du fromage ? Merci, c'était délicieux. = ¿Más queso? No, gracias, estaba delicioso.
 # Una sociedad diversa
 El francés es la lengua de muchos países y de historias difíciles, también la colonial. Leer a Césaire, Djebar, Kourouma o Slimani enseña tanto como un manual.
+> Chaque région tient à ses recettes et à son accent. = Cada región le tiene apego a sus recetas y a su acento.
 ! Entrar y decir «Une baguette» -> Bonjour, une baguette, s'il vous plaît. : Primero, saludar.
 ! «Merci» para aceptar más vino -> Oui, volontiers. : Merci solo puede sonar a no.
 ! creer que un debate vivo es una pelea -> es parte de la charla : Se discute la idea.
@@ -577,6 +590,7 @@ v magasiner; dépanner
 > Ça fait nonante-cinq euros. = Son noventa y cinco euros. (Bélgica, Suiza)
 # Las comidas
 En Francia, petit-déjeuner, déjeuner, dîner. En Quebec, Bélgica y Suiza, muchas veces déjeuner, dîner, souper. Si te invitan a dîner en Montreal, pregunta la hora.
+> En Belgique, on dîne à midi et on soupe le soir. = En Bélgica se come («dîner») a mediodía y se cena («souper») por la noche.
 # Quebec
 |= Quebec | Francia
 | magasiner | faire les courses, du shopping
@@ -594,6 +608,7 @@ Allí se dice tu más pronto, y la pregunta puede llevar un segundo tu: Tu viens
 | Bélgica | savoir por pouvoir: Je ne sais pas venir. | Je ne peux pas venir.
 | Suiza | un natel | un portable
 | Suiza | Santé ! al estornudar, y adieu entre amigos como saludo | À vos souhaits, salut
+> Tu me prêtes ton GSM ? = ¿Me dejas tu móvil?
 # África
 |= Se dice | Sentido
 | le goudron | la carretera asfaltada

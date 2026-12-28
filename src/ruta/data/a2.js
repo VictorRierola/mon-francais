@@ -113,9 +113,12 @@ Coincide casi siempre con nuestro imperfecto.
 | Estado o sentimiento | J'avais peur. | Tenía miedo.
 | Acción en curso | Je dormais. | Estaba durmiendo.
 > Avant, il y avait un cinéma ici. = Antes había un cine aquí.
+> Tous les étés, nous allions chez ma grand-mère. = Todos los veranos íbamos a casa de mi abuela.
+> Il faisait froid et j'étais fatigué. = Hacía frío y yo estaba cansado.
 # Propuestas
 Si + imparfait sirve también para proponer algo.
 > Si on allait au restaurant ? = ¿Y si vamos al restaurante?
+> Et si tu venais avec nous ? = ¿Y si vinieras con nosotros?
 ! Quand j'était petit -> Quand j'étais petit : Je termina en -ais; -ait es de il.
 ! nous mangeions -> nous mangions : La e solo hace falta delante de a: je mangeais.
 ! Je étais -> J'étais : Ante vocal, j'.
@@ -517,12 +520,15 @@ Se añade -ment al femenino del adjetivo, como «-mente» en español.
 | constant | constamment
 Los adjetivos en -ent y -ant hacen -emment y -amment, y ambos suenan [amán].
 > Il conduit prudemment. = Conduce con prudencia.
+> Elle parle lentement, heureusement ! = Habla despacio, ¡menos mal!
 # Bon, bien, mauvais, mal, rapide, vite
 |= Con nombre o être | Con verbo
 | un bon gâteau | elle cuisine bien
 | un mauvais film | il chante mal
 | un train rapide | il court vite
 Vite es adverbio; rapide, adjetivo.
+> Il cuisine bien, mais il mange vite. = Cocina bien, pero come deprisa.
+> C'est un bon film, mais les acteurs jouent mal. = Es una buena película, pero los actores actúan mal.
 # Cantidades
 | peu de, un peu de | poco, un poco de
 | assez de | bastante, suficiente
@@ -844,12 +850,15 @@ v raconter; voyager; visiter
 | avant, après + nombre | avant le dîner
 > Après avoir mangé, nous sommes sortis. = Después de comer, salimos.
 Después de après el francés exige el infinitivo compuesto.
+> Avant de partir, on a fermé toutes les fenêtres. = Antes de irnos cerramos todas las ventanas.
 # Pendant, depuis, il y a, pour, en
 | pendant | duración | J'ai dormi pendant huit heures.
 | depuis | empezó y sigue | J'habite ici depuis 2019.
 | il y a | hace | Je suis arrivé il y a un an.
 | dans | dentro de | Je pars dans deux jours.
 | en | tiempo necesario | J'ai lu le livre en deux heures.
+> J'habite ici depuis trois ans. = Vivo aquí desde hace tres años.
+> Il est parti il y a une heure. = Se ha ido hace una hora.
 # Causa y consecuencia sencillas
 parce que, car (escrito), comme (al principio), donc, alors, c'est pourquoi.
 > Comme il pleuvait, on est restés à l'hôtel. = Como llovía, nos quedamos en el hotel.
@@ -884,6 +893,7 @@ Una consonante muda se despierta delante de vocal o h muda. La s y la x suenan z
 | un ami | [ünamí]
 | c'est ici | [setisí]
 | un grand homme | [ün grantóm]
+> Nous avons un petit appartement. = Tenemos un piso pequeño.
 # Obligatoria, prohibida
 |= Siempre | Nunca
 | artículo + nombre: les enfants | después de et: un homme et / une femme
@@ -891,13 +901,16 @@ Una consonante muda se despierta delante de vocal o h muda. La s y la x suenan z
 | adjetivo + nombre: petit ami | nombre singular + adjetivo: un étudiant / anglais
 | en, dans, chez, très + palabra: très utile | después de un nombre propio: Paul / arrive
 > Ils ont deux enfants. = Tienen dos hijos.
+> Vous êtes chez elle ? = ¿Está usted en su casa?
 # El enchaînement
 Si la consonante ya sonaba, simplemente pasa a la sílaba siguiente: elle arrive [e-la-riv], avec elle [a-ve-kel].
+> Elle arrive avec une amie. = Llega con una amiga.
 # La elisión
 Je, me, te, se, le, la, de, ne, que, ce pierden la vocal ante vocal. Si pierde la i solo ante il, ils: s'il, pero si elle. Tu no se reduce al escribir, aunque hablando se oye t'as.
 > S'il arrive, dis-lui que j'arrive. = Si llega, dile que ya voy.
 # La h
 H muda: l'homme, l'hôtel. H aspirada, que tampoco suena pero bloquea todo: le héros, la honte, le haricot, les Halles.
+> Les héros mangent des haricots. = Los héroes comen judías.
 ! les héros con z -> les / héros : Con liaison suena «les zéros», los ceros.
 ! l'haricot -> le haricot : H aspirada: sin elisión.
 ! si il vient -> s'il vient : Si + il se une siempre.

@@ -13,10 +13,12 @@ Imagina una película. El imparfait es el decorado: cómo era todo, qué estaba 
 | costumbre | una vez, o un número de veces
 | acción en curso | acción que la interrumpe
 | sin límites claros | con principio o final claros
+> Quand je suis arrivée, ils dînaient. = Cuando llegué, estaban cenando.
 # Dónde falla el español
 La pareja se parece mucho a «leía» y «leí». El problema es «he leído»: en francés hablado no hay otro tiempo, j'ai lu cubre los dos.
 Hay una diferencia: con duración cerrada, passé composé, aunque dure cien años.
 > Il a vécu à Rome pendant dix ans. = Vivió en Roma diez años.
+> Hier, il a fait froid toute la journée. = Ayer hizo frío todo el día.
 # Verbos que cambian de sentido
 |= Imparfait | Passé composé
 | je savais, sabía | j'ai su, me enteré
@@ -24,6 +26,7 @@ Hay una diferencia: con duración cerrada, passé composé, aunque dure cien añ
 | je voulais, quería | j'ai voulu, intenté, quise
 | je devais, tenía que | j'ai dû, tuve que, debí de
 > J'ai dû oublier mes clés au bureau. = Debí de olvidar las llaves en la oficina.
+> J'ai connu ma femme à Lyon ; je ne connaissais personne là-bas. = Conocí a mi mujer en Lyon; allí no conocía a nadie.
 ! Hier, je mangeais au restaurant et après je rentrais. -> Hier, j'ai mangé au restaurant et après je suis rentré. : Dos hechos seguidos: passé composé.
 ! Quand il a été petit, il jouait. -> Quand il était petit, il jouait. : La edad es decorado.
 ! J'habitais ici pendant dix ans. -> J'ai habité ici pendant dix ans. : Duración cerrada.
@@ -220,6 +223,8 @@ Ils en presente, sin -ent, más -e, -es, -e, -ions, -iez, -ent.
 | ils prennent | que je prenne
 | ils disent | que je dise
 Nous y vous son iguales al imparfait: que nous prenions, que vous veniez.
+> Il faut qu'elle prenne le train de huit heures. = Tiene que coger el tren de las ocho.
+> Il faut que vous finissiez avant midi. = Tenéis que acabar antes de mediodía.
 # Los irregulares
 | être | sois, sois, soit, soyons, soyez, soient
 | avoir | aie, aies, ait, ayons, ayez, aient
@@ -230,6 +235,7 @@ Nous y vous son iguales al imparfait: que nous prenions, que vous veniez.
 | vouloir | veuille, voulions
 > Il faut que tu fasses attention. = Tienes que tener cuidado.
 > Il faut que nous soyons à l'heure. = Tenemos que ser puntuales.
+> Il faut que j'aille à la banque. = Tengo que ir al banco.
 # Obligación personal
 Il faut + infinitivo es general: hay que. Il faut que + subjuntivo señala a una persona: tienes que.
 > Il faut partir. Il faut que je parte. = Hay que irse. Tengo que irme.
@@ -306,6 +312,8 @@ v donner; dire; montrer; aller
 | Dis-le-lui ! | ¡Díselo!
 | Montrez-les-nous ! | ¡Enséñenoslos!
 El español pone primero la persona: dá-me-lo. El francés, primero la cosa: donne-le-moi.
+> Donne-le-moi, s'il te plaît. = Dámelo, por favor.
+> Montrez-les-nous ! = ¡Enséñenoslos!
 # Con y y en
 Moi y toi se reducen: m'en, t'en. Y los verbos en -er recuperan la s para poder pronunciarlos.
 | Donne-m'en ! | ¡Dame (de eso)!
@@ -313,6 +321,7 @@ Moi y toi se reducen: m'en, t'en. Y los verbos en -er recuperan la s para poder 
 | Vas-y ! | ¡Venga! ¡Adelante!
 | Achètes-en ! | ¡Compra!
 | Va-t'en ! | ¡Vete!
+> Il reste du gâteau : prends-en ! = Queda tarta: ¡coge!
 # Negativo: todo vuelve delante
 > Ne me le donne pas ! = ¡No me lo des!
 > Ne lui en parle pas ! = ¡No le hables de eso!
@@ -608,12 +617,15 @@ El tiempo lo marca être, y el participio concuerda.
 | futur | Les résultats seront publiés lundi.
 > Ce tableau a été peint par une inconnue. = Este cuadro fue pintado por una desconocida.
 En pasado, la forma normal es a été + participio. Est construit significa «está construido» o «se construye».
+> Les résultats seront annoncés demain. = Los resultados se anunciarán mañana.
 # Par o de
 De aparece con sentimientos y descripciones: aimé de tous, entouré d'arbres, accompagné de sa fille.
+> Elle est aimée de tous ses élèves. = Todos sus alumnos la quieren.
 # Lo que se usa más al hablar
 | on + verbo | On m'a volé mon sac. | Me han robado el bolso.
 | se + verbo | Ce plat se mange froid. | Este plato se come frío.
 > On parle français ici. = Aquí se habla francés.
+> Ce vin se boit frais. = Este vino se bebe fresco.
 # Lo que no puede ir en pasiva
 Solo los verbos directos. «Me han dicho» no es je suis été dit, sino on m'a dit.
 ! J'ai été dit que… -> On m'a dit que… : Dire à quelqu'un no admite esa pasiva.
@@ -688,19 +700,23 @@ En + raíz de nous + -ant. Tres irregulares: étant, ayant, sachant.
 | nous mangeons | en mangeant
 | nous finissons | en finissant
 | nous prenons | en prenant
+> Il travaille en écoutant de la musique. = Trabaja escuchando música.
 # Para qué
 | A la vez | Je cuisine en écoutant la radio. | Cocino escuchando la radio.
 | Manera | Il a appris en regardant des films. | Aprendió viendo películas.
 | Condición | En travaillant, tu réussiras. | Trabajando, aprobarás.
 > Elle est tombée en descendant l'escalier. = Se cayó bajando la escalera.
 Tout en insiste en que dos cosas chocan o duran a la vez: Tout en étant riche, il se plaint.
+> En partant maintenant, tu arriveras à l'heure. = Si sales ahora, llegarás a tiempo.
 # Reglas
 Mismo sujeto que el verbo principal. Y nunca con être para «estar + gerundio».
+> Tout en étant malade, il est venu. = Aun estando enfermo, vino.
 # Lo que en español es gerundio y en francés no
 | Sigo trabajando. | Je continue à travailler.
 | Llevo un año viviendo aquí. | J'habite ici depuis un an.
 | Estoy leyendo. | Je lis.
 | Lo vi saliendo. (él salía) | Je l'ai vu sortir.
+> Je suis en train de lire. = Estoy leyendo.
 ! Je suis en travaillant. -> Je travaille. : No forma el progresivo.
 ! mangeant et parlant (mientras) -> en mangeant et en parlant : Falta en.
 ! Je continue en travaillant. -> Je continue à travailler. : Continuer à + infinitivo.
@@ -782,12 +798,14 @@ v présenter; expliquer; conclure
 > Pour conclure, je dirais que cela dépend de chacun. = Para concluir, diría que depende de cada uno.
 # Una idea, un párrafo
 Cada párrafo: la idea, por qué, un ejemplo. Dos o tres frases bastan.
+> Tout d'abord, le vélo est bon pour la santé. = En primer lugar, la bici es buena para la salud.
 # Cela en vez de ça
 Al escribir se dice cela, nous en lugar de on, y ne… pas completo.
 |= Hablado | Escrito
 | Ça marche pas. | Cela ne fonctionne pas.
 | On a vu plein de gens. | Nous avons vu beaucoup de monde.
 | En plus, c'est cher. | De plus, le prix est élevé.
+> Cela me semble injuste. = Eso me parece injusto.
 # Cartas formales sencillas
 Madame, Monsieur, / Je vous écris au sujet de… / Je vous remercie d'avance. / Cordialement,
 > Je vous écris pour demander des informations sur vos cours. = Le escribo para pedir información sobre sus cursos.
@@ -818,6 +836,7 @@ c Compras; Arte y cultura
 v acheter; prendre; écrire; offrir
 # Con être: con el sujeto
 > Elles sont venues. = Han venido.
+> Mes parents sont partis hier soir. = Mis padres se fueron anoche.
 # Con avoir: con el objeto, solo si va delante
 | Detrás: no cambia | J'ai acheté les fleurs.
 | Delante, pronombre | Je les ai achetées.
@@ -825,6 +844,7 @@ v acheter; prendre; écrire; offrir
 | Delante, pregunta | Quelles fleurs as-tu achetées ?
 > La lettre que tu as écrite est très belle. = La carta que has escrito es muy bonita.
 Solo se oye cuando el participio acaba en consonante: écrit, écrite; pris, prise; ouvert, ouverte; fait, faite.
+> Les photos ? Je les ai mises sur la table. = ¿Las fotos? Las he puesto en la mesa.
 # Lo que no concuerda nunca
 | Con en | Des fleurs ? J'en ai acheté.
 | Con objeto indirecto | Je leur ai parlé.
@@ -832,6 +852,7 @@ Solo se oye cuando el participio acaba en consonante: écrit, écrite; pris, pri
 | Faire + infinitivo | La robe que j'ai fait faire.
 # Reflexivos
 Concuerda si se es el objeto directo: elle s'est lavée. No, si el objeto va detrás o si es indirecto: elle s'est lavé les mains, elles se sont parlé.
+> Elle s'est lavée, puis elle s'est lavé les mains. = Se ha lavado y luego se ha lavado las manos.
 ! Les photos que j'ai pris -> Les photos que j'ai prises : Que = les photos, delante.
 ! J'ai achetée une robe. -> J'ai acheté une robe. : El objeto va detrás.
 ! Elles se sont parlées. -> Elles se sont parlé. : Parler à: indirecto.
@@ -875,6 +896,8 @@ Chaque + nombre singular; chacun solo.
 | quelques-uns, quelques-unes | algunos (sin nombre)
 | certains, d'autres | algunos, otros
 Con adjetivo hace falta de, y siempre en masculino: quelque chose d'intéressant, quelqu'un de gentil, rien de grave.
+> Quelqu'un a laissé quelque chose pour toi. = Alguien ha dejado algo para ti.
+> Certains sont d'accord, d'autres non. = Algunos están de acuerdo; otros, no.
 # Cualquiera
 | n'importe qui | cualquiera
 | n'importe quoi | cualquier cosa, tonterías
@@ -909,11 +932,13 @@ c Conversación cotidiana
 En español cada palabra tiene su sílaba fuerte. En francés solo la última sílaba del grupo se alarga: Je vais au ciné**ma**. Je vais au cinéma ce **soir**.
 > Je travaille. Je travaille ici. Je travaille ici le lundi. = Trabajo. Trabajo aquí. Trabajo aquí los lunes.
 Las demás sílabas son iguales, como golpes de tambor. Para sonar francés, no subas ni bajes dentro de la palabra.
+> On a mangé au restaurant avec des amis. = Comimos en el restaurante con unos amigos.
 # La melodía
 | Afirmar | la voz baja al final | Il est là.
 | Preguntar sin est-ce que | sube al final | Il est là ?
 | Preguntar con où, quand | baja o queda plana | Il est où ?
 | Enumerar | sube en cada parte y baja en la última | du pain, du lait et du beurre
+> Tu viens demain ? Oui, je viens demain. = ¿Vienes mañana? Sí, voy mañana.
 # La e que desaparece
 La e sin acento suele caer si se puede pronunciar sin ella.
 |= Escrito | Se oye
@@ -925,6 +950,7 @@ La e sin acento suele caer si se puede pronunciar sin ella.
 | tu as | t'as
 No se cae si se juntarían tres consonantes: vendredi, appartement.
 Al hablar rápido desaparecen también ne y la l de il: I' vient pas. Aprende a reconocerlo antes de imitarlo.
+> Je ne sais pas ce que je veux. = No sé lo que quiero.
 ! CA-fé, con fuerza en la primera -> ca-FÉ : La fuerza va al final.
 ! chais pas, en un correo -> je ne sais pas : Son formas solo habladas.
 ! Tu viens ↘ (como pregunta) -> Tu viens ? ↗ : Sin est-ce que, solo la melodía marca la pregunta.

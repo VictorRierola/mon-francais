@@ -1,3 +1,4 @@
+import { G_ER, G_MAS } from "../data/glosario.js";
 import { VERBS } from "../data/verbs.js";
 import { VOCAB } from "../data/vocab.js";
 import { FORMS, bare, participePresent, spellings } from "./conjugation.js";
@@ -25,5 +26,20 @@ function build() {
     const e = { fr: v.fr, es: v.es };
     put(a, e); put(pluralWord(a), e);
   }
+  // El glosario solo rellena lo que falta: nunca tapa una entrada del vocabulario.
+  const fill = (k, v) => { k = clean(k); if (!dict.has(k)) dict.set(k, [v]); };
+  for (const x of G_MAS.split("|")) { const [fr, es] = x.split(/:(.*)/); fill(fr, { fr, es }); fill(pluralWord(fr), { fr, es }); }
+  for (const x of G_ER.split("|")) { const [fr, es] = x.split(/:(.*)/), st = fr.slice(0, -2), soft = st.replace(/c$/, "ç").replace(/g$/, "ge"), open = st.replace(/[éè](?=[^éèaeiou]+$)/, "è").replace(/e(?=[^aeiou]$)/, "è");
+    if (!fr.endsWith("er")) { fill(fr, { fr, es }); continue; }
+    for (const e of ["er", "e", "es", "ez", "ent", "é", "ée", "és", "ées", "èrent", "era", "eront", "erait", "erez", "erais", "erons"]) { fill(st + e, { fr, es }); fill(open + e, { fr, es }); }
+    for (const e of ["ait", "aient", "a", "ant", "ons", "ais"]) fill(soft + e, { fr, es }); }
 }
-export function lookup(word) { if (!dict) build(); return dict.get(clean(word)) || []; }
+const ELIDED = /^(?:d|l|c|j|m|n|s|t|qu|jusqu|lorsqu|puisqu|quoiqu)['’](?=.)/;
+/** Formas de las que puede salir una palabra: masculino singular, sin elisión. */
+const roots = (w) => [w.replace(/aux$/, "al"), w.replace(/[sx]$/, ""), ...[w, w.replace(/s$/, "")].flatMap((x) => [x.replace(/e$/, ""), x.replace(/(.)\1e$/, "$1"), x.replace(/euse$/, "eux"), x.replace(/euse$/, "eur"), x.replace(/trice$/, "teur"), x.replace(/ive$/, "if"), x.replace(/ère$/, "er"), x.replace(/ète$/, "et")])];
+export function lookup(word) {
+  if (!dict) build();
+  const w = clean(word), bare = w.replace(ELIDED, "");
+  for (const x of new Set([w, bare, ...roots(bare)])) if (x.length > 1 || x === w) { const hit = dict.get(x); if (hit) return hit; }
+  return [];
+}

@@ -6,9 +6,11 @@
  *  == practica, == prueba  (práctica y evaluación) y, dentro:
  *  ? pregunta :: correcta | falsa | falsa :: explicación
  *  ~ frase con ___ :: respuesta | otra aceptada :: explicación      (~! exige el acento)
- *  Una pregunta con ¿ o que empieza por "Traduce" está en español; las demás, en francés. */
+ *  El idioma de la pregunta lo decide inSpanish(). */
 const cut = (s, by) => s.split(by).map((x) => x.trim());
-export const inSpanish = (q) => /¿|^(Traduce|Corrige|Escribe|Pasa|Une|Responde|Transforma)\b/.test(q);
+const STARTS = /^(Traduce|Corrige|Escribe|Pasa|Une [^\s_]+ (las|los|con)|Une:|Une las|Responde|Transforma|Forma |Versión|Registro|Reformula|Aligera|Mejora|Equivalente|Quita |Bosquejar|En (un informe|verlan|Quebec|Bélgica|Suiza)|El |Volar|Un sabor|La última|«(Llevo|Contestar) |«[^»]+»,? (en|palabra|verbo)( |:))|: elige | Elige /;
+/** ¿La pregunta está en español? Lo que va entre paréntesis es una pista y no cuenta. */
+export const inSpanish = (q) => { const bare = q.replace(/\([^)]*\)/g, ""); return bare.includes("¿") || STARTS.test(bare); };
 export function leer(text, level) {
   const out = [];
   let m, part, where;
