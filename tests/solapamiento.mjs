@@ -1,6 +1,6 @@
 // Busca cosas que se tapan, se tocan o se cortan. Las rutas salen de tests/rastreo.mjs (RUTAS=work/rutas.json).
 // Uso: node tests/solapamiento.mjs <ancho> [parte/total]
-import fs from "node:fs"; import { launch, open, goTo, sample } from "./lib.mjs";
+import fs from "node:fs"; import { launch, open, goTo } from "./lib.mjs";
 /** Mide la tinta de cada texto y la caja de cada control; devuelve los pares que se tapan. */
 function medir() {
   const out = [], cv = document.createElement("canvas").getContext("2d"), dlg = document.querySelector("dialog[open]");
@@ -39,6 +39,6 @@ const w = Number(process.argv[2]) || 375, [k, de] = (process.argv[3] || "1/1").s
 const routes = all.filter((r, i) => !/^biblioteca\/verbos\/|^practicar\/sesion/.test(r) || i % 8 === 0).filter((_, i) => i % de === k - 1);
 const b = await launch(), found = new Map(); let n = 0;
 const add = (r, l) => l.forEach((x) => { const key = x.replace(/\d+x\d+/, "").replace(/\d+px/, ""); if (!found.has(key)) found.set(key, { x, at: [] }); found.get(key).at.push(r); });
-const { page } = await open(b, { width: w, height: w < 700 ? 740 : 860, data: sample }); await goTo(page, "hoy"); await page.addStyleTag({ content: ".long{content-visibility:visible!important}" }); await page.evaluate(() => document.fonts.ready);
+const { page } = await open(b, { width: w, height: w < 700 ? 740 : 860, data: { settings: { level: "B1", goal: 20, rate: 0.9, onboarded: true } } }); await goTo(page, "hoy"); await page.addStyleTag({ content: ".long{content-visibility:visible!important}" }); await page.evaluate(() => document.fonts.ready);
 for (const r of routes) { await page.evaluate((x) => { location.hash = "#/" + x; }, r); await page.waitForTimeout(40); n++; add(r, await page.evaluate(medir)); add(r, await fim(page)); }
 await b.close(); console.log(`${w} ${k}/${de}: ${n} pantallas, ${found.size} hallazgos`); for (const { x, at } of [...found.values()].slice(0, 60)) console.log(`${x}  <- ${at[0]}${at.length > 1 ? ` +${at.length - 1}` : ""}`); process.exit(found.size ? 1 : 0);

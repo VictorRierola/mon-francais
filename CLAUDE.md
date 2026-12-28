@@ -8,7 +8,7 @@ App para que hispanohablantes aprendan francés. Interfaz en español (tú); se 
 - `node scripts/correr.mjs archivo.mjs` ejecuta scripts que importan JSON o JSX.
 
 ## Dónde está cada cosa
-- `src/ruta/data/<nivel>.js`: los 112 módulos en un formato de texto que lee `lector.js`. `src/ruta/percurso.js`: orden, desbloqueo y recomendaciones.
+- `src/ruta/data/<nivel>.js`: los 112 módulos en un formato de texto que lee `lector.js`. `src/ruta/recorrido.js`: orden, desbloqueo y recomendaciones.
 - `src/examenes/`: DELF, DALF, TCF y TEF. `data/` tiene el contenido; `info.jsx`, los formatos y las fuentes, con la fecha de consulta.
 - `src/data/`: palabras, verbos, lecturas, escuchas, conversaciones, sonidos. `gen/*.json` viene de la app de origen; lo nuevo va en los `.js`. `vocab-base.js`: palabras fundamentales añadidas; `glosario.js`: traducción de las lecturas al tocar.
 - `src/logic/`: sesiones, progreso, conjugación, voz. `src/cloud/`: cuentas (solo con `build:web`).
