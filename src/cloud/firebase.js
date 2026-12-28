@@ -1,4 +1,4 @@
-/** Única parte que conhece o Firebase. Só entra na versão web, num arquivo à parte. */
+/** Única parte que conoce Firebase. Solo entra en la versión web, en un archivo aparte. */
 import { initializeApp } from "firebase/app";
 import { EmailAuthProvider, browserLocalPersistence, connectAuthEmulator, createUserWithEmailAndPassword, deleteUser, indexedDBLocalPersistence, initializeAuth, onAuthStateChanged, reauthenticateWithCredential, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, updatePassword, updateProfile, verifyBeforeUpdateEmail } from "firebase/auth";
 import { connectFirestoreEmulator, deleteDoc, doc, getFirestore, runTransaction, serverTimestamp } from "firebase/firestore/lite";
@@ -22,7 +22,7 @@ export async function register(name, email, password) {
   await sendEmailVerification(user).catch(() => {});
   return view(user);
 }
-/** Nunca dizer se foi o e-mail ou a senha que falhou: isso revelaria quem tem conta. */
+/** Nunca decir si ha fallado el correo o la contraseña: revelaría quién tiene cuenta. */
 export async function login(email, password) {
   try { return view((await signInWithEmailAndPassword(auth, email, password)).user); }
   catch (e) { throw /wrong-password|user-not-found|invalid-login/.test(e.code) ? Object.assign(new Error("credencial"), { code: "auth/invalid-credential" }) : e; }
@@ -34,10 +34,10 @@ export async function refresh() { await auth.currentUser?.reload(); return curre
 export async function rename(name) { await updateProfile(auth.currentUser, { displayName: name }); return current(); }
 export async function changePassword(old, next) { await again(old); await updatePassword(auth.currentUser, next); }
 export async function changeEmail(password, email) { await again(password); await verifyBeforeUpdateEmail(auth.currentUser, email); }
-/** Primeiro os dados, depois a conta: assim nada fica órfão no banco. */
+/** Primero los datos, después la cuenta: así nada queda huérfano. */
 export async function remove(password) { await again(password); await deleteDoc(ref(auth.currentUser.uid)); await deleteUser(auth.currentUser); }
 
-/** decide(remoto | null) devolve { rev, progress, drafts } para gravar, ou null para só leer. */
+/** decide(remoto | null) devuelve { rev, progress, drafts } para guardar, o null para solo leer. */
 export const transact = (uid, decide) => runTransaction(db, async (t) => {
   const snap = await t.get(ref(uid));
   const next = decide(snap.exists() ? snap.data() : null);

@@ -145,9 +145,9 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
           <div className="glyph" aria-hidden="true">»</div>
           <div className="min-w-0">
             <p className="soft mb-1">{item.prompt}</p>
-            <div className="flex items-center gap-2"><h1 ref={askRef} tabIndex={-1} lang="fr" className="ask" style={{ fontWeight: 700 }}>{item.full.fr}</h1><SpeakButton text={item.say} size={24} /></div>
+            <div className="flex items-center gap-2"><h1 ref={askRef} tabIndex={-1} lang="fr" className="ask min-w-0 [overflow-wrap:anywhere] hyphens-auto" style={{ fontWeight: 700 }}>{item.full.fr}</h1><SpeakButton text={item.say} size={24} /></div>
             <p className="text-2xl mt-1">{item.full.es}</p>
-            {item.example && <div className="mt-6 pt-4 border-t flex gap-3 justify-between" style={{ borderColor: "var(--line)" }}><div><p lang="fr" className="fr">{item.example.fr}</p><p className="tr">{item.example.es}</p></div><SpeakButton text={item.example.fr} /></div>}
+            {item.example && <div className="mt-6 pt-4 border-t flex gap-3 justify-between" style={{ borderColor: "var(--line)" }}><div className="min-w-0"><p lang="fr" className="fr">{item.example.fr}</p><p className="tr">{item.example.es}</p></div><SpeakButton text={item.example.fr} /></div>}
             <button type="button" className="btn mt-7" onClick={next}>Continuar</button>
           </div>
         </div>

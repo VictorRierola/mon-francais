@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Cada pessoa só alcança o próprio documento. O resto do banco fica fechado.
+    // Cada persona solo llega a su propio documento. El resto queda cerrado.
     match /users/{uid} {
       function owner() { return request.auth != null && request.auth.uid == uid; }
       function valid() {
@@ -15,7 +15,7 @@ service cloud.firestore {
       }
       allow get, delete: if owner();
       allow create: if owner() && valid() && request.resource.data.rev == 1;
-      // A revisão sobe de um em um: um aparelho desatualizado não apaga o trabalho de outro.
+      // La revisión sube de uno en uno: un aparato desactualizado no borra el trabajo de otro.
       allow update: if owner() && valid() && request.resource.data.rev == resource.data.rev + 1;
     }
   }

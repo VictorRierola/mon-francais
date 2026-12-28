@@ -1,4 +1,4 @@
-/** Conta e sincronização. Sem __CLOUD__ (versão de arquivo único) tudo aqui fica desligado. */
+/** Cuenta y sincronización. Sin __CLOUD__ (archivo único y GitHub Pages) todo esto queda apagado. */
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { emptyProgress, migrate } from "../logic/progress.js";
 import { draftsText, dropDrafts, mergeDrafts, parseDrafts, readDrafts, swapDrafts, takeStash, writeDrafts } from "./drafts.js";
@@ -8,8 +8,8 @@ export const CLOUD = !!__CLOUD__;
 const WHO = "mon-francais-cuenta", META = "mon-francais-nube:";
 const load = () => (__CLOUD__ ? import("./firebase.js") : Promise.reject(new Error("sin nube")));
 const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* sem espaço */ } };
-/** Conta aberta neste navegador, conhecida antes de o Firebase carregar. */
+const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin espacio */ } };
+/** Cuenta abierta en este navegador, conocida antes de que cargue Firebase. */
 export const savedUid = () => (CLOUD ? get(WHO)?.uid || null : null);
 
 const TEXT = {
@@ -43,7 +43,7 @@ export function useAccountStore(store) {
   const saveMeta = () => uid.current && set(META + uid.current, meta.current);
   const remember = (u) => { set(WHO, u); setUser(u); };
 
-  /** Uma sincronização: lê a nuvem, junta o que for preciso e grava numa transação só. */
+  /** Una sincronización: lee la nube, une lo necesario y guarda en una sola transacción. */
   const run = useCallback(async (token) => {
     const id = uid.current, m = meta.current;
     const fire = (api.current ??= await load());
@@ -51,7 +51,7 @@ export function useAccountStore(store) {
     let out, outDrafts, rev;
     await fire.transact(id, (doc) => {
       const remote = doc && migrate(parseDrafts(doc.progress)), dr = doc ? parseDrafts(doc.drafts) : {};
-      // Uma gravação anterior pode ter chegado sem que a resposta voltasse: não somar de novo.
+      // Un guardado anterior pudo llegar sin que volviera la respuesta: no sumar otra vez.
       const landed = !!m.pending && !!remote?.writes?.includes(m.pending.id);
       if (!doc) [out, outDrafts, rev] = [mine, draftsMine, 1];
       else if (doc.rev === m.rev) [out, outDrafts, rev] = [mine, draftsMine, doc.rev + (dirty ? 1 : 0)];
@@ -63,7 +63,7 @@ export function useAccountStore(store) {
       return { rev, progress: JSON.stringify({ ...out, writes: [...(remote?.writes || []), write].slice(-6) }), drafts: draftsText(outDrafts) };
     });
     if (uid.current !== id || turn.current !== token) return;
-    // O que foi respondido enquanto a rede trabalhava entra por cima do resultado.
+    // Lo respondido mientras trabajaba la red se añade encima del resultado.
     const now = s.current.peek(), changed = now !== mine;
     const typed = draftsText(readDrafts()) !== draftsText(draftsMine);
     meta.current = { rev, dirty: changed, base: countersOf(out), drafts: draftsText(outDrafts) };
@@ -81,7 +81,7 @@ export function useAccountStore(store) {
     return busy.current;
   }, [run]);
   const quiet = useCallback(() => sync().catch(() => {}), [sync]);
-  /** Junta várias respostas numa gravação só: poupa rede e a cota gratuita. */
+  /** Junta varias respuestas en un solo guardado: ahorra red y cuota gratuita. */
   const soon = useCallback(() => { timer.current ||= setTimeout(() => { timer.current = 0; quiet(); }, 8000); }, [quiet]);
 
   const open = useCallback((id) => {
@@ -111,14 +111,14 @@ export function useAccountStore(store) {
     }).catch(() => setStatus("offline"));
     const wake = () => { if (document.visibilityState === "visible") quiet(); else if (meta.current?.dirty) quiet(); };
     const online = () => quiet();
-    // Os rascunhos são gravados pelas telas: uma olhada de vez em quando basta.
+    // Los borradores los guardan las pantallas: basta con mirar de vez en cuando.
     const look = setInterval(() => { if (uid.current && document.visibilityState === "visible" && draftsText(readDrafts()) !== meta.current.drafts) soon(); }, 6000);
     document.addEventListener("visibilitychange", wake); window.addEventListener("online", online);
     return () => { stop(); clearInterval(look); document.removeEventListener("visibilitychange", wake); window.removeEventListener("online", online); };
   }, [open, quiet, soon, forget]);
 
-  /** Entrar ou criar conta. Primeiro lê a nuvem; só depois mexe neste aparelho.
-   *  O que foi estudado sem conta passa para ela. */
+  /** Entrar o crear cuenta. Primero lee la nube; solo después toca este aparato.
+   *  Lo estudiado sin cuenta pasa a ella. */
   const enter = async (how) => {
     const fire = (api.current ??= await load());
     entering.current = true;
@@ -141,7 +141,7 @@ export function useAccountStore(store) {
       if (hasStudy(guest)) { s.current.replace(merge(s.current.peek(), guest, null, { adopt: true })); meta.current.dirty = true; }
       writeDrafts(mergeDrafts(text, readDrafts()));
       saveMeta();
-      // Já está gravado na conta deste aparelho: a cópia sem dono pode sair.
+      // Ya está guardado en la cuenta de este aparato: la copia sin dueño puede irse.
       s.current.discard(null); dropDrafts(null);
       remember(u);
     } finally { entering.current = false; }

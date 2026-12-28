@@ -11,7 +11,7 @@ const RULES = {
   current: (v) => (v ? "" : "Escribe tu contraseña."),
   fresh: (v) => (v.length >= 8 ? "" : `La contraseña necesita al menos 8 caracteres${v ? `; esta tiene ${v.length}` : ""}.`),
 };
-/** Campo com erro visível só depois que a pessoa saiu dele ou tentou enviar. */
+/** Campo cuyo error solo se ve después de salir de él o de intentar enviar. */
 function Field({ id, label, hint, rule, form, ...input }) {
   const [show, setShow] = useState(false);
   const secret = input.type === "password";
@@ -30,7 +30,7 @@ function Field({ id, label, hint, rule, form, ...input }) {
     </div>
   );
 }
-/** Formulário: valida, envia uma vez só e mostra a resposta. */
+/** Formulario: valida, envía una sola vez y enseña la respuesta. */
 function Form({ fields, submit, onSubmit, children, done }) {
   const [values, setValues] = useState({});
   const [touched, setTouched] = useState({});
@@ -66,12 +66,12 @@ const CURRENT = { id: "clave", label: "Contraseña", rule: "current", type: "pas
 const FRESH = { id: "clave-nueva", label: "Contraseña", hint: "Al menos 8 caracteres.", rule: "fresh", type: "password", autoComplete: "new-password" };
 const Go = ({ to: href, children }) => <a className="link inline-block py-2" href={href}>{children}</a>;
 
-const TITLES = { criar: "Crear cuenta", entrar: "Entrar", senha: "Recuperar la contraseña" };
+const TITLES = { crear: "Crear cuenta", entrar: "Entrar", clave: "Recuperar la contraseña" };
 function Gate({ view }) {
   const account = useAccount();
   const enter = () => go("hoy");
   if (view === "crear") return (
-    <Form key="crear" submit="Crear cuenta" fields={[{ id: "nombre", label: "Nombre", hint: "Opcional. Solo lo ves tú.", rule: "name", type: "text", autoComplete: "name" }, EMAIL, FRESH]} onSubmit={(v) => account.register(v.nome, v.email, v["clave-nueva"]).then(enter)}>
+    <Form key="crear" submit="Crear cuenta" fields={[{ id: "nombre", label: "Nombre", hint: "Opcional. Solo lo ves tú.", rule: "name", type: "text", autoComplete: "name" }, EMAIL, FRESH]} onSubmit={(v) => account.register(v.nombre, v.email, v["clave-nueva"]).then(enter)}>
       <p className="mt-4">¿Ya tienes cuenta? <Go to={to("cuenta", "entrar")}>Entrar</Go></p>
       <p className="soft">Al crear la cuenta, tu progreso y tus borradores se guardan en línea. <Go to={to("privacidad")}>Cómo cuidamos tus datos</Go></p>
     </Form>);
@@ -80,12 +80,12 @@ function Gate({ view }) {
       <p className="mt-4"><Go to={to("cuenta", "entrar")}>Volver a Entrar</Go></p>
     </Form>);
   return (
-    <Form key="entrar" submit="Entrar" fields={[EMAIL, CURRENT]} onSubmit={(v) => account.login(v.email, v.senha).then(enter)}>
+    <Form key="entrar" submit="Entrar" fields={[EMAIL, CURRENT]} onSubmit={(v) => account.login(v.email, v.clave).then(enter)}>
       <p className="mt-4"><Go to={to("cuenta", "clave")}>He olvidado la contraseña</Go></p>
       <p>¿Aún no tienes cuenta? <Go to={to("cuenta", "crear")}>Crear cuenta</Go></p>
     </Form>);
 }
-const LEAD = { criar: "Es gratis. Lo que ya has estudiado en este aparato va incluido.", entrar: "Tu progreso sigue donde lo dejaste.", senha: "Recibes un enlace para elegir una contraseña nueva." };
+const LEAD = { crear: "Es gratis. Lo que ya has estudiado en este aparato va incluido.", entrar: "Tu progreso sigue donde lo dejaste.", clave: "Recibes un enlace para elegir una contraseña nueva." };
 const pickView = (v) => (TITLES[v] ? v : "entrar");
 
 const STATUS = { idle: "Progreso guardado en este aparato.", syncing: "Sincronizando…", ok: "Progreso guardado en tu cuenta.", offline: "Sin conexión con la cuenta. El progreso está guardado en este aparato y sube cuando vuelva la conexión.", full: "El servidor gratuito ha llegado al límite de hoy. El progreso está guardado en este aparato y sube mañana." };
@@ -103,14 +103,14 @@ function Profile() {
   const leave = () => act(async () => { await account.leave(); go("cuenta", "entrar"); }, "");
   const Edit = ({ id, title, sub, children }) => <div className="py-4 border-b" style={{ borderColor: "var(--line)" }}><h2 className="text-lg"><button type="button" className="flex w-full justify-between gap-4 text-left min-h-[2.75rem] items-center" aria-expanded={open === id} onClick={() => { setMsg(""); setOpen(open === id ? null : id); }}><span>{title}<span className="soft block text-base font-normal [overflow-wrap:anywhere]">{sub}</span></span><span className="link text-base">{open === id ? "Cerrar" : "Cambiar"}</span></button></h2>{open === id && <div className="mt-3">{children}</div>}</div>;
   return (
-    <Page title={user.name ? `Hola, ${user.name}` : "Mi cuenta"} name="Minha conta" back={to("ajustes")} backLabel="Ajustes">
+    <Page title={user.name ? `Hola, ${user.name}` : "Mi cuenta"} name="Mi cuenta" back={to("ajustes")} backLabel="Ajustes">
       <p role="status">{STATUS[account.status]}{account.status === "offline" && <> <button type="button" className="link min-h-[2.75rem]" onClick={account.sync}>Probar ahora</button></>}</p>
       {!user.verified && <div className="note note-tip mt-4 max-w-[40rem]"><p>Confirma tu correo con el enlace que hemos enviado a <b className="[overflow-wrap:anywhere]">{user.email}</b>. Con él recuperas la contraseña.</p><button type="button" className="link min-h-[2.75rem]" onClick={() => act(account.verify, "Hemos enviado otro enlace. Mira también el correo no deseado.")}>Enviar otra vez</button></div>}
       <p role="status" className="mt-3 font-semibold">{msg}</p>
       <Section title="Datos de la cuenta" className="mt-4">
-        {Edit({ id: "n", title: "Nombre", sub: user.name || "Sin nombre", children: <Form key="n" submit="Guardar nombre" done="Nombre guardado." fields={[{ id: "nombre", label: "Nombre nuevo", rule: "name", type: "text", autoComplete: "name" }]} onSubmit={(v) => account.rename(v.nome)} /> })}
-        {Edit({ id: "e", title: "Correo", sub: user.email, children: <Form key="e" submit="Enviar confirmación" done="Abre el enlace que hemos enviado al correo nuevo. Hasta entonces sigue valiendo el actual." fields={[{ ...EMAIL, label: "Correo nuevo", autoComplete: "email" }, { ...CURRENT, label: "Contraseña actual" }]} onSubmit={(v) => account.changeEmail(v.senha, v.email)} /> })}
-        {Edit({ id: "s", title: "Contraseña", sub: "Cámbiala cuando quieras", children: <Form key="s" submit="Cambiar contraseña" done="Contraseña cambiada." fields={[{ ...CURRENT, label: "Contraseña actual" }, { ...FRESH, label: "Contraseña nueva" }]} onSubmit={(v) => account.changePassword(v.senha, v["clave-nueva"])} /> })}
+        {Edit({ id: "n", title: "Nombre", sub: user.name || "Sin nombre", children: <Form key="n" submit="Guardar nombre" done="Nombre guardado." fields={[{ id: "nombre", label: "Nombre nuevo", rule: "name", type: "text", autoComplete: "name" }]} onSubmit={(v) => account.rename(v.nombre)} /> })}
+        {Edit({ id: "e", title: "Correo", sub: user.email, children: <Form key="e" submit="Enviar confirmación" done="Abre el enlace que hemos enviado al correo nuevo. Hasta entonces sigue valiendo el actual." fields={[{ ...EMAIL, label: "Correo nuevo", autoComplete: "email" }, { ...CURRENT, label: "Contraseña actual" }]} onSubmit={(v) => account.changeEmail(v.clave, v.email)} /> })}
+        {Edit({ id: "s", title: "Contraseña", sub: "Cámbiala cuando quieras", children: <Form key="s" submit="Cambiar contraseña" done="Contraseña cambiada." fields={[{ ...CURRENT, label: "Contraseña actual" }, { ...FRESH, label: "Contraseña nueva" }]} onSubmit={(v) => account.changePassword(v.clave, v["clave-nueva"])} /> })}
       </Section>
       <div className="flex flex-wrap gap-3 mt-7"><button type="button" className="btn" aria-disabled={busy} onClick={leave}>{busy ? "Espera…" : "Salir"}</button><button type="button" className="btn line" style={{ color: "var(--no)" }} onClick={() => setAsk(true)}>Eliminar cuenta</button></div>
       <p className="mt-5"><Go to={to("privacidad")}>Cómo cuidamos tus datos</Go></p>
@@ -129,13 +129,13 @@ export function AccountPage({ view }) {
   if (account.user) return <Profile />;
   return <Page title={TITLES[v]} back={to("ajustes")} backLabel="Ajustes" lead={LEAD[v]}><Gate view={v} /></Page>;
 }
-/** A mesma coisa para quem ainda não respondeu às perguntas iniciais: tela limpa, sem menu. */
+/** Lo mismo para quien aún no ha respondido a las preguntas iniciales: pantalla limpia, sin menú. */
 export function AccountStage({ parts }) {
   const account = useAccount();
   const v = pickView(parts[1]);
   return <main className="main" style={{ maxWidth: "46rem", margin: "0 auto" }}>{parts[0] === "privacidad" ? <PrivacyPage /> : account.user ? <Profile /> : <Page title={TITLES[v]} back={to("hoy")} backLabel="Mon Français" lead={LEAD[v]}><Gate view={v} /></Page>}</main>;
 }
-/** Convite discreto na tela Hoje, só para quem está sem conta. */
+/** Invitación discreta en Hoy, solo para quien no tiene cuenta. */
 export function AccountNudge() {
   const account = useAccount();
   if (!account.enabled || account.user) return null;

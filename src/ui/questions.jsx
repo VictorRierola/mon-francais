@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useApp } from "../logic/progress.js";
 import { shuffle } from "../logic/text.js";
 
-/** Perguntas sobre um texto ou áudio, com correção imediata. onDone recebe a proporção de acertos. */
+/** Preguntas sobre un texto o audio, con corrección inmediata. onDone recibe la proporción de aciertos. */
 export function Questions({ items, onAnswer, onDone, done }) {
   const app = useApp();
   const opts = useMemo(() => items.map((q) => shuffle(q.o)), [items]);

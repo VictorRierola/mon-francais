@@ -1,5 +1,5 @@
-/** Junta o progresso de dois aparelhos sem perder estudo. Funções puras.
- *  Contadores: nuvem + local - base, onde base é o que os dois lados tinham na última sincronização. */
+/** Une el progreso de dos aparatos sin perder estudio. Funciones puras.
+ *  Contadores: nube + local - base, donde base es lo que tenían los dos lados en la última sincronización. */
 import { DAY } from "../logic/dates.js";
 
 export const countersOf = (p) => ({ correct: p.exercises.correct, total: p.exercises.total, xp: p.xp, sessions: p.sessions, perfect: p.perfect, activity: { ...p.activity } });
@@ -12,7 +12,7 @@ const pickBy = (a, b, choose) => {
 };
 const reviewed = (s) => s.due - (s.interval || 0) * DAY;
 
-/** adopt: o progresso local é de quem estudou sem conta e entra inteiro na conta. */
+/** adopt: el progreso local es de quien estudió sin cuenta y entra entero en ella. */
 export function merge(remote, local, base, { adopt = false } = {}) {
   if (!adopt && (remote.resetAt || 0) !== (local.resetAt || 0)) return (remote.resetAt || 0) > (local.resetAt || 0) ? remote : local;
   const b = base || ZERO;
@@ -39,5 +39,5 @@ export function merge(remote, local, base, { adopt = false } = {}) {
     settings: adopt && remote.settings.onboarded ? remote.settings : local.settings,
   };
 }
-/** Há algo que valha a pena levar para a conta? */
+/** ¿Hay algo que merezca la pena llevar a la cuenta? */
 export const hasStudy = (p) => p.exercises.total > 0 || p.learnedVocab.length > 0 || p.learnedVerbs.length > 0 || Object.keys(p.done).length > 0 || p.settings.onboarded;
