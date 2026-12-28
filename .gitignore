@@ -13,4 +13,4 @@ original/
 .vercel/
 *.log
 fuentes/
-audio/
+/audio/
