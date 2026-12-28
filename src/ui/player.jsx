@@ -143,7 +143,7 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
       {item.kind === "intro" ? (
         <div className="stage-body" key={i}>
           <div className="glyph" aria-hidden="true">»</div>
-          <div>
+          <div className="min-w-0">
             <p className="soft mb-1">{item.prompt}</p>
             <div className="flex items-center gap-2"><h1 ref={askRef} tabIndex={-1} lang="fr" className="ask" style={{ fontWeight: 700 }}>{item.full.fr}</h1><SpeakButton text={item.say} size={24} /></div>
             <p className="text-2xl mt-1">{item.full.es}</p>

@@ -1,6 +1,6 @@
 import ORDEN from "../data/gen/orden.json";
 import TRANSFORMAR from "../data/gen/transformar.json";
-import { ORDEN_EXTRA } from "../data/orden-extra.js";
+import { ORDEN_ES, ORDEN_EXTRA } from "../data/orden-extra.js";
 import { NIVEL } from "../data/nivel.js";
 import { SKILL_BY_ID } from "../data/skills.js";
 import { LEVELS, rank } from "../data/levels.js";
@@ -19,7 +19,7 @@ import { blank, clean, pick, sample, shuffle, stripAccents, vocabAnswers } from 
 /** La práctica de los módulos, más frases para ordenar y transformar. La evaluación (prueba) nunca entra aquí. */
 export const DRILLS = [
   ...MODULES.flatMap((m) => m.practica.map((b, i) => ({ id: `${m.id}.${i}`, level: m.level, skill: m.skill, topic: m.id, type: b.t === "mc" ? "choice" : "type", q: b.q, o: b.o, a: b.a, strict: b.strict, x: b.x }))),
-  ...[...ORDEN, ...ORDEN_EXTRA].map((d) => ({ ...d, type: "order", skill: d.skill || "sintaxis" })),
+  ...[...ORDEN, ...ORDEN_EXTRA].map((d) => ({ ...d, es: d.es || ORDEN_ES[d.id], type: "order", skill: d.skill || "sintaxis" })),
   ...TRANSFORMAR.map((d) => ({ id: d.id, level: d.level, skill: d.type.includes("pc") ? "passe-compose" : "negacion", type: "type", i: d.ins, q: d.base, a: d.a, x: `En español: ${d.es}` })),
 ];
 const DRILL_BY_ID = Object.fromEntries(DRILLS.map((d) => [d.id, d]));

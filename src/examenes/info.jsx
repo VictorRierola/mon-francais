@@ -55,7 +55,7 @@ export function DiplomaPage({ kind, level }) {
       <p className="mt-4 max-w-[65ch]">{level === "C2" ? RULE.two : RULE.four}</p>
       <Section title="Tu plan"><Rows>
         <LinkRow href={to("aprender", "ruta", level)} title={`1. Completa los módulos del ${level}`} sub={`${s.n} de ${s.total} hechos`} />
-        <LinkRow href={to("aprender", "ruta", level, "prueba")} title="2. Haz la evaluación final del nivel" sub={s.exam ? `Mejor nota: ${Math.round(s.exam * 100)} %` : "Veinte preguntas, una lectura y una escucha"} />
+        <LinkRow href={to("aprender", "ruta", "evaluacion", level)} title="2. Haz la evaluación final del nivel" sub={s.exam ? `Mejor nota: ${Math.round(s.exam * 100)} %` : "Veinte preguntas, una lectura y una escucha"} />
         <LinkRow href={ex("simulacro", level)} title="3. Haz el simulacro con tiempo" sub="Lectura y escucha" />
         <LinkRow href={ex("escritura")} title="4. Escribe las tareas del nivel" sub="Con modelo, errores comunes y criterios" />
         <LinkRow href={ex("habla")} title="5. Practica el oral con cronómetro" sub="Preparación, grabación y preguntas posteriores" />

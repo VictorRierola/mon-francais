@@ -31,3 +31,8 @@ C2 | No es que sea perezoso, sino que duda. | Non qu'il soit paresseux, mais il 
 C2 | Mal que les pese a sus críticos, tuvo éxito. | N'en déplaise à ses critiques, il réussit. | Il réussit, n'en déplaise à ses critiques.
 `;
 export const ORDEN_EXTRA = T.trim().split("\n").map((l, i) => { const [level, es, a, alt] = l.split(" | "); return { id: `ord-x-${i + 1}`, level, es, a, ...(alt ? { alt: [alt] } : {}) }; });
+/** Traducciones que faltaban en las frases de la app de origen. */
+export const ORDEN_ES = {
+  "ord-b1-01": "Me quedo en casa porque estoy cansado.", "ord-b1-02": "Creo que voy a aprobar.", "ord-b1-03": "Mi hermano me presta a menudo su coche.",
+  "ord-b1-04": "Todavía no he terminado mi informe.", "ord-b1-05": "Nunca hay que mentir a los amigos.", "ord-b1-06": "A pesar de la lluvia, los niños juegan fuera.",
+};

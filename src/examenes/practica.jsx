@@ -139,12 +139,12 @@ export function SpeakPage({ id }) {
   return (
     <Page title={<span lang="fr">{a.title}</span>} name={a.title} back={ex("habla")} backLabel="Habla" aside={<Tag>{a.level}</Tag>}>
       <Meta a={a} />
-      <div className="panel">{Scene && <div className="mb-4"><Scene /></div>}<p className="fr" lang="fr">{a.fr}</p>{a.data && <div className="mt-4"><Bars data={a.data} /></div>}<Points list={a.points} />{a.link && <a className="link" href={to(...a.link)}>Abrir el texto</a>}</div>
+      <div className="panel">{Scene && <div className="mb-4"><Scene /></div>}<p className="fr" lang="fr">{a.fr}</p>{a.data && <div className="mt-4"><Bars data={a.data} /></div>}<Points list={a.points} />{a.link && <a className="link" href={to(...a.link)}>{a.link[1] === "escucha" ? "Abrir la escucha" : "Abrir el texto"}</a>}</div>
       <div key={id} className="grid gap-5 mt-6"><div><p className="ex-q">1. Prepárate y anota ideas</p><Timer seconds={a.prep} label="Empezar la preparación" /></div><div><p className="ex-q">2. Habla en voz alta</p><Timer seconds={a.talk} label="Empezar a hablar" /></div></div>
       <div className="mt-5"><Recorder /></div>
       {a.dialog && <Section title="La otra persona dice"><p className="soft mb-3">Escucha una frase, responde y pasa a la siguiente.</p><ol className="grid gap-2">{a.dialog.map((t) => <li key={t} className="bubble them flex items-center gap-2"><span lang="fr" className="flex-1">{t}</span><SpeakButton text={t} /></li>)}</ol></Section>}
       <Section title="Preguntas que pueden venir después"><ul className="grid gap-1">{a.follow.map((t) => <li key={t} className="flex items-center gap-2"><SpeakButton text={t} /><span lang="fr">{t}</span></li>)}</ul></Section>
-      <Section title="Ayuda"><Acc title="Expresiones útiles"><Pairs list={a.useful} /></Acc><Acc title="Modelo de respuesta"><div className="flex items-start gap-2"><p className="reader flex-1" lang="fr">{a.model}</p><SpeakButton text={a.model} /></div></Acc><Acc title="Errores comunes"><Errors list={a.errors} /></Acc></Section>
+      <Section title="Ayuda"><Acc title="Expresiones útiles"><Pairs list={a.useful} /></Acc><Acc title="Modelo de respuesta"><div className="flex items-start gap-2"><p className="reader flex-1" lang="fr">{a.model}</p><SpeakButton text={a.model} /></div>{a.talk >= 240 && <p className="soft">El modelo es más corto que tu tiempo de habla: fíjate en el plan y en el tono, y desarrolla más cada idea.</p>}</Acc><Acc title="Errores comunes"><Errors list={a.errors} /></Acc></Section>
       <Section title="Evalúa tu intervención"><SelfCheck key={id} id={id} rows={CRITERIA.oral} /></Section>
       <Own />
     </Page>

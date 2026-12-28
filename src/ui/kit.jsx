@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useId, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Check, X } from "./icons.jsx";
 
 export const Card = ({ children, className = "" }) => <div className={`panel ${className}`}>{children}</div>;
@@ -54,11 +54,11 @@ export function Empty({ title, children, action }) {
   return <div className="panel text-center py-10 px-6"><p className="text-xl font-bold mb-1">{title}</p><p className="soft max-w-[45ch] mx-auto">{children}</p>{action && <div className="mt-5">{action}</div>}</div>;
 }
 export function Modal({ open, onClose, title, children }) {
-  const ref = useRef(null);
+  const ref = useRef(null), id = useId();
   useEffect(() => { const d = ref.current; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
   return (
-    <dialog ref={ref} onClose={onClose} closedby="any" aria-labelledby="dlg" onClick={(e) => { if (e.target === ref.current) ref.current.close(); }}>
-      <div className="flex items-start justify-between gap-4 mb-3"><h2 id="dlg">{title}</h2><button type="button" className="say -mt-2 -mr-2" aria-label="Cerrar" onClick={() => ref.current.close()}><X size={20} aria-hidden="true" /></button></div>
+    <dialog ref={ref} onClose={onClose} closedby="any" aria-labelledby={id} onClick={(e) => { if (e.target === ref.current) ref.current.close(); }}>
+      <div className="flex items-start justify-between gap-4 mb-3"><h2 id={id}>{title}</h2><button type="button" className="say -mt-2 -mr-2" aria-label="Cerrar" onClick={() => ref.current.close()}><X size={20} aria-hidden="true" /></button></div>
       {children}
     </dialog>
   );
