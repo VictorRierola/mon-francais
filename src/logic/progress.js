@@ -1,21 +1,20 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { writeDrafts } from "../cloud/drafts.js";
 import { ALL_SKILLS } from "../data/skills.js";
-import { UNITS } from "../data/units.js";
 import { DAY, dayKey, daysAgo, startOfDay, todayKey } from "./dates.js";
 
-/** A chave e as formas antigas não mudam: quem já usava o app conserva tudo. */
+/** La clave no cambia nunca: así una versión nueva conserva el progreso de quien ya usaba la app. */
 export const PROGRESS_KEY = "progreso-mon-francais-v1";
-export const DEFAULT_SETTINGS = { level: null, goal: 20, variant: "fr", rate: 0.9, onboarded: false };
+export const DEFAULT_SETTINGS = { level: null, goal: 20, rate: 0.9, onboarded: false };
 export const emptyProgress = () => ({
   learnedVocab: [], learnedVerbs: [], exercises: { correct: 0, total: 0 }, xp: 0,
   lastVisit: null, streak: 0, streakBonus: null, bestStreak: 0,
   activity: {}, srs: {}, dailyPlan: { date: null, done: [] },
   skillMastery: {}, examHistory: [],
-  units: {}, done: {}, sessions: 0, perfect: 0, settings: { ...DEFAULT_SETTINGS },
+  done: {}, sessions: 0, perfect: 0, settings: { ...DEFAULT_SETTINGS },
 });
 
-/* ---------- repetição espaçada (SM-2 simplificado) ---------- */
+/* ---------- repetición espaciada (SM-2 simplificado) ---------- */
 export function srsUpdate(state, correct) {
   let { ease = 2.5, interval = 0, reps = 0 } = state || {};
   if (!correct) { reps = 0; interval = 1; ease = Math.max(1.3, ease - 0.2); }
@@ -33,13 +32,13 @@ export function skillUpdate(state, correct) {
   const s = state || { correct: 0, total: 0 };
   return { ...srsUpdate(s, correct), correct: s.correct + (correct ? 1 : 0), total: s.total + 1, lastResult: correct, lastSeen: Date.now() };
 }
-/** "novo" | "fraco" | "andamento" | "firme" */
+/** "nuevo" | "flojo" | "curso" | "firme" */
 export function masteryLevel(m) {
-  if (!m || !m.total) return "novo";
+  if (!m || !m.total) return "nuevo";
   const acc = m.correct / m.total;
-  if (m.total >= 3 && acc < 0.6) return "fraco";
+  if (m.total >= 3 && acc < 0.6) return "flojo";
   if (acc >= 0.8 && m.reps >= 3 && m.total >= 5) return "firme";
-  return "andamento";
+  return "curso";
 }
 export function skillRows(progress) {
   return ALL_SKILLS.map((s) => {
@@ -48,10 +47,10 @@ export function skillRows(progress) {
   });
 }
 export const weakSkills = (progress) => skillRows(progress)
-  .filter((r) => r.state === "fraco" || (r.m && r.m.lastResult === false && r.state !== "firme"))
+  .filter((r) => r.state === "flojo" || (r.m && r.m.lastResult === false && r.state !== "firme"))
   .sort((a, b) => a.accuracy - b.accuracy);
 
-/* ---------- sequência de dias ---------- */
+/* ---------- días seguidos ---------- */
 export function computeStreak(activity, bonus) {
   let n = 0;
   for (let i = activity[todayKey()] ? 0 : 1; i < 4000; i++) {
@@ -63,35 +62,10 @@ export function computeStreak(activity, bonus) {
   return n;
 }
 
-/* ---------- unidades ---------- */
-export function unitSteps(u) {
-  return [
-    { id: "theory", label: "Entender" }, { id: "practice", label: "Practicar" },
-    u.cloze && { id: "cloze", label: "Texto con huecos" },
-    u.reading && { id: "reading", label: "Leer" }, u.listen && { id: "listen", label: "Escuchar" },
-    u.talk && { id: "talk", label: "Conversar" },
-  ].filter(Boolean);
-}
-export function unitProgress(progress, u) {
-  const st = progress.units[u.id] || {};
-  const d = progress.done;
-  const has = {
-    theory: !!st.theory, practice: (st.best || 0) >= 0.7,
-    cloze: !!d[`c:${u.cloze}`], reading: !!d[`rd:${u.reading}`], listen: !!d[`li:${u.listen}`], talk: !!d[`t:${u.talk}`],
-  };
-  const steps = unitSteps(u).map((s) => ({ ...s, done: has[s.id] }));
-  const n = steps.filter((s) => s.done).length;
-  return { steps, n, total: steps.length, complete: has.practice && n >= steps.length - 1, best: st.best || 0 };
-}
-export function currentUnit(progress) {
-  const from = Math.max(0, UNITS.findIndex((u) => u.level === (progress.settings.level || "A1")));
-  return UNITS.slice(from).find((u) => !unitProgress(progress, u).complete) || UNITS.find((u) => !unitProgress(progress, u).complete) || UNITS[UNITS.length - 1];
-}
-
-/* ---------- conquistas: sempre calculadas a partir dos dados ---------- */
+/* ---------- logros: siempre calculados a partir de los datos ---------- */
 export function achievements(p, streak) {
   const known = knownWords(p).size;
-  const units = UNITS.filter((u) => unitProgress(p, u).complete).length;
+  const modules = Object.keys(p.done).filter((k) => k.startsWith("mf:")).length;
   const talks = Object.keys(p.done).filter((k) => k.startsWith("t:")).length;
   const reads = Object.keys(p.done).filter((k) => k.startsWith("rd:")).length;
   const firm = skillRows(p).filter((r) => r.state === "firme").length;
@@ -104,23 +78,24 @@ export function achievements(p, streak) {
     mk("w50", "50 palabras", "Aprende 50 palabras", known, 50),
     mk("w250", "250 palabras", "Aprende 250 palabras", known, 250),
     mk("w1000", "Mil palabras", "Aprende 1.000 palabras", known, 1000),
-    mk("u1", "Módulo cerrado", "Completa un módulo", units, 1),
-    mk("u6", "Diez módulos", "Completa diez módulos", units, 6),
+    mk("u1", "Módulo cerrado", "Aprueba la evaluación de un módulo", modules, 1),
+    mk("u10", "Diez módulos", "Aprueba la evaluación de diez módulos", modules, 10),
     mk("p1", "Sin un fallo", "Termina una sesión sin fallar", p.perfect, 1),
     mk("t3", "Buena conversación", "Completa tres conversaciones", talks, 3),
     mk("r10", "A gusto leyendo", "Lee diez textos y responde a las preguntas", reads, 10),
     mk("k5", "Terreno firme", "Deja cinco temas firmes", firm, 5),
   ];
 }
-/** Palavras conhecidas: marcadas à mão ou acertadas ao menos duas vezes seguidas. */
+/** Palabras conocidas: marcadas a mano o acertadas al menos dos veces seguidas. */
 export function knownWords(p) {
   const s = new Set(p.learnedVocab);
   for (const k in p.srs) if (k.startsWith("v:") && p.srs[k].reps >= 2) s.add(k.slice(2));
   return s;
 }
 
-/* ---------- leitura e migração ---------- */
-const RENAMED = { "aún así": "aun así" };
+/* ---------- lectura y migración ---------- */
+/** Entradas del vocabulario que cambien de escritura: vieja → nueva. */
+const RENAMED = {};
 const obj = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
 const num = (x) => (Number.isFinite(x) && x >= 0 ? x : 0);
 export function migrate(raw) {
@@ -136,24 +111,19 @@ export function migrate(raw) {
     activity: Object.fromEntries(Object.entries(obj(d.activity)).filter(([, n]) => num(n) > 0)),
     skillMastery: Object.fromEntries(Object.entries(obj(d.skillMastery)).filter(([, m]) => m && Number.isFinite(m.total) && Number.isFinite(m.correct))),
     srs: Object.fromEntries(Object.entries(obj(d.srs)).filter(([, s]) => s && Number.isFinite(s.due))),
-    units: obj(d.units), done: obj(d.done),
+    done: obj(d.done),
     examHistory: arr(d.examHistory).filter((e) => e && Number.isFinite(e.total)),
     settings: { ...DEFAULT_SETTINGS, ...obj(d.settings) },
   };
   for (const [a, b] of Object.entries(RENAMED)) if (p.srs["v:" + a]) { p.srs["v:" + b] ??= p.srs["v:" + a]; delete p.srs["v:" + a]; }
-  // A sequência antiga contava aberturas do app. Fica guardada como ponto de partida.
-  if (!p.streakBonus && num(d.streak) > 1 && d.lastVisit && !d.settings) {
-    const last = new Date(d.lastVisit);
-    if (!Number.isNaN(+last)) p.streakBonus = { date: dayKey(last), count: d.streak };
-  }
   p.bestStreak = Math.max(p.bestStreak, computeStreak(p.activity, p.streakBonus));
   return p;
 }
 
-/* ---------- estado do app ---------- */
-/** Com conta aberta, cada pessoa tem a sua chave; sem conta, a de sempre. */
+/* ---------- estado de la app ---------- */
+/** Con cuenta abierta, cada persona tiene su clave; sin cuenta, la de siempre. */
 const keyFor = (uid) => (uid ? `${PROGRESS_KEY}:${uid}` : PROGRESS_KEY);
-const readKey = (uid) => { try { return migrate(JSON.parse(localStorage.getItem(keyFor(uid)))); } catch { return migrate(null); /* sem dados legíveis: começa vazio */ } };
+const readKey = (uid) => { try { return migrate(JSON.parse(localStorage.getItem(keyFor(uid)))); } catch { return migrate(null); /* sin datos legibles: empieza vacío */ } };
 
 export function useProgressStore(startUid = null) {
   const [progress, setProgress] = useState(null);
@@ -197,7 +167,7 @@ export function useProgressStore(startUid = null) {
       return { activity, bestStreak: Math.max(p.bestStreak, computeStreak(activity, p.streakBonus)) };
     };
     actions.current = {
-      /** Uma resposta vale para tudo: item, habilidades, XP, atividade do dia. */
+      /** Una respuesta vale para todo: elemento, habilidades, puntos y actividad del día. */
       answer: ({ key, skills = [], correct, xp = 5 }) => update((p) => {
         const skillMastery = { ...p.skillMastery };
         skills.forEach((id) => { if (id) skillMastery[id] = skillUpdate(skillMastery[id], correct); });
@@ -208,17 +178,13 @@ export function useProgressStore(startUid = null) {
           xp: p.xp + (correct ? xp : 1),
         };
       }),
-      finishSession: ({ correct, total, unit }) => update((p) => ({
-        ...p, sessions: p.sessions + 1, perfect: p.perfect + (total >= 8 && correct === total ? 1 : 0),
-        units: unit ? { ...p.units, [unit]: { ...p.units[unit], best: Math.max(p.units[unit]?.best || 0, total ? correct / total : 0) } } : p.units,
-      })),
-      unitTheory: (id) => update((p) => ({ ...p, units: { ...p.units, [id]: { ...p.units[id], theory: true } } })),
+      finishSession: ({ correct, total }) => update((p) => ({ ...p, sessions: p.sessions + 1, perfect: p.perfect + (total >= 8 && correct === total ? 1 : 0) })),
       markDone: (key, score = 1) => update((p) => ({ ...p, done: { ...p.done, [key]: Math.max(p.done[key] || 0, score || 0.01) } })),
       toggleWord: (fr) => update((p) => toggle(p, "learnedVocab", "v:", fr)),
       toggleVerb: (inf) => update((p) => toggle(p, "learnedVerbs", "b:", inf)),
       examResult: (r) => update((p) => ({ ...p, examHistory: [...p.examHistory, { ...r, date: Date.now() }].slice(-20) })),
       setSettings: (s) => update((p) => ({ ...p, settings: { ...p.settings, ...s } })),
-      /** Volta ao primeiro dia: progresso, ajustes e rascunhos de escrita. */
+      /** Vuelve al primer día: progreso, ajustes y borradores. */
       reset: () => { writeDrafts({}); update(() => ({ ...emptyProgress(), resetAt: Date.now() })); flush(); },
       importData: (raw) => {
         const d = obj(raw);
@@ -227,19 +193,19 @@ export function useProgressStore(startUid = null) {
         return true;
       },
       flush,
-      /* ---------- usado só pela conta (src/cloud) ---------- */
+      /* ---------- solo lo usa la cuenta (src/cloud) ---------- */
       peek: () => ref.current,
       onChange: (fn) => { listener.current = fn; },
-      /** Troca de pessoa: grava a atual e abre o progresso da outra. */
+      /** Cambio de persona: guarda la actual y abre el progreso de la otra. */
       swap: (uid) => { flush(); scope.current = uid; ref.current = readKey(uid); setProgress(ref.current); },
-      /** Progresso vindo da nuvem: grava sem avisar a sincronização. */
+      /** Progreso que llega de la nube: se guarda sin avisar a la sincronización. */
       replace: (p) => { ref.current = p; dirty.current = true; setProgress(p); flush(); },
-      discard: (uid) => { if (uid !== scope.current) try { localStorage.removeItem(keyFor(uid)); } catch { /* nada a fazer */ } },
+      discard: (uid) => { if (uid !== scope.current) try { localStorage.removeItem(keyFor(uid)); } catch { /* nada que hacer */ } },
     };
   }
   return { progress, saveFailed, ...actions.current };
 }
-/** Marcar "já sei" também agenda a revisão, para confirmar daqui a alguns dias. */
+/** Marcar "ya la sé" también programa un repaso, para confirmarlo dentro de unos días. */
 function toggle(p, field, prefix, id) {
   const has = p[field].includes(id);
   const srs = { ...p.srs };

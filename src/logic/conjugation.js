@@ -143,10 +143,10 @@ export const FORMS = {
 /** Formas que pueden aparecer escritas en una frase: "est allé(e)" → allé, allée, allés, allées. */
 export function spellings(form) {
   if (!form) return [];
-  const base = form.replace(/\(e\)|\(s\)/g, "").replace(/(\(e\))s$/, "$1");
-  if (!form.includes("(e)")) return [form];
-  const root = form.slice(0, form.indexOf("(e)"));
-  return [...new Set([base, root, root + "e", root + "s", root + "es"])];
+  const at = form.search(/\((e|es)\)/);
+  if (at < 0) return [form];
+  const root = form.slice(0, at);
+  return [...new Set([root, root + "e", ...(root.endsWith("s") ? [] : [root + "s"]), root + "es"])];
 }
-/** Lo que se lee o se muestra en limpio: masculino. */
-export const plain = (form) => (form || "").replace(/\(e\)\(s\)|\(e\)/g, "");
+/** Lo que se lee en voz alta: masculino. */
+export const plain = (form) => (form || "").replace(/\((e|es|s)\)/g, "");

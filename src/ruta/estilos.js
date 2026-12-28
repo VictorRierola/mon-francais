@@ -1,4 +1,4 @@
-// Estilos só desta seção: tudo começa por .rt- para não tocar no resto do app.
+// Estilos solo de esta sección: todo empieza por .rt- para no tocar el resto de la app.
 export const CSS = `
 .rt-home { margin-top: 1.25rem; display: grid; gap: 1.3rem; }
 .rt-now { display: grid; gap: 1rem; }

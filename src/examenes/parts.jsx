@@ -5,13 +5,13 @@ import { SOURCE } from "./data/info.js";
 
 export const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 export const ex = (...p) => to("examenes", ...p);
-/** **negrito** em texto simples. */
+/** **negrita** en texto simple. */
 export const Rich = ({ children }) => String(children).split(/\*\*/).map((s, i) => (i % 2 ? <b key={i}>{s}</b> : s));
 export const Src = ({ ids }) => (
   <p className="ex-src">{ids.length > 1 ? "Fuentes: " : "Fuente: "}{ids.map((id, i) => <React.Fragment key={id}>{i > 0 && "; "}<a href={SOURCE[id].url} target="_blank" rel="noopener noreferrer">{SOURCE[id].org}, {SOURCE[id].title}</a></React.Fragment>)}</p>
 );
 export const Own = () => <p className="ex-src">Ejercicios creados para esta app, al estilo del examen. No son preguntas oficiales.</p>;
-/** Tabela com cabeçalho; stack = vira lista em telas estreitas. */
+/** Tabla con cabecera; stack: se convierte en lista en pantallas estrechas. */
 export function Table({ head, rows, stack, label, es }) {
   return (
     <div className={stack ? "" : "ex-scroll"} {...(stack ? {} : { tabIndex: 0, role: "region", "aria-label": label })}>
@@ -22,7 +22,7 @@ export function Table({ head, rows, stack, label, es }) {
     </div>
   );
 }
-/** Bloco que abre e fecha, sem fechar os vizinhos. */
+/** Bloque que se abre y se cierra sin cerrar los vecinos. */
 export const Acc = ({ title, tag, open, children, lang, name }) => (
   <details className="ex-acc" open={open} data-name={name}><summary><span lang={lang}>{title}</span>{tag && <Tag>{tag}</Tag>}</summary><div>{children}</div></details>
 );
@@ -35,7 +35,7 @@ export const Bars = ({ data }) => (
   <div className="ex-data" role="list" aria-label="Datos de la encuesta">{data.map(([l, n]) => <div key={l} role="listitem"><span lang="fr">{l}</span><i style={{ width: `${(n / Math.max(...data.map((d) => d[1]))) * 100}%` }} aria-hidden="true" /><span>{n} %</span></div>)}</div>
 );
 export const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-/** Conta para trás enquanto on; usa o relógio real, para não atrasar em segundo plano. */
+/** Cuenta atrás mientras on; usa el reloj real, para no retrasarse en segundo plano. */
 export function useCountdown(total, on) {
   const [left, setLeft] = useState(total);
   const end = useRef(0);

@@ -1,8 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Check, X } from "./icons.jsx";
 
-/** Para quem o app foi feito. Aparece ao lado do nome. */
-export const STUDENT = "Clara M.A";
 export const Card = ({ children, className = "" }) => <div className={`panel ${className}`}>{children}</div>;
 export const Tag = ({ children, tone = "" }) => <span className={`tag ${tone}`}>{children}</span>;
 export const Meter = ({ value, max = 1, label, tone = "" }) => (
@@ -12,7 +10,7 @@ export const Meter = ({ value, max = 1, label, tone = "" }) => (
 );
 export const Dot = ({ on, half, children }) => <span className={`dot ${on ? "on" : half ? "half" : ""}`} aria-hidden="true">{on ? <Check size={15} strokeWidth={3} /> : children}</span>;
 
-/** Título da página. Recebe o foco ao navegar, para o leitor de tela anunciar a troca. */
+/** Título de la página. Recibe el foco al navegar, para que el lector de pantalla anuncie el cambio. */
 export function Page({ title, name, back, backLabel = "Volver", lead, aside, children }) {
   const ref = useRef(null);
   useEffect(() => { document.title = `${name || title} | Mon Français`; ref.current?.focus({ preventScroll: true }); }, [name || title]);
@@ -35,9 +33,9 @@ export const Section = ({ title, more, children, className = "mt-9" }) => (
     {children}
   </section>
 );
-/** Linha clicável de uma lista. */
+/** Fila pulsable de una lista. */
 export const LinkRow = ({ href, title, sub, left, right, lang }) => (
-  <a href={href} className="row">
+  <a href={href} className="row" {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
     {left}
     <span className="grow"><span className="font-semibold block" lang={lang}>{title}</span>{sub && <span className="soft block">{sub}</span>}</span>
     {right}<ChevronRight size={18} className="soft shrink-0" aria-hidden="true" />

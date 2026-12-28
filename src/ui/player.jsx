@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
-import { topicForSkill } from "../data/topics.js";
+import { TOPIC_BY_ID, topicForSkill } from "../data/topics.js";
 import { computeStreak, useApp } from "../logic/progress.js";
 import { speak, stopSpeaking } from "../logic/speech.js";
 import { checkTyped, clean, shuffle, spoken } from "../logic/text.js";
@@ -11,10 +11,10 @@ import { SpeakButton, VoiceContext } from "./speak.jsx";
 
 const XP = { choice: 5, listen: 6, type: 8, dictation: 8, order: 8 };
 
-/** Mostra a frase com a lacuna; depois da resposta, preenche no próprio lugar. */
+/** Muestra la frase con el hueco; después de responder, lo rellena en su sitio. */
 export function GapText({ text, fill, tone }) {
   const parts = text.split("___");
-  const words = fill == null ? [] : parts.length > 2 ? (fill.includes(",") ? fill.split(/,\s*/) : fill.split(" ")) : [fill];
+  const words = fill == null ? [] : parts.length > 2 ? (fill.split(/\s*,\s*| \/ /)) : [fill];
   return parts.map((p, i) => (
     <React.Fragment key={i}>{p}{i < parts.length - 1 && <span className={`gap ${fill != null ? "filled " + tone : ""}`}>{fill != null ? words[i] : <span className="vh">hueco</span>}</span>}</React.Fragment>
   ));
@@ -23,15 +23,16 @@ export function GapText({ text, fill, tone }) {
 export function AccentKeys({ onKey }) {
   return (
     <div className="keys" role="group" aria-label="Letras con acento">
-      {["á", "é", "í", "ó", "ú", "ü", "ñ"].map((k) => <button key={k} type="button" lang="fr" onMouseDown={(e) => e.preventDefault()} onClick={() => onKey(k)}>{k}</button>)}
+      {["é", "è", "ê", "ë", "à", "â", "ç", "î", "ï", "ô", "ù", "û", "œ"].map((k) => <button key={k} type="button" lang="fr" onMouseDown={(e) => e.preventDefault()} onClick={() => onKey(k)}>{k}</button>)}
     </div>
   );
 }
 
-const NAMES = /^(Ana|Madrid|Pedro|Marta)$/;
-/** Peças embaralhadas, sem maiúscula inicial nem pontuação que entreguem a ordem. */
+/** Nombres propios: conservan la mayúscula al principio de la frase. */
+const NAMES = /^(Paris|Marie|Paul|Julie|Lyon|Pierre|Léa|Hugo|Claire|Lucas)$/;
+/** Piezas mezcladas, sin la mayúscula inicial ni la puntuación que delatan el orden. */
 function makeTiles(item) {
-  const words = item.answer.replace(/[¿?¡!.,;:]/g, "").split(/\s+/).map((w, i) => (i === 0 && !NAMES.test(w) ? w.toLowerCase() : w));
+  const words = item.answer.replace(/[?!.,;:«»]/g, "").trim().split(/\s+/).map((w, i) => (i === 0 && !NAMES.test(w) ? w.toLowerCase() : w));
   let out = shuffle(words);
   for (let i = 0; i < 5 && out.join(" ") === words.join(" "); i++) out = shuffle(words);
   return out;
@@ -49,7 +50,7 @@ function OrderInput({ tiles, picks, setPicks, locked }) {
   );
 }
 
-/** Sessão de exercícios. Só a primeira tentativa conta; o que saiu errado volta no fim. */
+/** Sesión de ejercicios. Solo cuenta el primer intento; lo que se falla vuelve al final. */
 export function Player({ items, title, onExit, onFinish, exam = false, summary }) {
   const app = useApp();
   const voice = useContext(VoiceContext);
@@ -125,7 +126,7 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
   const right = state === "right" || state === "accent";
   const tone = state ? (right ? "right" : "wrong") : "";
   const hideAudio = isAudio && muted;
-  const topic = state && !right ? (item.topic ? { id: item.topic } : topicForSkill(item.skills[0])) : null;
+  const topic = state && !right ? (TOPIC_BY_ID[item.topic] || topicForSkill(item.skills[0])) : null;
   const addKey = (k) => {
     const el = inputRef.current; const a = el.selectionStart ?? value.length; const b = el.selectionEnd ?? a;
     setValue(value.slice(0, a) + k + value.slice(b));
@@ -141,7 +142,7 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
 
       {item.kind === "intro" ? (
         <div className="stage-body" key={i}>
-          <div className="glyph" aria-hidden="true">¡</div>
+          <div className="glyph" aria-hidden="true">»</div>
           <div>
             <p className="soft mb-1">{item.prompt}</p>
             <div className="flex items-center gap-2"><h1 ref={askRef} tabIndex={-1} lang="fr" className="ask" style={{ fontWeight: 700 }}>{item.full.fr}</h1><SpeakButton text={item.say} size={24} /></div>
@@ -152,7 +153,7 @@ export function Player({ items, title, onExit, onFinish, exam = false, summary }
         </div>
       ) : (
         <form className="stage-body" onSubmit={submit} key={i}>
-          <div className={`glyph ${tone}`} aria-hidden="true">{right ? "¡" : "¿"}</div>
+          <div className={`glyph ${tone}`} aria-hidden="true">{right ? "»" : "«"}</div>
           <div className="min-w-0">
             <p className="soft mb-1" id="prompt">{item.retry ? "Otra vez: " : ""}{item.retry ? item.prompt.toLowerCase() : item.prompt}</p>
             {isAudio && !hideAudio ? (
@@ -232,7 +233,7 @@ function Summary({ log, title, start, onExit, extra }) {
   return (
     <main className="stage">
       <div className="stage-body" style={{ alignContent: "start", paddingTop: "8vh" }}>
-        <div className="glyph right" aria-hidden="true">!</div>
+        <div className="glyph right" aria-hidden="true">»</div>
         <div>
           <p className="soft">{title}</p>
           <h1 ref={ref} tabIndex={-1}>{hit ? "Meta de hoy cumplida" : pct === 1 ? "Todo bien a la primera" : pct >= 0.7 ? "Buena sesión" : "Difícil, y así es como se aprende"}</h1>

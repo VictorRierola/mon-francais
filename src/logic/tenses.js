@@ -1,30 +1,26 @@
-import { PRESENT_EXAMPLES } from "../data/examples-presente.js";
-import { IMPERATIVO_EXAMPLES, TENSE_EXAMPLES } from "../data/examples-tiempos.js";
-import * as es from "./conjugation.js";
-import * as pt from "./conjugation-pt.js";
+import * as c from "./conjugation.js";
 
-/** Todos os tempos do app num só lugar: rótulo, formas em espanhol e português, frases e tema de teoria. */
+/** Todos los tiempos en un solo sitio: nombre, formas y módulo que los explica. */
+const T = (id, label, skill, topic, level) => ({ id, label, skill, topic, level, forms: c.FORMS[id] });
 export const TENSES = [
-  { id: "present", label: "Presente", skill: "presente", topic: "presente-indicativo", level: "A1", forms: (v) => es.PRONOUN_KEYS.map((k) => v.forms[k]), pt: pt.ptPresente },
-  { id: "perfectoCompuesto", label: "Pretérito perfecto", skill: "preterito-perfecto", topic: "preterito-perfecto-compuesto", level: "A2", forms: es.perfectoCompuesto, pt: pt.ptPerfeito },
-  { id: "indefinido", label: "Pretérito indefinido", skill: "indefinido-imperfecto", topic: "preterito-indefinido", level: "A2", forms: es.indefinido, pt: pt.ptPerfeito },
-  { id: "imperfecto", label: "Pretérito imperfecto", skill: "indefinido-imperfecto", topic: "preterito-imperfecto", level: "A2", forms: es.imperfecto, pt: pt.ptImperfeito },
-  { id: "futuro", label: "Futuro", skill: "futuro", topic: "futuro", level: "A2", forms: es.futuro, pt: pt.ptFuturo },
-  { id: "imperativo", label: "Imperativo", skill: "imperativo", topic: "imperativo", level: "A2" },
-  { id: "pluscuamperfecto", label: "Pluscuamperfecto", skill: "pluscuamperfecto", topic: "pluscuamperfecto", level: "B1", forms: es.pluscuamperfecto, pt: pt.ptMaisQuePerfeito },
-  { id: "condicional", label: "Condicional", skill: "condicional", topic: "condicional", level: "B1", forms: es.condicional, pt: pt.ptCondicional },
-  { id: "subjuntivo", label: "Subjuntivo presente", skill: "subjuntivo-presente", topic: "subjuntivo-presente", level: "B1", forms: es.subjuntivo, pt: pt.ptSubjuntivo },
+  T("present", "Présent", "presente", "a1-verbos-er", "A1"),
+  T("compose", "Passé composé", "passe-compose", "a2-pc-avoir", "A2"),
+  T("imparfait", "Imparfait", "imparfait", "a2-imparfait", "A2"),
+  T("futur", "Futur simple", "futuro", "a2-futur", "A2"),
+  T("imperatif", "Impératif", "imperativo", "a2-imperatif", "A2"),
+  T("plusqueparfait", "Plus-que-parfait", "pluscuamperfecto", "b1-pqp", "B1"),
+  T("conditionnel", "Conditionnel présent", "condicional", "b1-conditionnel", "B1"),
+  T("subjonctif", "Subjonctif présent", "subjuntivo", "b1-subj-formas", "B1"),
+  T("futuranterieur", "Futur antérieur", "futuro", "b2-futur-anterieur", "B2"),
+  T("condpasse", "Conditionnel passé", "condicional", "b2-cond-passe", "B2"),
+  T("subjpasse", "Subjonctif passé", "subjuntivo", "b2-subj-passe", "B2"),
+  T("passesimple", "Passé simple", "tiempos-literarios", "c1-passe-simple", "C1"),
+  T("subjimparfait", "Subjonctif imparfait", "tiempos-literarios", "c2-modos", "C2"),
 ];
 export const TENSE_BY_ID = Object.fromEntries(TENSES.map((t) => [t.id, t]));
-export const PERSONS = ["yo", "tú", "él, ella, usted", "nosotros", "vosotros", "ellos, ustedes"];
-export const VOSOTROS = 4;
-
-/** As seis frases de exemplo (es/pt) de um verbo num tempo; [] se não houver. */
-export function examplesFor(verb, tenseId) {
-  if (tenseId === "imperativo") return [];
-  const src = tenseId === "present" ? PRESENT_EXAMPLES : TENSE_EXAMPLES[tenseId];
-  return (src && src[verb.inf]) || [];
-}
-export const imperativeExamples = (verb) => IMPERATIVO_EXAMPLES[verb.inf];
-export const { imperativoAfirmativo, imperativoNegativo, baseInf, NO_IMPERATIVE, isGustarLike } = es;
-export const { ptImperativo } = pt;
+export const PERSONS = ["je", "tu", "il, elle, on", "nous", "vous", "ils, elles"];
+/** En español, para situar cada tiempo. */
+export const TENSE_ES = { present: "hablo", compose: "he hablado, hablé", imparfait: "hablaba", futur: "hablaré", imperatif: "habla", plusqueparfait: "había hablado", conditionnel: "hablaría", subjonctif: "que hable", futuranterieur: "habré hablado", condpasse: "habría hablado", subjpasse: "que haya hablado", passesimple: "hablé (en textos literarios)", subjimparfait: "que hablara (en textos literarios)" };
+/** Las seis frases de ejemplo de un verbo en un tiempo; huecos null, [] si no hay. */
+export const examplesFor = (v, tense) => (v.ex?.[tense] || []).map((e) => e && { fr: e[0], es: e[1] });
+export const { FORMS, withSubject, spellings, plain, isPron, imperatif, imperatifNegatif, participePresent } = c;

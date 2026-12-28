@@ -1,16 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { timePhrase } from "../logic/clock.js";
+import { clockHandPoint, pad2, timePhrase } from "../logic/clock.js";
 import { speak } from "../logic/speech.js";
 import { Card, Choice } from "../ui/kit.jsx";
 import { SpeakButton } from "../ui/speak.jsx";
 import { INK, RED } from "../ui/tokens.js";
-
-export function pad2(n) { return String(n).padStart(2, "0"); }
-
-export function clockHandPoint(angleDeg, length) {
-  const rad = (angleDeg * Math.PI) / 180;
-  return { x: 120 + length * Math.sin(rad), y: 120 - length * Math.cos(rad) };
-}
 
 export function InteractiveClock({ registerAnswer }) {
   const [h12, setH12] = useState(3);
@@ -95,15 +88,15 @@ export function InteractiveClock({ registerAnswer }) {
   };
   return (
     <Card>
-      <Choice label="Modo" value={mode} onChange={(m) => { setMode(m); if (m === "reto") newChallenge(); else setChecked(null); }} options={[["libre", "Explorar"], ["reto", "Desafio"]]} />
+      <Choice label="Modo" value={mode} onChange={(m) => { setMode(m); if (m === "reto") newChallenge(); else setChecked(null); }} options={[["libre", "Explorar"], ["reto", "Reto"]]} />
       {mode === "reto" && target && (
         <div className="note note-tip my-4 flex items-center justify-between flex-wrap gap-3">
-          <p className="text-xl">Ajuste o relógio: <b lang="fr">{timePhrase(target.hour24, target.minute).fr}</b></p>
-          <button type="button" className="link min-h-[2.75rem]" onClick={newChallenge}>Outra hora</button>
+          <p className="text-xl">Pon el reloj: <b lang="fr">{timePhrase(target.hour24, target.minute).fr}</b></p>
+          <button type="button" className="link min-h-[2.75rem]" onClick={newChallenge}>Otra hora</button>
         </div>
       )}
       <div className="flex flex-col sm:flex-row gap-8 items-center mt-5">
-        <svg ref={svgRef} role="img" aria-label={`Relógio marcando ${pad2(h12)}:${pad2(minute)}`} viewBox="0 0 240 240" width="220" height="220" style={{ touchAction: "none", userSelect: "none", flexShrink: 0 }}>
+        <svg ref={svgRef} role="img" aria-label={`Reloj que marca ${pad2(h12)}:${pad2(minute)}`} viewBox="0 0 240 240" width="220" height="220" style={{ touchAction: "none", userSelect: "none", flexShrink: 0 }}>
           <circle cx="120" cy="120" r="112" fill="#fff" stroke={INK} strokeWidth="2" />
           {Array.from({ length: 12 }).map((_, i) => {
             const a = i * 30;
@@ -129,20 +122,20 @@ export function InteractiveClock({ registerAnswer }) {
         <div className="flex-1 w-full">
           <p className="text-4xl font-bold tabular-nums mb-3">{mode === "reto" && checked !== true ? `${pad2(h12)}:${pad2(minute)}` : `${pad2(hour24)}:${pad2(minute)}`}</p>
           <div className="flex flex-wrap gap-2 mb-4">
-            <button type="button" className="btn line" onClick={() => step(-60)}>1 h menos</button><button type="button" className="btn line" onClick={() => step(60)}>1 h mais</button>
-            <button type="button" className="btn line" onClick={() => step(-5)}>5 min menos</button><button type="button" className="btn line" onClick={() => step(5)}>5 min mais</button>
+            <button type="button" className="btn line" onClick={() => step(-60)}>1 h menos</button><button type="button" className="btn line" onClick={() => step(60)}>1 h más</button>
+            <button type="button" className="btn line" onClick={() => step(-5)}>5 min menos</button><button type="button" className="btn line" onClick={() => step(5)}>5 min más</button>
           </div>
-          <Choice label="Período" value={period} onChange={(x) => { setPeriod(x); setChecked(null); }} options={[["AM", "Antes do meio-dia"], ["PM", "Depois do meio-dia"]]} />
+          <Choice label="Momento del día" value={period} onChange={(x) => { setPeriod(x); setChecked(null); }} options={[["AM", "Antes de mediodía"], ["PM", "Después de mediodía"]]} />
           <div aria-live="polite" className="mt-4">
-            {(mode === "libre" || checked === true) && <div className="flex items-start gap-2"><div><p lang="fr" className="text-2xl">{phrase.fr}</p><p className="soft">{phrase.fr}</p></div><SpeakButton text={phrase.fr} /></div>}
-            {checked === false && <p style={{ color: RED }}><b>Ainda não.</b> {revealed ? <>Era {targetLabel}.</> : <button type="button" className="link" onClick={() => setRevealed(true)}>Ver a hora em números</button>}</p>}
-            {checked === true && <p style={{ color: "var(--ok)" }}><b>Certo.</b></p>}
+            {(mode === "libre" || checked === true) && <div className="flex items-start gap-2"><div><p lang="fr" className="text-2xl">{phrase.fr}</p><p className="soft">{phrase.es} Suena [{phrase.ph}]</p></div><SpeakButton text={phrase.fr} /></div>}
+            {checked === false && <p style={{ color: RED }}><b>Todavía no.</b> {revealed ? <>Era {targetLabel}.</> : <button type="button" className="link" onClick={() => setRevealed(true)}>Ver la hora en números</button>}</p>}
+            {checked === true && <p style={{ color: "var(--ok)" }}><b>Bien.</b></p>}
           </div>
-          {mode === "reto" && <button type="button" className="btn mt-4" onClick={checked === true ? newChallenge : checkChallenge}>{checked === true ? "Próxima hora" : "Verificar"}</button>}
+          {mode === "reto" && <button type="button" className="btn mt-4" onClick={checked === true ? newChallenge : checkChallenge}>{checked === true ? "Otra hora" : "Comprobar"}</button>}
         </div>
       </div>
       <p className="soft mt-6 pt-4 border-t max-w-[65ch]" style={{ borderColor: "var(--line)" }}>
-        <span lang="fr">Es la una</span>, mas <span lang="fr">son las dos</span>. Até a meia hora se soma: <span lang="fr">y cuarto, y media</span>. Depois se subtrai da hora seguinte: <span lang="fr">menos cuarto</span>. Em boa parte da América Latina também se diz <span lang="fr">un cuarto para las tres</span>.
+Siempre en singular: <span lang="fr">il est une heure, il est trois heures</span>. La palabra <span lang="fr">heures</span> no se omite nunca. Hasta la media se suma: <span lang="fr">et quart, et demie</span>. Después se resta de la hora siguiente: <span lang="fr">moins le quart</span>. En horarios y estaciones se usan 24 horas: <span lang="fr">quinze heures trente</span>.
       </p>
     </Card>
   );

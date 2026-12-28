@@ -34,11 +34,10 @@ export function merge(remote, local, base, { adopt = false } = {}) {
     streakBonus: remote.streakBonus || local.streakBonus,
     srs: pickBy(remote.srs, local.srs, (r, l) => (reviewed(r) > reviewed(l) ? r : l)),
     skillMastery: pickBy(remote.skillMastery, local.skillMastery, (r, l) => ((r.lastSeen || 0) > (l.lastSeen || 0) ? r : l)),
-    units: pickBy(remote.units, local.units, (r, l) => ({ ...r, ...l, theory: !!(r.theory || l.theory), best: Math.max(r.best || 0, l.best || 0) })),
     done: pickBy(remote.done, local.done, Math.max),
     examHistory: [...exams.values()].sort((x, y) => x.date - y.date).slice(-20),
     settings: adopt && remote.settings.onboarded ? remote.settings : local.settings,
   };
 }
 /** Há algo que valha a pena levar para a conta? */
-export const hasStudy = (p) => p.exercises.total > 0 || p.learnedVocab.length > 0 || p.learnedVerbs.length > 0 || Object.keys(p.done).length > 0 || Object.keys(p.units).length > 0 || p.settings.onboarded;
+export const hasStudy = (p) => p.exercises.total > 0 || p.learnedVocab.length > 0 || p.learnedVerbs.length > 0 || Object.keys(p.done).length > 0 || p.settings.onboarded;

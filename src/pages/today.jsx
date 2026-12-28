@@ -2,22 +2,19 @@ import React, { useMemo } from "react";
 import { VOCAB } from "../data/vocab.js";
 import { dayKey, daysAgo, todayKey } from "../logic/dates.js";
 import { AccountNudge } from "./account.jsx";
-import { ExamsToday } from "../exames/index.jsx";
+import { ExamsToday } from "../examenes/index.jsx";
 import { RouteToday } from "../ruta/paginas.jsx";
 import { newWords, reviewCount } from "../logic/engine.js";
-import { computeStreak, currentUnit, unitProgress, useApp, weakSkills } from "../logic/progress.js";
-import { LinkRow, Meter, Page, Rows, STUDENT, Section, Tag } from "../ui/kit.jsx";
+import { computeStreak, useApp, weakSkills } from "../logic/progress.js";
+import { LinkRow, Meter, Page, Rows, Section, Tag } from "../ui/kit.jsx";
 import { to } from "../ui/route.js";
 import { SpeakButton } from "../ui/speak.jsx";
-import { StepRows } from "./unit.jsx";
 
 const IDIOMS = VOCAB.filter((v) => v.cat === "Expresiones idiomáticas" && v.ex);
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 export function TodayPage() {
   const { progress: p } = useApp();
-  const unit = currentUnit(p);
-  const up = unitProgress(p, unit);
   const due = useMemo(() => reviewCount(p), [p.srs]);
   const done = p.activity[todayKey()] || 0;
   const goal = p.settings.goal;
@@ -28,11 +25,11 @@ export function TodayPage() {
   const first = p.exercises.total === 0;
   const met = done >= goal;
   return (
-    <><p className="brand-top">Mon Français <span>para {STUDENT}</span></p>
+    <><p className="brand-top">Mon Français <span>del A1 al C2</span></p>
     <Page title={first ? "Empieza por aquí" : met ? "Meta de hoy cumplida" : "Hoy"}>
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <section className="today">
-          <span className="mark" aria-hidden="true">{met ? "¡" : "¿"}</span>
+          <span className="mark" aria-hidden="true">{met ? "»" : "«"}</span>
           <h2 className="text-3xl mb-2">{first ? "Tu primera lección" : met ? "¿Otra ronda?" : "Lección de hoy"}</h2>
           <p className="text-lg mb-6">{due > 0 ? `${plural(Math.min(due, 7), "repaso pendiente", "repasos pendientes")}, ${plural(news, "palabra nueva", "palabras nuevas")} y gramática de tu nivel.` : `${plural(news, "palabra nueva", "palabras nuevas")}, gramática y verbos de tu nivel.`} Son unos cinco minutos.</p>
           <a className="btn sun" href={to("practicar", "sesion", "daily")}>{first ? "Empezar" : met ? "Seguir estudiando" : "Empezar la lección"}</a>
@@ -58,11 +55,6 @@ export function TodayPage() {
       <RouteToday />
       <AccountNudge />
       <ExamsToday />
-
-      <Section title={unit.title} more={<a className="link" href={to("aprender")}>Ver o caminho</a>}>
-        <p className="soft -mt-2 mb-3">Unidade atual, nível {unit.level}: {unit.goal.toLowerCase()}. {up.n} de {up.total} etapas.</p>
-        <StepRows unit={unit} />
-      </Section>
 
       <div className="grid gap-x-8 lg:grid-cols-2">
         {weak.length > 0 && (

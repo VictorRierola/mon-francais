@@ -1,11 +1,11 @@
 import React, { useContext, useMemo, useState } from "react";
 import { CLOZE_TEXTS } from "../data/cloze.js";
-import { SKILL_BY_ID, TEMA_TO_SKILL } from "../data/skills.js";
+import { SKILL_BY_ID, SKILL_TAXONOMY, TEMA_TO_SKILL } from "../data/skills.js";
 import { topicForSkill } from "../data/topics.js";
-import { UNIT_BY_ID } from "../data/units.js";
+import { MODULE_BY_ID } from "../ruta/modulos.js";
 import { VERBS } from "../data/verbs.js";
 import { DRILLS, buildSession, reviewCount } from "../logic/engine.js";
-import { currentUnit, masteryLevel, useApp, weakSkills } from "../logic/progress.js";
+import { masteryLevel, useApp, weakSkills } from "../logic/progress.js";
 import { TENSES, TENSE_BY_ID } from "../logic/tenses.js";
 import { shuffle } from "../logic/text.js";
 import { Choice, Empty, LinkRow, Page, Rows, Section, Tag } from "../ui/kit.jsx";
@@ -15,7 +15,6 @@ import { VoiceContext } from "../ui/speak.jsx";
 import { InteractiveClock } from "../views/clock.jsx";
 import { NotFound } from "./misc.jsx";
 
-const GROUPS = [["Ser, artigos e concordância", ["ser-estar", "articulos", "concordancia", "demostrativos-posesivos", "adjetivos", "comparativos", "numeros-cantidades"]], ["Verbos", ["presente", "preterito-perfecto", "indefinido-imperfecto", "pluscuamperfecto", "futuro", "condicional", "imperatif", "gerundio", "perifrasis", "subjuntivo-presente", "subjuntivo-pasado"]], ["Montar a frase", ["negacion", "interrogativos", "preposiciones", "por-para", "pronombres-objeto", "gustar", "pronombres-relativos", "conectores", "condicionales", "estilo-indirecto", "voz-pasiva", "registro", "ortografia"]], ["Palabras", ["falsos-amigos", "sinonimos", "antonimos", "colocaciones", "expresiones-idiomaticas", "derivacion", "lexico-tematico", "registro-lexico", "lexico-academico"]]];
 
 export function PracticePage() {
   const { progress: p } = useApp();
@@ -34,7 +33,7 @@ export function PracticePage() {
           <LinkRow href={to("practicar", "conjugacion")} title="Conjugación" sub={`${VERBS.length} verbos en ${TENSES.length} tiempos, siempre dentro de una frase`} />
           <LinkRow href={to("practicar", "conversaciones")} title="Conversaciones" sub="Elige la respuesta que funciona y mira por qué las otras no" />
           <LinkRow href={to("practicar", "sesion", "order")} title="Ordenar frases" sub="Pon las palabras en su sitio" />
-          <LinkRow href={to("practicar", "huecos")} title="Textos con huecos" sub="Gramática en contexto, del A1 al C1" />
+          <LinkRow href={to("practicar", "huecos")} title="Textos con huecos" sub="Gramática en contexto, del A1 al C2" />
           {voice && <LinkRow href={to("practicar", "sesion", "dictation")} title="Dictado" sub="Escucha y escribe" />}
           <LinkRow href={to("practicar", "escucha")} title="Escucha" sub="Diálogos, avisos y entrevistas con preguntas" />
           <LinkRow href={to("biblioteca", "lecturas")} title="Lectura" sub="Toca una palabra para ver la traducción" />
@@ -44,11 +43,11 @@ export function PracticePage() {
           <LinkRow href={to("practicar", "examen")} title="Prueba rápida" sub="15 minutos, sin corrección hasta el final" />
         </Rows>
       </Section>
-      {GROUPS.map(([title, ids]) => (
+      {Object.values(SKILL_TAXONOMY).map(({ label: title, skills }) => (
         <Section key={title} title={title}>
-          <Rows>{ids.filter((id) => SKILL_BY_ID[id] && DRILLS.some((d) => d.skill === id)).map((id) => {
+          <Rows>{skills.map((s) => s.id).filter((id) => DRILLS.some((d) => d.skill === id)).map((id) => {
             const m = p.skillMastery[id]; const st = masteryLevel(m);
-            return <LinkRow key={id} href={to("practicar", "sesion", "skill", id)} title={SKILL_BY_ID[id].label} sub={m?.total ? `${m.correct} de ${m.total} bien` : topicForSkill(id)?.hint} right={st === "firme" ? <Tag tone="ok">Firme</Tag> : st === "fraco" ? <Tag tone="sun">Reforzar</Tag> : null} />;
+            return <LinkRow key={id} href={to("practicar", "sesion", "skill", id)} title={SKILL_BY_ID[id].label} sub={m?.total ? `${m.correct} de ${m.total} bien` : topicForSkill(id)?.hint} right={st === "firme" ? <Tag tone="ok">Firme</Tag> : st === "flojo" ? <Tag tone="sun">Reforzar</Tag> : null} />;
           })}</Rows>
         </Section>
       ))}
@@ -56,21 +55,21 @@ export function PracticePage() {
   );
 }
 
-/** #/praticar/sessao/<tipo>/<parâmetros> */
+/** #/practicar/sesion/<tipo>/<parámetros> */
 export function SessionPage({ parts }) {
   const app = useApp();
   const voice = useContext(VoiceContext);
   const [type, a, b] = parts;
   const [round, setRound] = useState(0);
-  const unit = type === "unit" ? UNIT_BY_ID[a] : currentUnit(app.progress);
+  const module = type === "module" && MODULE_BY_ID[a];
   const items = useMemo(() => {
-    if (type === "unit" && !unit) return [];
+    if (type === "module" && !module) return [];
     if (type === "tense" && !TENSE_BY_ID[a]) return [];
     if (type === "tense" && b && !VERBS.some((v) => v.inf === b)) return [];
-    return buildSession(app.progress, { type, unit, skill: a, cat: a, tense: a, verb: b }, { audio: voice });
+    return buildSession(app.progress, { type, module: a, skill: a, cat: a, tense: a, verb: b }, { audio: voice });
   }, [parts.join("/"), round, voice]);
-  const title = { daily: "Lección del día", review: "Repaso", weak: "Puntos débiles", dictation: "Dictado", order: "Ordenar frases", cat: a, unit: unit?.title, skill: SKILL_BY_ID[a]?.label, tense: TENSE_BY_ID[a]?.label }[type];
-  const exit = () => { if (type === "unit") go("aprender", "unidad", a); else if (type === "daily") go("hoy"); else if (type === "cat") go("biblioteca", "vocabulario", a); else if (type === "tense" && b) go("biblioteca", "verbos", b); else if (type === "tense") go("practicar", "conjugacion"); else go("practicar"); };
+  const title = { daily: "Lección del día", review: "Repaso", weak: "Puntos débiles", dictation: "Dictado", order: "Ordenar frases", cat: a, module: module?.title, skill: SKILL_BY_ID[a]?.label, tense: TENSE_BY_ID[a]?.label }[type];
+  const exit = () => { if (type === "module") go("aprender", "ruta", "modulo", a); else if (type === "daily") go("hoy"); else if (type === "cat") go("biblioteca", "vocabulario", a); else if (type === "tense" && b) go("biblioteca", "verbos", b); else if (type === "tense") go("practicar", "conjugacion"); else go("practicar"); };
   if (!title) return <div className="main"><NotFound /></div>;
   if (!items.length) return (
     <main className="main"><Page title={title}><Empty title={type === "review" ? "Nada que repasar ahora" : type === "weak" ? "Ningún punto débil por ahora" : "Todavía no hay ejercicios aquí"} action={<a className="btn" href={to("practicar", "sesion", "daily")}>Hacer la lección del día</a>}>
@@ -78,7 +77,7 @@ export function SessionPage({ parts }) {
     </Empty></Page></main>
   );
   return <Player key={round + parts.join("/")} items={items} title={title} onExit={exit}
-    onFinish={(r) => app.finishSession({ ...r, unit: type === "unit" ? a : null })}
+    onFinish={app.finishSession}
     summary={<button type="button" className="btn" onClick={() => setRound(round + 1)}>Hacer otra</button>} />;
 }
 
@@ -153,5 +152,5 @@ export function ClozePage({ id }) {
 }
 export function ClockPage() {
   const app = useApp();
-  return <Page title="Reloj" back={to("practicar")} lead="Arrastra las agujas o usa los botones. La frase cambia al momento."><InteractiveClock registerAnswer={(ok) => app.answer({ skills: ["numeros-cantidades"], correct: ok })} /></Page>;
+  return <Page title="Reloj" back={to("practicar")} lead="Arrastra las agujas o usa los botones. La frase cambia al momento."><InteractiveClock registerAnswer={(ok) => app.answer({ skills: ["cantidades"], correct: ok })} /></Page>;
 }

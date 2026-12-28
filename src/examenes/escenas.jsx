@@ -1,4 +1,4 @@
-// Ilustrações originais para as tarefas de descrever imagem. O que aparece aqui precisa bater com data/oral.js.
+// Ilustraciones propias para las tareas de describir una imagen. Lo que se ve tiene que coincidir con data/habla.js.
 import React from "react";
 const P = ({ x, y, s = 1, shirt, skin = "#d9a07a", hair = "#3b2a24", legs = "#33406e", children, h = 74 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -10,7 +10,7 @@ const P = ({ x, y, s = 1, shirt, skin = "#d9a07a", hair = "#3b2a24", legs = "#33
   </g>
 );
 const Arm = ({ d, c = "#d9a07a" }) => <path d={d} stroke={c} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" fill="none" />;
-const S = ({ children }) => <svg className="ex-scene" viewBox="0 0 480 300" role="img" aria-label="Ilustração para descrever em espanhol">{children}</svg>;
+const S = ({ children }) => <svg className="ex-scene" viewBox="0 0 480 300" role="img" aria-label="Ilustración para describir en francés">{children}</svg>;
 const Tree = ({ x }) => <g><rect x={x - 8} y="120" width="16" height="100" fill="#8a5a3b" /><circle cx={x} cy="95" r="48" fill="#4f9460" /><circle cx={x - 28} cy="115" r="28" fill="#4f9460" /><circle cx={x + 30} cy="112" r="28" fill="#458657" /></g>;
 
 export const SCENES = {

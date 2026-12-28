@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { getVideosForTopic } from "../data/videos.js";
 import { PlayCircle } from "../ui/icons.jsx";
 
-/** O player do YouTube só carrega depois do clique: até lá é uma imagem leve. */
+/** El reproductor de YouTube se carga después de pulsar: hasta entonces es una imagen ligera. */
 export function VideoCard({ video }) {
   const [playing, setPlaying] = useState(false);
   const [broken, setBroken] = useState(false);

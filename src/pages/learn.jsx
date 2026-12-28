@@ -1,95 +1,61 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { TOPIC_BY_ID, TOPIC_GROUPS, TOPICS } from "../data/topics.js";
-import { LEVELS, LEVEL_NAME, UNITS, UNIT_BY_ID } from "../data/units.js";
+import { Errors, Rich, Table } from "../examenes/parts.jsx";
+import { CSS as EX } from "../examenes/styles.js";
 import { DRILLS } from "../logic/engine.js";
-import { currentUnit, masteryLevel, unitProgress, useApp } from "../logic/progress.js";
-import { Dot, LinkRow, Meter, Page, Rows, Section, Sub, Tag } from "../ui/kit.jsx";
-import { go, to } from "../ui/route.js";
-import { TopicContext } from "../ui/theory.jsx";
-import { CommunicationView } from "../views/theory-communication.jsx";
-import { GrammarView } from "../views/theory-grammar.jsx";
-import { PronunciaBlock } from "../views/theory-pronunciation.jsx";
-import { ReferenceView } from "../views/theory-reference.jsx";
-import { TensesView } from "../views/theory-tenses.jsx";
+import { masteryLevel, useApp } from "../logic/progress.js";
+import { clean, stripAccents } from "../logic/text.js";
+import { Empty, LinkRow, Page, Rows, Section, Sub, Tag } from "../ui/kit.jsx";
+import { to } from "../ui/route.js";
+import { SearchBox } from "../ui/search.jsx";
+import { SpeakButton } from "../ui/speak.jsx";
 import { LessonVideos } from "../views/video-card.jsx";
 import { NotFound } from "./misc.jsx";
 
 export const LearnTabs = ({ at }) => (
   <Sub label="Aprender">
-    {[["caminho", "Caminho", to("aprender")], ["ruta", "Mi ruta", to("aprender", "ruta")], ["teoria", "Toda la teoría", to("aprender", "teoria")], ["videos", "Vídeos", to("biblioteca", "videos")]].map(([id, label, href]) => <a key={id} href={href} aria-current={at === id ? "page" : undefined}>{label}</a>)}
+    {[["ruta", "Mi ruta", to("aprender")], ["teoria", "Gramática", to("aprender", "teoria")], ["sonidos", "Pronunciación", to("aprender", "sonidos")], ["videos", "Vídeos", to("biblioteca", "videos")]].map(([id, label, href]) => <a key={id} href={href} aria-current={at === id ? "page" : undefined}>{label}</a>)}
   </Sub>
 );
+/** La explicación de un módulo: texto, tablas y ejemplos con audio. */
+export const Parts = ({ parts }) => parts.map((x) => (
+  <section key={x.h} className="mb-7"><h3 className="text-xl font-bold mb-2">{x.h}</h3>
+    {x.p?.map((t) => <p key={t} className="max-w-[65ch] mb-3"><Rich>{t}</Rich></p>)}
+    {x.table && <Table label={x.h} head={x.table[0]} rows={x.table.slice(1)} />}
+    {x.ex && <ul className="grid gap-2 mt-3">{x.ex.map(([a, b]) => <li key={a} className="flex items-center gap-2"><SpeakButton text={a} /><span><span lang="fr" className="font-semibold">{a}</span><br /><span className="soft">{b}</span></span></li>)}</ul>}
+  </section>));
 
-export function PathPage() {
-  const { progress } = useApp();
-  const cur = currentUnit(progress);
-  const [open, setOpen] = useState(() => new Set([cur.level]));
-  const flip = (l) => setOpen((s) => { const n = new Set(s); n.has(l) ? n.delete(l) : n.add(l); return n; });
-  return (
-    <Page title="Aprender" lead="Cada unidade começa pela explicação e termina numa situação real. Você pode abrir qualquer uma.">
-      <LearnTabs at="caminho" />
-      {LEVELS.map((l) => {
-        const us = UNITS.filter((u) => u.level === l);
-        const n = us.filter((u) => unitProgress(progress, u).complete).length;
-        const isOpen = open.has(l);
-        return (
-          <section key={l} className="mb-4">
-            <h2><button type="button" className="row !px-0" aria-expanded={isOpen} onClick={() => flip(l)}>
-              <span className="text-3xl font-extrabold w-14 shrink-0" style={{ color: "var(--cobalt)" }}>{l}</span>
-              <span className="grow">{LEVEL_NAME[l]}<span className="soft block text-base font-normal">{n} de {us.length} unidades</span></span>
-              <span className="link text-base">{isOpen ? "Cerrar" : "Abrir"}</span>
-            </button></h2>
-            {isOpen && <Rows>{us.map((u) => {
-              const p = unitProgress(progress, u);
-              return <LinkRow key={u.id} href={to("aprender", "unidad", u.id)} title={u.title} sub={u.goal} left={<Dot on={p.complete} half={p.n > 0} />} right={u.id === cur.id ? <Tag tone="sun">Estás aquí</Tag> : p.n > 0 && !p.complete ? <Tag>{p.n}/{p.total}</Tag> : p.complete ? <span className="vh">completada</span> : null} />;
-            })}</Rows>}
-          </section>
-        );
-      })}
-    </Page>
-  );
-}
-
-const STATE = { novo: null, fraco: ["Reforzar", "sun"], andamento: ["En curso", ""], firme: ["Firme", "ok"] };
+const STATE = { flojo: ["Reforzar", "sun"], curso: ["En curso", ""], firme: ["Firme", "ok"] };
+const norm = (s) => stripAccents(clean(s));
+const TEXT = new Map(TOPICS.map((t) => [t.id, norm([t.title, t.hint, ...t.m.parts.flatMap((x) => [x.h, ...(x.p || []), ...(x.table || []).flat(), ...(x.ex || []).flat()])].join(" ").replace(/\*\*/g, ""))]));
 export function TheoryPage() {
   const { progress } = useApp();
+  const [q, setQ] = useState("");
+  const query = norm(q);
+  const hits = useMemo(() => (query ? TOPICS.filter((t) => TEXT.get(t.id).includes(query)).sort((a, b) => norm(b.title).includes(query) - norm(a.title).includes(query)) : []), [query]);
+  const Row = (t) => { const st = STATE[masteryLevel(progress.skillMastery[t.skill])]; return <LinkRow key={t.id} href={to("aprender", "tema", t.id)} title={t.title} sub={t.hint} left={<Tag>{t.level}</Tag>} right={st && <span className="hidden sm:inline"><Tag tone={st[1]}>{st[0]}</Tag></span>} />; };
   return (
-    <Page title="Toda la teoría" lead="Explicaciones pensadas para quien habla español, con lo que cambia y lo que engaña.">
+    <Page title="Gramática" lead="Todas las explicaciones, pensadas para quien habla español: lo que se parece, lo que cambia y lo que engaña.">
       <LearnTabs at="teoria" />
-      {TOPIC_GROUPS.map((g) => (
-        <Section key={g.id} title={g.title} className="mb-8">
-          <Rows>{TOPICS.filter((t) => t.group === g.id).map((t) => {
-            const st = t.skill && STATE[masteryLevel(progress.skillMastery[t.skill])];
-            return <LinkRow key={t.id} href={to("aprender", "tema", t.id)} title={t.title} sub={t.hint} left={<Tag>{t.level}</Tag>} right={st && <span className="hidden sm:inline"><Tag tone={st[1]}>{st[0]}</Tag></span>} />;
-          })}</Rows>
-        </Section>
-      ))}
+      <SearchBox value={q} onChange={setQ} label="Buscar: partitivo, subjonctif, dont…" />
+      {query ? <div className="mt-5">{hits.length ? <Rows>{hits.map(Row)}</Rows> : <Empty title="Nada con esas palabras">Prueba el nombre en francés o en español: imparfait, comparativo, liaison.</Empty>}</div>
+        : TOPIC_GROUPS.map((g) => <Section key={g.id} title={g.title} className="mt-8"><Rows>{TOPICS.filter((t) => t.group === g.id).map(Row)}</Rows></Section>)}
     </Page>
   );
 }
-
-const VIEWS = { pron: PronunciaBlock, gram: GrammarView, ref: ReferenceView, tense: TensesView, comm: CommunicationView };
-/** Só a explicação de um tema, para mostrar dentro de outra tela. */
-export const TopicView = ({ id }) => { const View = VIEWS[TOPIC_BY_ID[id].view]; return <TopicContext.Provider value={id}><View /></TopicContext.Provider>; };
-export function TopicPage({ id, unitId }) {
-  const app = useApp();
+export function TopicPage({ id }) {
   const t = TOPIC_BY_ID[id];
   if (!t) return <NotFound />;
-  const View = VIEWS[t.view];
-  const u = UNIT_BY_ID[unitId];
-  const at = u ? u.topics.indexOf(id) : -1;
-  const nextTopic = u && u.topics[at + 1];
-  const group = TOPICS.filter((x) => x.group === t.group);
-  const after = group[group.indexOf(t) + 1];
-  const drills = t.skill && DRILLS.some((d) => d.skill === t.skill);
+  const group = TOPICS.filter((x) => x.group === t.group), after = group[group.indexOf(t) + 1];
   return (
-    <Page title={t.title} back={u ? to("aprender", "unidad", u.id) : to("aprender", "teoria")} backLabel={u ? u.title : "Toda la teoría"} aside={<Tag>{t.level}</Tag>}>
-      <article className="theory"><TopicContext.Provider value={id}><View /></TopicContext.Provider></article>
+    <Page title={t.title} back={to("aprender", "teoria")} backLabel="Gramática" lead={`${t.hint}.`} aside={<Tag>{t.level}</Tag>}>
+      <style>{EX}</style>
+      <article><Parts parts={t.m.parts} /></article>
+      <Section title="Errores frecuentes"><Errors list={t.m.mistakes} /></Section>
       <div className="mt-8 flex flex-wrap gap-3 items-center">
-        {u && nextTopic && <a className="btn" href={to("aprender", "tema", nextTopic, u.id)}>Seguir para {TOPIC_BY_ID[nextTopic].title.toLowerCase()}</a>}
-        {u && !nextTopic && <button type="button" className="btn" onClick={() => { app.unitTheory(u.id); go("practicar", "sesion", "unit", u.id); }}>Entendi, quero praticar</button>}
-        {drills && <a className={`btn ${u ? "line" : ""}`} href={to("practicar", "sesion", "skill", t.skill)}>Practicar solo este tema</a>}
-        {!u && after && <a className="link py-3" href={to("aprender", "tema", after.id)}>Siguiente: {after.title}</a>}
+        <a className="btn" href={to("aprender", "ruta", "modulo", id)}>Abrir el módulo con ejercicios</a>
+        {DRILLS.some((d) => d.skill === t.skill) && <a className="btn line" href={to("practicar", "sesion", "skill", t.skill)}>Practicar este tema</a>}
+        {after && <a className="link py-3" href={to("aprender", "tema", after.id)}>Siguiente: {after.title}</a>}
       </div>
       <LessonVideos topic={id} />
     </Page>

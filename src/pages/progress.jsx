@@ -9,7 +9,7 @@ import { go, to } from "../ui/route.js";
 import { VoiceContext } from "../ui/speak.jsx";
 import { DRILLS } from "../logic/engine.js";
 
-/** Respostas por dia nos últimos 14 dias. Uma série só: o título já diz o que é. */
+/** Respuestas por día en los últimos 14 días. Una sola serie: el título ya dice qué es. */
 function ActivityChart({ activity, goal }) {
   const [sel, setSel] = useState(null);
   const days = Array.from({ length: 14 }, (_, i) => { const d = daysAgo(13 - i); return { d, n: activity[dayKey(d)] || 0 }; });
@@ -27,7 +27,7 @@ function ActivityChart({ activity, goal }) {
     </figure>
   );
 }
-const STATES = [["fraco", "Reforzar", "sun"], ["andamento", "En curso", ""], ["firme", "Firme", "ok"]];
+const STATES = [["flojo", "Reforzar", "sun"], ["curso", "En curso", ""], ["firme", "Firme", "ok"]];
 export function ProgressPage() {
   const { progress: p } = useApp();
   const streak = computeStreak(p.activity, p.streakBonus);
@@ -89,8 +89,7 @@ export function SettingsPage() {
       {account.enabled && Row({ title: "Cuenta", note: account.user ? "Tu progreso te acompaña en cualquier aparato." : "Con una cuenta gratuita, el progreso queda guardado y se abre en cualquier aparato.", children: account.user ? <div className="flex flex-wrap gap-3 items-center"><span className="[overflow-wrap:anywhere]">{account.user.email}</span><a className="btn line" href={to("cuenta")}>Gestionar cuenta</a></div> : <div className="flex flex-wrap gap-3"><a className="btn" href={to("cuenta", "crear")}>Crear cuenta</a><a className="btn line" href={to("cuenta", "entrar")}>Entrar</a></div> })}
       {Row({ title: "Nivel", note: "Define las palabras nuevas y la gramática de la lección del día.", children: <><Choice label="Nivel" value={s.level} onChange={(level) => setSettings({ level })} options={["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => [l, l])} /><button type="button" className="link min-h-[2.75rem] mt-1" onClick={() => go("nivel")}>Descubrir mi nivel</button></> })}
       {Row({ title: "Meta diaria", children: <Choice label="Meta diaria" value={s.goal} onChange={(goal) => setSettings({ goal })} options={[[10, "10 respuestas"], [20, "20 respuestas"], [40, "40 respuestas"]]} /> })}
-      {Row({ title: "Francés", note: s.variant === "lat" ? "Sem vosotros nas conjugações e com voz latino-americana, se houver." : "Com vosotros e voz da Espanha, se houver.", children: <Choice label="Variante" value={s.variant} onChange={(variant) => setSettings({ variant })} options={[["fr", "Espanha"], ["lat", "América Latina"]]} /> })}
-      {Row({ title: "Voz", note: voice ? null : "Este aparato no tiene voz en francés: las grabaciones de la app suenan igual, pero los textos sin grabar no. En Windows: Configuración, Hora e idioma, Voz, Agregar voces. En el móvil: Ajustes, Accesibilidad, Texto a voz. Después abre la app otra vez.", children: voice && <div className="flex flex-wrap gap-3 items-center"><Choice label="Velocidad" value={s.rate} onChange={(rate) => setSettings({ rate })} options={[[0.7, "Lenta"], [0.9, "Normal"], [1.05, "Rápida"]]} /><button type="button" className="btn line" onClick={() => speak("Bonjour, voici ma voix en français.")}>Probar</button></div> })}
+      {Row({ title: "Voz", note: voice ? null : "Este aparato no tiene voz en francés: las grabaciones de la app suenan igual, pero los textos sin grabar no. En Windows: Configuración, Hora e idioma, Voz, Agregar voces. En el móvil: Ajustes, Accesibilidad, Texto a voz. Después abre la app otra vez.", children: <div className="flex flex-wrap gap-3 items-center"><Choice label="Velocidad" value={s.rate} onChange={(rate) => setSettings({ rate })} options={[[0.7, "Lenta"], [0.9, "Normal"], [1.05, "Rápida"]]} /><button type="button" className="btn line" onClick={() => speak("Bonjour, voici ma voix en français.")}>Probar</button></div> })}
       {Row({ title: "Tus datos", note: account.user ? "El progreso está en tu cuenta. La copia es una garantía más. Reiniciar vale también para la cuenta." : "El progreso está solo en este navegador. Guarda una copia para cambiar de aparato.", children: <div className="flex flex-wrap gap-3"><button type="button" className="btn line" onClick={exportData}>Guardar una copia</button><button type="button" className="btn line" onClick={() => file.current.click()}>Restaurar una copia</button><input ref={file} type="file" accept="application/json,.json" className="hidden" aria-label="Archivo de la copia" onChange={read} /></div> })}
       {Row({ title: "Empezar de cero", note: "Borra todo el progreso: respuestas, ejercicios, palabras, módulos, pruebas, textos escritos y ajustes. La app vuelve a la primera pantalla.", children: <button type="button" className="btn danger" onClick={() => setAsk(true)}>Reiniciar todo</button> })}
       <p role="status" className="mt-3 font-semibold">{msg}</p>

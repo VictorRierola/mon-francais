@@ -2,9 +2,11 @@ import React, { useMemo, useRef, useState } from "react";
 import { useApp } from "../logic/progress.js";
 import { checkTyped, shuffle } from "../logic/text.js";
 import { ChevronDown, RotateCcw } from "../ui/icons.jsx";
+import { inSpanish } from "../ruta/lector.js";
 import { Rich } from "./parts.jsx";
+const L = (q) => (inSpanish(q) ? undefined : "fr");
 
-/** Itens corrigíveis de um bloco: [chave, está certo?(resposta), resposta certa, explicação]. */
+/** Respuestas que se corrigen en un bloque: ¿está bien?, respuesta correcta y explicación. */
 export function itemsOf(b) {
   if (b.t === "mc") return [{ ok: (a) => a === b.o[0], right: b.o[0], x: b.x }];
   if (b.t === "tf") return [{ ok: (a) => a === b.a, right: b.a ? "Vrai" : "Faux", x: b.x }];
@@ -37,16 +39,16 @@ function Block({ b, id, n, ans, set, shown }) {
   if (b.t === "mc" || b.t === "tf") {
     const opts = b.t === "mc" ? mix.map((o) => [o, o]) : [[true, "Vrai"], [false, "Faux"]];
     return (
-      <fieldset className="ex-block"><legend lang="fr">{n}. {b.q}</legend>
+      <fieldset className="ex-block"><legend lang={L(b.q)}>{n}. {b.q}</legend>
         <div className={`ex-opts ${b.t === "tf" ? "ex-tf" : ""}`}>{opts.map(([v, text]) => (
           <label key={text} className={`opt ${shown && items[0].ok(v) ? "right" : shown && get(0) === v ? "wrong" : get(0) === v ? "sel" : ""}`}>
-            <input type="radio" name={id} checked={get(0) === v} disabled={shown} onChange={() => put(0, v)} /><span lang="fr">{text}</span>
+            <input type="radio" name={id} checked={get(0) === v} disabled={shown} onChange={() => put(0, v)} /><span lang={b.q && inSpanish(b.q) && /signific|quiere decir|Por qué|Cuándo/.test(b.q) ? undefined : "fr"}>{text}</span>
           </label>))}</div>{why}
       </fieldset>
     );
   }
   if (b.t === "short") return (
-    <div className="ex-block"><label className="ex-q block" lang="fr" htmlFor={`f${id}`}>{n}. {b.q}</label>
+    <div className="ex-block"><label className="ex-q block" lang={L(b.q)} htmlFor={`f${id}`}>{n}. {b.q}</label>
       <input id={`f${id}`} className={`field ex-in ${mark(shown, items[0].ok(get(0)))}`} style={{ maxWidth: "26rem" }} lang="fr" autoComplete="off" autoCapitalize="none" spellCheck={false} value={get(0) || ""} disabled={shown} onChange={(e) => put(0, e.target.value)} />{why}</div>
   );
   const head = <legend lang="fr">{n}. {b.ins}</legend>;
@@ -69,7 +71,7 @@ function Block({ b, id, n, ans, set, shown }) {
       </fieldset>
     );
   }
-  // cloze e fill: campos dentro do texto
+  // cloze y fill: campos dentro del texto
   return (
     <fieldset className="ex-block">{head}
       <p className="ex-text" lang="fr">{b.text.split(/\{(\d+)\}/).map((s, k) => {
@@ -84,7 +86,7 @@ function Block({ b, id, n, ans, set, shown }) {
 }
 export const Blocks = ({ blocks, ans, set, shown, pre = "" }) => blocks.map((b, i) => <Block key={pre + i} b={b} id={`${pre}${i}`} n={i + 1} ans={ans} set={set} shown={shown} />);
 
-/** Exercício completo: responder, corrigir, tentar de novo. Em branco conta como erro. */
+/** Ejercicio completo: responder, corregir, probar otra vez. En blanco cuenta como fallo. */
 export function Activity({ blocks, id, after, next, skills, onResult }) {
   const app = useApp();
   const [ans, setAns] = useState({});

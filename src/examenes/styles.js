@@ -1,4 +1,4 @@
-// Estilos só desta seção: tudo começa por .ex- para não tocar no resto do app.
+// Estilos solo de esta sección: todo empieza por .ex- para no tocar el resto de la app.
 export const CSS = `
 .ex-intro { display: grid; gap: 1.6rem; }
 .ex-paths { display: grid; gap: .6rem; }
@@ -41,8 +41,8 @@ export const CSS = `
 .ex-block .opt:has(:focus-visible) { outline: 3px solid var(--cobalt); outline-offset: 2px; }
 .ex-opts { display: grid; gap: .5rem; }
 .ex-tf { grid-template-columns: 1fr 1fr; max-width: 26rem; }
-.ex-text { font: 400 1.3rem/2.3 var(--es); max-width: 62ch; }
-.ex-in { font: 500 1.2rem/1.2 var(--es); color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 9px; min-height: 2.4rem; padding: .15rem .5rem; max-width: 100%; vertical-align: middle; }
+.ex-text { font: 400 1.3rem/2.3 var(--fr); max-width: 62ch; }
+.ex-in { font: 500 1.2rem/1.2 var(--fr); color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 9px; min-height: 2.4rem; padding: .15rem .5rem; max-width: 100%; vertical-align: middle; }
 .ex-in:focus { outline: none; border-color: var(--cobalt); }
 .ex-in.right { border-color: var(--ok); background: var(--ok-wash); opacity: 1; } .ex-in.wrong { border-color: var(--no); background: var(--no-wash); opacity: 1; }
 .ex-in:disabled { color: var(--ink); }
@@ -59,7 +59,7 @@ export const CSS = `
 .ex-end { position: relative; }
 .ex-clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.6rem; line-height: 1; }
 .ex-bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; background: var(--page); border-bottom: 1px solid var(--line); padding: .6rem 0; margin-bottom: 1.6rem; }
-.ex-area { min-height: 16rem; font: 400 1.25rem/1.6 var(--es); resize: vertical; display: block; }
+.ex-area { min-height: 16rem; font: 400 1.25rem/1.6 var(--fr); resize: vertical; display: block; }
 .ex-data { display: grid; gap: .5rem; }
 .ex-data div { display: grid; grid-template-columns: minmax(0, 8.5rem) 1fr 3rem; align-items: center; gap: .7rem; }
 .ex-data i { display: block; height: .85rem; border-radius: 0 4px 4px 0; background: var(--cobalt); }

@@ -37,7 +37,7 @@ export async function changeEmail(password, email) { await again(password); awai
 /** Primeiro os dados, depois a conta: assim nada fica órfão no banco. */
 export async function remove(password) { await again(password); await deleteDoc(ref(auth.currentUser.uid)); await deleteUser(auth.currentUser); }
 
-/** decide(remoto | null) devolve { rev, progress, drafts } para gravar, ou null para só ler. */
+/** decide(remoto | null) devolve { rev, progress, drafts } para gravar, ou null para só leer. */
 export const transact = (uid, decide) => runTransaction(db, async (t) => {
   const snap = await t.get(ref(uid));
   const next = decide(snap.exists() ? snap.data() : null);

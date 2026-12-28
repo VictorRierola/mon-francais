@@ -1,19 +1,19 @@
-@font-face { font-family: "Gabarito"; src: url("__GABARITO__") format("woff2"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "Alegreya"; src: url("__ALEGREYA__") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Bricolage"; src: url("__TITULO__") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("__TEXTO__") format("woff2"); font-weight: 400 900; font-display: swap; }
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Paleta de azulejo: cobalto sobre porcelana, amarelo só para o que pede ação. */
+/* Cuaderno francés: tinta violeta, papel secante rosa y la cuadrícula Seyès. El rosa, solo para lo que pide una acción. */
 :root {
-  --page: #f3f6fc; --surface: #fff; --ink: #16224f; --soft: #4b5680; --line: #d3daee;
-  --cobalt: #2446b8; --cobalt-deep: #1a3591; --wash: #e6ecfa; --sun: #ffc93c; --sun-wash: #fff4d1;
+  --page: #f6f5fb; --surface: #fff; --ink: #2a1c4d; --soft: #5b5277; --line: #dcd6ea;
+  --cobalt: #5a35a6; --cobalt-deep: #432480; --wash: #ece7f7; --sun: #ffb8c6; --sun-wash: #ffe9ee;
   --ok: #1a7048; --ok-wash: #e2f3ea; --no: #b0302a; --no-wash: #fbe9e7;
-  --fr: "Alegreya", Georgia, serif;
+  --fr: "Literata", Georgia, serif;
 }
-body { background: var(--page); color: var(--ink); font-family: "Gabarito", system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+body { background: var(--page); color: var(--ink); font-family: "Bricolage", system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
 .boot { padding: 20vh 1.5rem; text-align: center; font-size: 1.25rem; }
-[lang="fr"] { font-family: var(--fr); font-size: 1.09em; }
+[lang="fr"] { font-family: var(--fr); font-size: 1em; }
 [lang="fr"] [lang="fr"] { font-size: 1em; }
 :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; border-radius: 6px; }
 h1, h2, h3 { text-wrap: balance; }
@@ -24,7 +24,7 @@ h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 50; background: #fff; padding: .6rem 1rem; }
 
-/* estrutura */
+/* estructura */
 .app { min-height: 100dvh; }
 .nav { position: fixed; z-index: 20; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .nav ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -48,12 +48,12 @@ h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
   .main { padding: 2.4rem 2.5rem 4rem; width: 100%; }
 }
 
-/* peças */
+/* piezas */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .55rem 1.35rem; border-radius: 12px; font-weight: 700; font-size: 1.0625rem; line-height: 1.2; background: var(--cobalt); color: #fff; text-align: center; }
 .btn:hover { background: var(--cobalt-deep); }
 .btn:disabled { background: var(--line); color: var(--soft); cursor: default; }
 .btn.sun { background: var(--sun); color: var(--ink); }
-.btn.sun:hover { background: #ffd766; }
+.btn.sun:hover { background: #ffcbd6; }
 .btn.line { background: transparent; color: var(--cobalt); box-shadow: inset 0 0 0 2px var(--line); }
 .btn.line:hover { box-shadow: inset 0 0 0 2px var(--cobalt); }
 .btn.danger { background: var(--no); }
@@ -67,7 +67,7 @@ h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
 a.row:hover, button.row:hover { background: var(--wash); }
 .row > .grow { flex: 1; min-width: 0; }
 .tag { font-size: .8125rem; font-weight: 700; padding: .1rem .5rem; border-radius: 6px; background: var(--wash); color: var(--cobalt-deep); white-space: nowrap; }
-.tag.ok { background: var(--ok-wash); color: var(--ok); } .tag.no { background: var(--no-wash); color: var(--no); } .tag.sun { background: var(--sun-wash); color: #6b4a00; }
+.tag.ok { background: var(--ok-wash); color: var(--ok); } .tag.no { background: var(--no-wash); color: var(--no); } .tag.sun { background: var(--sun-wash); color: #7a1f3d; }
 .meter { height: .6rem; border-radius: 9px; background: var(--wash); overflow: hidden; }
 .meter > i { display: block; height: 100%; background: var(--cobalt); border-radius: 9px; transition: width .4s; }
 .meter.ok > i { background: var(--ok); }
@@ -80,11 +80,13 @@ a.row:hover, button.row:hover { background: var(--wash); }
 .say:hover { background: var(--wash); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 dialog { margin: auto; border: 0; border-radius: 18px; padding: 1.5rem; max-width: min(28rem, 92vw); color: var(--ink); }
-dialog::backdrop { background: rgb(22 34 79 / .55); }
+dialog::backdrop { background: rgb(42 28 77 / .55); }
 
-/* painel do dia: o único lugar grande e saturado */
-.today { position: relative; overflow: hidden; background: var(--cobalt); color: #fff; border-radius: 22px; padding: 1.5rem 1.4rem 1.6rem; }
-.today .mark { position: absolute; right: -.02em; bottom: -.3em; font: 800 clamp(11rem, 34vw, 19rem)/1 "Gabarito"; color: #3a5cd0; pointer-events: none; user-select: none; }
+/* lección del día: una hoja Seyès, con su margen */
+.today { position: relative; overflow: hidden; color: #fff; border-radius: 6px 22px 22px 6px; padding: 1.5rem 1.4rem 1.6rem 3.2rem; background:
+  linear-gradient(90deg, transparent 2.1rem, var(--sun) 2.1rem, var(--sun) calc(2.1rem + 2px), transparent calc(2.1rem + 2px)),
+  repeating-linear-gradient(#ffffff2e 0 1px, transparent 1px 32px), repeating-linear-gradient(#ffffff14 0 1px, transparent 1px 8px), var(--cobalt); }
+.today .mark { position: absolute; right: -.02em; bottom: -.3em; font: 800 clamp(11rem, 34vw, 19rem)/1 "Bricolage"; color: #7350bd; pointer-events: none; user-select: none; }
 .today > :not(.mark) { position: relative; max-width: 30rem; }
 .today :focus-visible { outline-color: var(--sun); }
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; text-align: center; font-size: .875rem; }
@@ -93,7 +95,7 @@ dialog::backdrop { background: rgb(22 34 79 / .55); }
 .dot { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--line); color: #fff; font-weight: 700; }
 .dot.on { background: var(--ok); box-shadow: none; } .dot.half { box-shadow: inset 0 0 0 2px var(--cobalt); }
 
-/* exercícios: ¿ pergunta, ¡ acerta */
+/* ejercicios: « pregunta, » acierta */
 .stage { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
 .stage-top { display: flex; align-items: center; gap: .8rem; padding: .7rem 1rem; max-width: 46rem; width: 100%; margin: 0 auto; }
 .stage-body { flex: 1; width: 100%; max-width: 46rem; margin: 0 auto; padding: 1rem 1.2rem 2rem; display: grid; grid-template-columns: auto 1fr; column-gap: 1.2rem; align-content: center; }
@@ -101,7 +103,7 @@ dialog::backdrop { background: rgb(22 34 79 / .55); }
 .glyph { font-weight: 800; font-size: clamp(4.6rem, 15vw, 8.5rem); line-height: .82; color: var(--cobalt); transition: color .15s; }
 .glyph.right { color: var(--sun); animation: turn .38s cubic-bezier(.3, 1.5, .5, 1); }
 .glyph.wrong { color: var(--no); }
-@keyframes turn { from { transform: rotate(-180deg) scale(.7); } }
+@keyframes turn { from { transform: translateX(-.5em) scale(.7); } }
 .ask { font-size: clamp(1.45rem, 1.15rem + 1.5vw, 2.1rem); line-height: 1.25; font-weight: 600; }
 .ask[lang="fr"] { font-size: clamp(1.6rem, 1.25rem + 1.7vw, 2.3rem); font-weight: 500; }
 .gap { display: inline-block; min-width: 2.6em; border-bottom: 3px solid currentColor; line-height: 1; text-align: center; color: var(--cobalt); }
@@ -125,7 +127,7 @@ button.opt:not(:disabled):hover { border-color: var(--cobalt); background: var(-
 .listen-big { width: 5.2rem; height: 5.2rem; border-radius: 50%; background: var(--cobalt); color: #fff; display: grid; place-items: center; }
 .listen-big:hover { background: var(--cobalt-deep); }
 
-/* teoria */
+/* teoría */
 .theory { max-width: 46rem; font-size: 1.0625rem; }
 .theory .text-sm, .theory .text-xs { font-size: inherit; line-height: inherit; }
 .theory p { max-width: 68ch; }
@@ -139,13 +141,13 @@ button.opt:not(:disabled):hover { border-color: var(--cobalt); background: var(-
 @media (min-width: 640px) { .ref { grid-template-columns: 15rem 1fr auto; column-gap: 1.2rem; } .ref > :first-child { grid-column: 1; } }
 @media (max-width: 639px) { .ref > :first-child { grid-column: 1 / -1; } }
 .fr { font-family: var(--fr); font-size: 1.15em; line-height: 1.4; } .tr { color: var(--soft); }
-.conj { width: 100%; } .conj th { text-align: left; font-weight: 400; color: var(--soft); padding: .1rem .5rem .1rem 0; } .conj td { font-weight: 700; } .conj tr { border-top: 1px solid var(--line); } .conj .say { width: 2.4rem; height: 2.4rem; } .conj small { display: block; font: 400 .9375rem/1.3 "Gabarito"; color: var(--soft); }
+.conj { width: 100%; } .conj th { text-align: left; font-weight: 400; color: var(--soft); padding: .1rem .5rem .1rem 0; } .conj td { font-weight: 700; } .conj tr { border-top: 1px solid var(--line); } .conj .say { width: 2.4rem; height: 2.4rem; } .conj small { display: block; font: 400 .9375rem/1.3 "Bricolage"; color: var(--soft); }
 .err { width: 100%; border-collapse: collapse; } .err th { text-align: left; font-weight: 600; color: var(--soft); } .err td, .err th { padding: .55rem .8rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } .err s { color: var(--no); text-decoration-thickness: 1px; } .err b { color: var(--ok); }
 @media (max-width: 639px) { .err thead { display: none; } .err tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); padding: .5rem 0; } .err td { border: 0; padding: .1rem .5rem .1rem 0; } .err td:last-child { grid-column: 1 / -1; } }
 .conj-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .ff { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 
-/* leitura */
+/* lectura */
 .reader { font: 400 1.3rem/1.65 var(--fr); max-width: 62ch; }
 .reader p + p, .reader .para + .para { margin-top: 1rem; }
 .w { border-radius: 4px; cursor: pointer; } .w:hover, .w.on { background: var(--sun-wash); box-shadow: 0 2px var(--sun); }

@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { READING_QUESTIONS } from "../data/reading-questions.js";
 import { READINGS } from "../data/readings.js";
 import { SKILL_BY_ID } from "../data/skills.js";
 import { buildExam } from "../logic/engine.js";
@@ -11,10 +10,10 @@ import { to } from "../ui/route.js";
 
 const TIME = 900;
 const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-function make(level, variant) {
-  const r = pick(READINGS.filter((x) => x.level === level && READING_QUESTIONS[x.id]));
-  const reading = r ? READING_QUESTIONS[r.id].map((q, i) => ({ uid: `r${i}`, reading: r, skills: [q.skill || "informacion"], prompt: "Lee el texto y responde", q: q.q, qLang: "fr", options: shuffle(q.o), answer: q.o[0], optLang: "fr", x: q.x || (q.proof ? `En el texto: “${q.proof}”.` : null) })) : [];
-  return [...buildExam(level, variant), ...reading];
+function make(level) {
+  const r = pick(READINGS.filter((x) => x.level === level && x.questions.length));
+  const reading = r ? r.questions.map((q, i) => ({ uid: `r${i}`, reading: r, skills: [q.skill || "informacion"], prompt: "Lee el texto y responde", q: q.q, qLang: "es", options: shuffle(q.o), answer: q.o[0], optLang: "es", x: q.x || (q.proof ? `En el texto: “${q.proof}”.` : null) })) : [];
+  return [...buildExam(level), ...reading];
 }
 export function ExamPage() {
   const app = useApp();
@@ -47,7 +46,7 @@ export function ExamPage() {
     return () => clearInterval(t);
   }, [exam, over]);
   useEffect(() => { if (exam) head.current?.focus({ preventScroll: true }); }, [i, over]);
-  const begin = () => { endsAt.current = Date.now() + TIME * 1000; setLeft(TIME); setAns({}); setI(0); setOver(false); setExam(make(level, p.settings.variant)); };
+  const begin = () => { endsAt.current = Date.now() + TIME * 1000; setLeft(TIME); setAns({}); setI(0); setOver(false); setExam(make(level)); };
 
   if (!exam) return (
     <main className="main"><Page title="Prueba rápida" back={to("practicar")} lead="Gramática, vocabulario y lectura, sin pistas ni corrección hasta el final. Sirve para medir, no para aprender.">
@@ -67,7 +66,7 @@ export function ExamPage() {
     const ok = exam.filter((q) => ans[q.uid] === q.answer).length; const pct = Math.round((ok / exam.length) * 100);
     const weak = [...new Set(exam.filter((q) => ans[q.uid] !== q.answer).map((q) => q.skills[0]))];
     return (
-      <main className="main"><Page title={`${ok} de ${exam.length}, ${pct}%`} name="Resultado da prova" back={to("practicar")} lead={pct >= 80 ? `El nivel ${level} está firme. Puedes ir a por el siguiente.` : pct >= 60 ? `Aprobarías el ${level}, por poco margen.` : `O ${level} todavía necesita práctica. Empieza por los temas de abajo.`}>
+      <main className="main"><Page title={`${ok} de ${exam.length}, ${pct}%`} name="Resultado da prueba" back={to("practicar")} lead={pct >= 80 ? `El nivel ${level} está firme. Puedes ir a por el siguiente.` : pct >= 60 ? `Aprobarías el ${level}, por poco margen.` : `El ${level} todavía necesita práctica. Empieza por los temas de abajo.`}>
         {weak.length > 0 && <p className="mb-4">Temas con fallos: {weak.map((s) => SKILL_BY_ID[s]?.label.toLowerCase()).filter(Boolean).join(", ")}.</p>}
         <div className="flex flex-wrap gap-3 mb-6"><a className="btn" href={to("practicar", "sesion", "weak")}>Entrenar puntos débiles</a><button type="button" className="btn line" onClick={() => setExam(null)}>Hacer otra prueba</button></div>
         <Rows>{exam.map((q) => { const good = ans[q.uid] === q.answer; return <div key={q.uid} className="row" style={{ alignItems: "start" }}><Tag tone={good ? "ok" : "no"}>{good ? "Bien" : "Mal"}</Tag><div className="grow"><p lang={q.qLang === "fr" ? "fr" : undefined}>{q.q.includes("___") ? <GapText text={q.q} fill={q.answer} tone="right" /> : q.q}</p>{!q.q.includes("___") && <p><b lang={q.optLang === "fr" ? "fr" : undefined}>{q.answer}</b></p>}{!good && <p className="soft">{ans[q.uid] ? `Has marcado: ${ans[q.uid]}` : "Sin respuesta"}</p>}{q.x && <p>{q.x}</p>}</div></div>; })}</Rows>
@@ -79,7 +78,7 @@ export function ExamPage() {
     <main className="stage">
       <div className="stage-top"><b className={left < 60 ? "" : "soft"} style={left < 60 ? { color: "var(--no)" } : undefined}><span className="vh">Tiempo restante </span><span className="tabular-nums">{clock(left)}</span></b><div className="flex-1"><Meter value={exam.length - missing} max={exam.length} label="Respondidas" /></div><button type="button" className="btn line" onClick={() => setAsk(true)}>Entregar</button></div>
       <div className="stage-body">
-        <div className="glyph" aria-hidden="true">¿</div>
+        <div className="glyph" aria-hidden="true">«</div>
         <div><p className="soft">Pregunta {i + 1} de {exam.length}. {q.prompt}</p>
           {q.reading && <div lang="fr" className="reader panel my-4 max-h-[40vh] overflow-y-auto" tabIndex={0} aria-label="Texto" style={{ fontSize: "1.15rem" }}>{q.reading.paragraphs.map((x, k) => <p key={k}>{x.fr}</p>)}</div>}
           <h1 ref={head} tabIndex={-1} className="ask" lang={q.qLang === "fr" ? "fr" : "es"}>{q.q.includes("___") ? <GapText text={q.q} /> : q.q}</h1>{q.note && <p className="soft mt-1">{q.note}</p>}{q.hint && <p lang="fr"><b>{q.hint}</b></p>}</div>
