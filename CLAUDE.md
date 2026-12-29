@@ -12,7 +12,7 @@ App para que hispanohablantes aprendan francés. Interfaz en español (tú); se 
 - `src/examenes/`: DELF, DALF, TCF y TEF. `data/` tiene el contenido; `info.jsx`, los formatos y las fuentes, con la fecha de consulta.
 - `src/data/`: palabras, verbos, lecturas, escuchas, conversaciones, sonidos. `gen/*.json` viene de la app de origen; lo nuevo va en los `.js`. `vocab-base.js`: palabras fundamentales añadidas; `glosario.js`: traducción de las lecturas al tocar.
 - `src/logic/`: sesiones, progreso, conjugación, voz. `src/cloud/`: cuentas (solo con `build:web`).
-- `scripts/audio/`: `frases.mjs` reúne lo que se dice, `generar.py` graba lo que falta, `empaquetar.mjs` hace los paquetes.
+- `scripts/audio/`: `frases.mjs` reúne lo que se dice, `regrabar.py` graba con la voz nueva y comprueba cada toma (se puede cortar y repetir), `empaquetar.mjs` hace los paquetes con la mejor grabación disponible. `generar.py` es el grabador anterior (Kokoro).
 
 ## Reglas
 - En los datos, `fr` = francés, `es` = español, `en` = inglés.

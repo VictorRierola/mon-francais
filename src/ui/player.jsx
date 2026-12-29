@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { TOPIC_BY_ID, topicForSkill } from "../data/topics.js";
 import { computeStreak, useApp } from "../logic/progress.js";
+import { frenchOf } from "../logic/reparto.js";
 import { speak, stopSpeaking } from "../logic/speech.js";
 import { checkTyped, clean, shuffle, spoken } from "../logic/text.js";
 import { todayKey } from "../logic/dates.js";
@@ -256,7 +257,7 @@ function Summary({ log, title, start, onExit, extra }) {
                       {given && <p className="soft">Has respondido: {given}</p>}
                       {item.x && <p>{item.x}</p>}
                     </div>
-                    <SpeakButton text={item.full?.fr || item.answer} />
+                    {frenchOf(item) && <SpeakButton text={frenchOf(item)} />}
                   </li>
                 ))}
               </ul>

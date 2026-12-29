@@ -64,7 +64,7 @@ export function Player({ a, max }) {
   const voice = useContext(VoiceContext);
   const [plays, setPlays] = useState(0);
   useEffect(() => stopSpeaking, []);
-  const play = (slow) => { setPlays(plays + 1); speak(a.audio, { slow }); };
+  const play = (slow) => { setPlays(plays + 1); speak(a.audio, { slow, voices: a.voices }); };
   const Script = () => <div className="fr grid gap-1" lang="fr">{a.audio.split(/\s—\s/).map((s, i) => <p key={i}>{s.replace(/^—\s*/, "")}</p>)}</div>;
   if (!voice) return <div className="panel"><p className="mb-3">Este aparato no tiene voz en francés, así que la actividad se convierte en lectura. <a className="link" href={to("ajustes")}>Cómo instalar una voz</a></p><Script /></div>;
   return (

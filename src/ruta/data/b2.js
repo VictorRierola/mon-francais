@@ -749,7 +749,7 @@ Encajan al hablar y en textos personales. En una carta formal o en un ensayo, me
 ! Il pleut à cruches. -> Il pleut des cordes. : No se traduce palabra por palabra.
 ! mettre la patte -> mettre les pieds dans le plat : Es la expresión equivalente a «meter la pata».
 == practica
-? Tu amigo no apareció. Il t'a ___. :: posé un lapin | donné sa langue au chat | tourné la page | mis un chat :: Dejar plantado.
+? Tu ami n'est pas venu au rendez-vous. Il t'a ___. :: posé un lapin | donné sa langue au chat | tourné la page | mis un chat :: Dejar plantado.
 ? «J'ai le cafard» significa… ¿qué? :: Estoy triste | Tengo una cucaracha | Tengo hambre | Tengo prisa :: Bajón de ánimo.
 ~ Cette voiture coûte les ___ de la tête. :: yeux :: Un ojo de la cara.
 ? Quand on est distrait, on est dans la ___. :: lune | pluie | pomme | tête :: En las nubes.

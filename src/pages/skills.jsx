@@ -6,6 +6,7 @@ import { SPEAKING_BANK } from "../data/speaking.js";
 import { WRITING_BANK } from "../data/writing.js";
 import { lookup } from "../logic/gloss.js";
 import { useApp } from "../logic/progress.js";
+import { cast, voiceOf, tappedSound } from "../logic/reparto.js";
 import { speak, stopSpeaking } from "../logic/speech.js";
 import { shuffle } from "../logic/text.js";
 import { Volume2, X } from "../ui/icons.jsx";
@@ -31,7 +32,7 @@ function Tappable({ text, proofs, active, onWord }) {
     const inside = marks.some(([a, b]) => from >= a && from < b);
     // En un diálogo, cada intervención (raya después del punto) empieza en una línea nueva.
     if (k % 2 === 0) { const m = tok.match(/[.!?…] —(?=$)/); const turn = m ? m.index + 2 : -1; const next = text[at] || ""; const brk = turn >= 0 && (turn < tok.length - 1 || next !== next.toLowerCase()); return <span key={k} className={inside ? "proof" : ""}>{brk ? <>{tok.slice(0, turn)}<br />{tok.slice(turn)}</> : tok}</span>; }
-    return <span key={k} className={`w ${inside ? "proof" : ""} ${active === `${text.length}-${k}` ? "on" : ""}`} onClick={() => onWord(tok, `${text.length}-${k}`)}>{tok}</span>;
+    return <span key={k} className={`w ${inside ? "proof" : ""} ${active === `${text.length}-${k}` ? "on" : ""}`} onClick={() => onWord(tok, `${text.length}-${k}`, tappedSound(tok, text.slice(from + tok.length)))}>{tok}</span>;
   });
 }
 export function ReadingPage({ id }) {
@@ -43,7 +44,7 @@ export function ReadingPage({ id }) {
   useEffect(() => stopSpeaking, []);
   const questions = r?.questions || [];
   if (!r) return <NotFound />;
-  const tap = (w, key) => setWord({ w, key, hits: lookup(w) });
+  const tap = (w, key, say) => setWord({ w, key, say, hits: lookup(w) });
   return (
     <Page title={<span lang="fr">{r.title}</span>} name={r.title} back={to("biblioteca", "lecturas")} backLabel="Lecturas" lead={r.resumen} aside={<Tag>{r.level}</Tag>}>
       <div className="flex flex-wrap items-center gap-3 mb-5">
@@ -61,7 +62,7 @@ export function ReadingPage({ id }) {
       {word && (
         <div className="gloss mt-4" role="status">
           <div className="flex-1">{word.hits.length ? word.hits.map((h) => <p key={h.fr}><b lang="fr">{h.fr}</b> {h.es}{h.form && <span style={{ opacity: .85 }}> ({h.form})</span>}</p>) : <p><b lang="fr">{word.w}</b> no está en el diccionario de la app. Mira la traducción del párrafo.</p>}</div>
-          <SpeakButton text={word.w} /><button type="button" className="say" aria-label="Cerrar" onClick={() => setWord(null)}><X size={18} aria-hidden="true" /></button>
+          <SpeakButton text={word.say} /><button type="button" className="say" aria-label="Cerrar" onClick={() => setWord(null)}><X size={18} aria-hidden="true" /></button>
         </div>
       )}
       {questions.length > 0 && <section className="mt-10"><h2 className="mb-1">¿Lo has entendido?</h2><p className="soft mb-5">Responde sin abrir la traducción.</p>
@@ -94,7 +95,7 @@ export function ListenPage({ id }) {
           </div>
         ) : <p>Este aparato no tiene voz en francés, así que la actividad se convierte en lectura. <a className="link" href={to("ajustes")}>Cómo instalar una voz</a></p>}
         {voice && <button type="button" className="link mt-3 min-h-[2.75rem]" aria-expanded={show} onClick={() => setShow(!show)}>{show ? "Ocultar transcripción" : "Mostrar transcripción"}</button>}
-        {show && <div className="fr mt-2 grid gap-1" lang="fr">{l.lines.map(([who, fr, es], i) => <div key={i} className="flex items-start gap-1"><SpeakButton text={fr} /><p className="pt-2">{who && <b>{who}: </b>}{fr}<br /><span lang="es" className="soft text-base" style={{ fontFamily: "Bricolage" }}>{es}</span></p></div>)}</div>}
+        {show && <div className="fr mt-2 grid gap-1" lang="fr">{l.lines.map(([who, fr, es], i) => <div key={i} className="flex items-start gap-1"><SpeakButton text={fr} voice={cast(l.lines.map((x) => x[0]))[who]} /><p className="pt-2">{who && <b>{who}: </b>}{fr}<br /><span lang="es" className="soft text-base" style={{ fontFamily: "Bricolage" }}>{es}</span></p></div>)}</div>}
       </div>
       <Questions items={l.questions} onDone={(s) => app.markDone(`li:${l.id}`, s)} done={<a className="link" href={to("practicar", "escucha")}>Elegir otro audio</a>} />
     </Page>
@@ -115,7 +116,7 @@ export function TalkPage({ id }) {
   const [first, setFirst] = useState(0);
   const [tr, setTr] = useState(false);
   const end = useRef(null);
-  useEffect(() => { if (s?.turns[turn]) speak(s.turns[turn].fr); if (turn) end.current?.scrollIntoView({ block: "center", behavior: "smooth" }); return stopSpeaking; }, [turn, id]);
+  useEffect(() => { if (s?.turns[turn]) speak(s.turns[turn].fr, { voice: voiceOf(s.who) }); if (turn) end.current?.scrollIntoView({ block: "center", behavior: "smooth" }); return stopSpeaking; }, [turn, id]);
   if (!s) return <NotFound />;
   const over = turn >= s.turns.length;
   const pickReply = (o) => {
@@ -133,7 +134,7 @@ export function TalkPage({ id }) {
       <div className="grid gap-3">
         {s.turns.slice(0, turn + 1).map((t, i) => (
           <React.Fragment key={i}>
-            <div className="bubble them flex gap-1 items-start"><div className="flex-1"><p className="soft">{s.who}</p><p lang="fr" className="fr">{t.fr}</p>{(tr || i < turn) && <p className="soft">{t.es}</p>}</div><SpeakButton text={t.fr} /></div>
+            <div className="bubble them flex gap-1 items-start"><div className="flex-1"><p className="soft">{s.who}</p><p lang="fr" className="fr">{t.fr}</p>{(tr || i < turn) && <p className="soft">{t.es}</p>}</div><SpeakButton text={t.fr} voice={voiceOf(s.who)} /></div>
             {i < turn && <div className="bubble me"><p lang="fr" className="fr">{t.r[0].fr}</p><p style={{ opacity: .9 }}>{t.r[0].why}</p></div>}
           </React.Fragment>
         ))}

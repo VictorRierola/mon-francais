@@ -14,3 +14,4 @@ original/
 *.log
 fuentes/
 /audio/
+__pycache__/

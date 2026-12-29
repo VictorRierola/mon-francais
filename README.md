@@ -63,4 +63,4 @@ Grupos: `reglas`, `recorrido`, `aparatos`, `perfil` y `anchos`.
 
 ## Créditos
 
-Voz sintética: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), con la voz francesa entrenada con el corpus SIWIS (CC BY 4.0). Conjugaciones contrastadas con `french-verbs-lefff`. Tipografías Bricolage Grotesque y Literata (OFL).
+Voces sintéticas: [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) de Supertone (pesos con licencia OpenRAIL-M). Lo que aún no se ha regrabado usa [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), con la voz del corpus SIWIS (CC BY 4.0). Verificador de pronunciación: [wav2vec2-french-phonemizer](https://huggingface.co/Cnam-LMSSC/wav2vec2-french-phonemizer-v2). Conjugaciones contrastadas con `french-verbs-lefff`. Tipografías Bricolage Grotesque y Literata (OFL).
