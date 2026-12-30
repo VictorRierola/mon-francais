@@ -47,7 +47,7 @@ with open(LOG, "a", encoding="utf-8") as log:
     for i, x in enumerate(todo, 1):
         texto, v = decir(x["t"]), x.get("v", "a"); ipa = F.expect([texto])[0]; largo = len(F.fonos(ipa)); corta = len(texto.split()) <= 3
         base = como_suena(texto, LEXICO); suena = sonar(ipa) if corta and F.afrancesar(texto) == texto else None
-        formas = [base, suena.capitalize() + texto[-1]] if suena else [base] if corta else [base, base, como_suena(base, aprendidas)]
+        formas = [base, suena.capitalize() + texto[-1]] if suena else [base, F.afrancesar(base)] if corta else [base, F.afrancesar(base), como_suena(F.afrancesar(base), aprendidas)]
         best = viejo = None
         for toma in range(a.tomas if corta else 4):
             forma = formas[toma % len(formas)]; sr, w = voz(v, forma, toma); tomas += 1

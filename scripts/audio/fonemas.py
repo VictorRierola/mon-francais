@@ -21,11 +21,12 @@ def load():
 FRANCES = dict(x.split(":") for x in """week-end:ouikènde week-ends:ouikènde week:ouik end:ènde pull:pule pulls:pule assieds-toi:assié-toi assieds:assié assied:assié foot:foute dos:dau football:foutebole e-mail:imèle email:imèle emails:imèle mail:mèle
 curry:kuri jeep:djipe wifi:ouifi parking:parkine parkings:parkine design:dizaïne scooter:scoutère puzzle:peuzle puzzles:peuzle stress:strèsse jury:juri maths:mate halloween:alo-ouine webcam:ouèbecame enthousiasme:antouziasme
 dressing:drèssine toast:toste stéthoscope:stétoscope new:nou york:yorque camping:campine édith:édite cool:coule delf:dèlfe start-up:starteupe web:ouèbe newsletter:niouzlèteur likes:laïke fake:fèque news:niouze
-algorithme:algoritme algorithmes:algoritme cloud:claoude streaming:strimine burn-out:beurnaoute open:opène lipides:lipide rythme:ritme brainstorming:brènestormine deadline:dèdlaïne call:cole planning:planine mathilde:matilde
+algorithme:algoritme algorithmes:algoritme cloud:claoude streaming:strimine burn-out:beurnaoute open:opène lipides:lipidde lipide:lipidde emme:aime é:et rythme:ritme brainstorming:brènestormine deadline:dèdlaïne call:cole planning:planine mathilde:matilde
 authentiques:otantique scoop:scoupe flash:flache off:offe hall:ole pathos:patosse labyrinthe:labirinte crawl:crole fleming:flémine vécut:vécu""".split())
 _F = re.compile(r"(?<![\wà-ÿ])(" + "|".join(sorted(FRANCES, key=len, reverse=True)) + r")(?![\wà-ÿ])", re.I)
 def afrancesar(t): return _F.sub(lambda m: FRANCES[m[0].lower()], t)
-def expect(ts): return [x.strip() for x in _b.phonemize([afrancesar(t) for t in ts], strip=True)]
+# espeak olvida la unión de "vingt heures" [vɛ̃tœʁ].
+def expect(ts): return [x.strip() for x in _b.phonemize([re.sub(r"\b([Vv]ingt)(?= (?:heure|euro|an|et un))", r"\1e", afrancesar(t)) for t in ts], strip=True)]
 def logits(a, sr):
     g = np.gcd(16000, sr); a = resample_poly(np.asarray(a, dtype=np.float32), 16000 // g, sr // g).astype(np.float32)
     a = np.concatenate([np.zeros(3200, np.float32), a, np.zeros(3200, np.float32)])
@@ -60,7 +61,10 @@ def nota(a, sr, ipa):
     """(nota, lo oído). Nota: diferencia de probabilidad repartida entre los sonidos esperados."""
     lp = clases(logits(a, sr)); h = oido(lp); f = fonos(ipa); s = unicodedata.normalize("NFD", ipa)
     # "un" se dice [ɛ̃] en París y [œ̃] en otras regiones: valen las dos.
-    bases = [f] + ([fonos(s.replace("œ̃", "ø̃"))] if "œ̃" in s else [])
+    escritos = {s, s.replace("œ̃", "ø̃")}
+    # También valen, dichos despacio o deprisa: "qu'est-ce" con o sin e, "il y a" [ilja] o [ilia], "tuer" [tɥe] o [tye].
+    escritos |= {re.sub(r"(ɛs)(?= ?k)", r"\1ə", x) for x in escritos}; escritos |= {re.sub(r"(?<=[ln]) ?i(?= a)", " j", x) for x in escritos}
+    bases = [fonos(x) for x in escritos]; bases += [["y" if c == "ɥ" else c for c in b] for b in bases if "ɥ" in b]
     vs = [v for b in bases for v in variantes(b) + variantes(juntas(b)) if v]  # dos iguales seguidos suenan a menudo como uno
     if not vs: return 0.0, "".join(h)
     d = nll(lp, vs).min().item() - (nll(lp, [h]).item() if h else -lp[:, 0].sum().item())
